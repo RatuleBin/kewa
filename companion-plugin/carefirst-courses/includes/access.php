@@ -15,7 +15,28 @@ function carefirst_lms_is_student_only( $user = null ) {
 	if ( ! $user || ! $user->exists() ) {
 		return false;
 	}
-	return ! user_can( $user, 'edit_posts' ) && ! user_can( $user, 'manage_options' ) && ! user_can( $user, 'manage_woocommerce' );
+	// Treat plugin/site administrators as staff even when a custom role omits the
+	// usual content-editing capabilities. They must not be redirected away from
+	// wp-admin after activating the Academy plugin. This does not grant access;
+	// WordPress still enforces each admin page's own capabilities.
+	$staff_capabilities = array(
+		'edit_posts',
+		'edit_pages',
+		'manage_options',
+		'manage_woocommerce',
+		'activate_plugins',
+		'install_plugins',
+		'update_plugins',
+		'edit_plugins',
+		'switch_themes',
+		'edit_users',
+	);
+	foreach ( $staff_capabilities as $capability ) {
+		if ( user_can( $user, $capability ) ) {
+			return false;
+		}
+	}
+	return true;
 }
 
 /* ----------------------------------------------------------- admin toolbar */
