@@ -604,3 +604,55 @@ body.admin-bar .lc-site-header{top:32px}
 .lc-menu-list>.menu-item-has-children.submenu-open:focus-within>.sub-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
 @media(max-width:1080px){.lc-menu-list>.menu-item-has-children:focus-within>.sub-menu,.lc-menu-list>.menu-item-has-children.submenu-open:focus-within>.sub-menu{transform:none}}
 @media(prefers-reduced-motion:reduce){.lc-submenu-toggle,.lc-submenu-toggle span,.lc-menu-list>.menu-item-has-children>.sub-menu{transition:none!important}}
+
+/* About Us + Our Team editorial refresh */
+.lc-about-us-page,.lc-our-team-page{--about-ink:#263b3d;--about-muted:#617476;--about-line:#dce8e7;--about-mist:#eff7f5;color:var(--about-ink)}
+.lc-about-us-wrap,.lc-team-wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.lc-about-us-beliefs{position:relative;isolation:isolate;overflow:hidden;padding:92px 0 100px;background:linear-gradient(128deg,#164f56 0%,#1d6870 54%,#2a8790 100%);color:#fff}
+.lc-about-us-beliefs:after{position:absolute;z-index:-1;content:"";width:480px;height:480px;right:-115px;top:-245px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 48px rgba(255,255,255,.035),0 0 0 96px rgba(255,255,255,.025)}
+.lc-about-us-beliefs .lc-about-us-section-head{max-width:740px;margin:0 auto 42px;text-align:center}
+.lc-about-us-beliefs .lc-about-us-kicker{display:inline-flex;align-items:center;gap:10px;color:#bde3df;font:700 .76rem/1 var(--lc-sans);letter-spacing:.16em;text-transform:uppercase}
+.lc-about-us-beliefs .lc-about-us-kicker:before,.lc-about-us-beliefs .lc-about-us-kicker:after{width:24px;height:1px;background:rgba(189,227,223,.65);content:""}
+.lc-about-us-beliefs h2{max-width:680px;margin:18px auto 0;color:#fff;font-size:clamp(2.25rem,4vw,3.35rem);line-height:1.08;letter-spacing:-.025em}
+.lc-about-us-belief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.lc-about-us-belief-grid li{min-height:214px;padding:25px 23px 23px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(255,255,255,.075);backdrop-filter:blur(4px);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.lc-about-us-belief-grid li:hover{transform:translateY(-5px);background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
+.lc-about-us-belief-grid li>span{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#d6efea;color:#17636b;font:700 .78rem var(--lc-sans)}
+.lc-about-us-belief-grid li p{margin:25px 0 0;color:#f0f8f7;font:500 1rem/1.65 var(--lc-sans)}
+.lc-about-us-page .lc-about-us-kicker{color:#29828a;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.lc-about-us-page .lc-about-us-beliefs .lc-about-us-kicker{color:#bde3df}
+.lc-team-hero{position:relative;overflow:hidden;padding:82px 0 76px;background:radial-gradient(ellipse at 80% 0%,rgba(42,142,156,.18),transparent 42%),linear-gradient(135deg,#f1f8f6,#fbfcfa 68%)}
+.lc-team-hero:after{position:absolute;right:8%;bottom:-115px;width:260px;height:260px;border:1px solid rgba(42,142,156,.13);border-radius:50%;box-shadow:0 0 0 30px rgba(42,142,156,.035),0 0 0 60px rgba(42,142,156,.025);content:""}
+.lc-team-hero .lc-team-wrap{position:relative;z-index:1;max-width:1160px}
+.lc-team-eyebrow,.lc-team-kicker{color:#247b82;font:700 .76rem/1.4 var(--lc-sans);letter-spacing:.14em;text-transform:uppercase}
+.lc-team-eyebrow:before{display:inline-block;width:28px;height:2px;margin:0 11px 3px 0;background:#3b9da2;content:""}
+.lc-team-hero h1{max-width:760px;margin:16px 0 14px;color:#244447;font-size:clamp(3rem,6vw,5.2rem);line-height:.98;letter-spacing:-.04em}
+.lc-team-hero p{max-width:620px;margin:0;color:#607477;font-size:1.08rem;line-height:1.8}
+.lc-team-section{padding:82px 0 88px;background:#fff}
+.lc-team-section-head{max-width:700px;margin:0 auto 38px;text-align:center}
+.lc-team-section-head h2{margin:12px 0;color:#263f42;font-size:clamp(2rem,4vw,3rem);line-height:1.08}
+.lc-team-section-head p{margin:0;color:#68797a;font-size:1rem;line-height:1.75}
+.lc-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.lc-team-card{overflow:hidden;border:1px solid #e2ebea;border-radius:18px;background:#fff;box-shadow:0 12px 35px rgba(25,63,65,.075);transition:transform .22s ease,box-shadow .22s ease}
+.lc-team-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(25,63,65,.14)}
+.lc-team-portrait{position:relative;overflow:hidden;height:300px;margin:0;background:linear-gradient(145deg,#d9ebe7,#f2f7f5)}
+.lc-team-portrait:after{position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(27,59,60,.12));content:"";pointer-events:none}
+.lc-team-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .45s ease}
+.lc-team-card:hover .lc-team-portrait img{transform:scale(1.035)}
+.lc-team-card-body{display:flex;min-height:230px;flex-direction:column;align-items:flex-start;padding:25px 25px 23px}
+.lc-team-role{color:#267980;font:700 .72rem/1.55 var(--lc-sans);letter-spacing:.07em;text-transform:uppercase}
+.lc-team-card-body h3{margin:9px 0 10px;color:#294649;font-size:1.65rem;line-height:1.15}
+.lc-team-card-body p{margin:0 0 20px;color:#687879;font-size:.94rem;line-height:1.7}
+.lc-team-read-more{display:inline-flex;align-items:center;gap:9px;margin-top:auto;color:#20777e;font-weight:700;text-decoration:none}
+.lc-team-read-more span{transition:transform .18s ease}.lc-team-read-more:hover span{transform:translateX(4px)}
+.lc-team-photo-note{max-width:700px;margin:30px auto 0;color:#718082;font-size:.9rem;line-height:1.7;text-align:center}
+.lc-team-cta{padding:58px 0;background:#eff7f5}
+.lc-team-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 40px;border:1px solid #d9eae7;border-radius:20px;background:#fff;box-shadow:0 12px 36px rgba(27,76,77,.07)}
+.lc-team-cta-inner h2{margin:9px 0;color:#284649;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1}
+.lc-team-cta-inner p{margin:0;color:#68797a;line-height:1.65}
+.lc-team-button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:15px;min-height:52px;padding:0 23px;border-radius:999px;background:#267b83;color:#fff;font-weight:700;text-decoration:none;transition:background .2s ease,transform .2s ease}
+.lc-team-button:hover{transform:translateY(-2px);background:#195f67;color:#fff}
+@media(max-width:900px){.lc-about-us-belief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-team-grid{gap:16px}.lc-team-portrait{height:260px}.lc-team-card-body{padding:22px 20px}}
+@media(max-width:640px){.lc-about-us-wrap,.lc-team-wrap{width:min(100% - 36px,1160px)}.lc-about-us-beliefs{padding:65px 0 70px}.lc-about-us-beliefs .lc-about-us-section-head{margin-bottom:28px}.lc-about-us-belief-grid{gap:10px}.lc-about-us-belief-grid li{min-height:185px;padding:18px 16px}.lc-about-us-belief-grid li p{margin-top:18px;font-size:.91rem}.lc-team-hero{padding:60px 0 56px}.lc-team-hero h1{font-size:clamp(2.8rem,14vw,4.2rem)}.lc-team-section{padding:58px 0 64px}.lc-team-grid{grid-template-columns:1fr;max-width:440px;margin:auto;gap:20px}.lc-team-portrait{height:320px}.lc-team-card-body{min-height:0;padding:23px}.lc-team-cta{padding:36px 0}.lc-team-cta-inner{align-items:flex-start;flex-direction:column;padding:25px 22px}.lc-team-button{width:100%}}
+@media(max-width:390px){.lc-about-us-belief-grid{grid-template-columns:1fr}.lc-about-us-belief-grid li{min-height:auto}.lc-about-us-belief-grid li p{margin-top:14px}.lc-team-portrait{height:280px}}
+@media(prefers-reduced-motion:reduce){.lc-about-us-belief-grid li,.lc-team-card,.lc-team-portrait img,.lc-team-read-more span,.lc-team-button{transition:none!important}}
