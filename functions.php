@@ -47,28 +47,90 @@ function lakecare_boot_embedded_forms() {
 }
 add_action('after_setup_theme', 'lakecare_boot_embedded_forms', 20);
 
-/** Offer a safe one-click handoff from the old standalone plugin to the theme module. */
-function lakecare_forms_standalone_notice() {
+/** Load Session Booking from the theme when its standalone plugin is inactive. */
+function lakecare_boot_embedded_session_booking() {
+    if (class_exists('SSB', false)) {
+        return;
+    }
+    $plugin_file = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-session-booking/session-booking.php';
+    if (!is_readable($plugin_file)) {
+        return;
+    }
+    if (!defined('SSB_THEME_MODE')) { define('SSB_THEME_MODE', true); }
+    require_once $plugin_file;
+}
+add_action('after_setup_theme', 'lakecare_boot_embedded_session_booking', 21);
+
+/** Load CareFirst Courses from the theme when its standalone plugin is inactive. */
+function lakecare_boot_embedded_carefirst_courses() {
+    if (function_exists('carefirst_lms_activate')) {
+        return;
+    }
+    $plugin_file = trailingslashit(get_template_directory()) . 'companion-plugin/carefirst-courses/carefirst-courses.php';
+    if (!is_readable($plugin_file)) {
+        return;
+    }
+    if (!defined('CAREFIRST_LMS_THEME_MODE')) { define('CAREFIRST_LMS_THEME_MODE', true); }
+    require_once $plugin_file;
+}
+add_action('after_setup_theme', 'lakecare_boot_embedded_carefirst_courses', 22);
+
+/** One-time, nonce-protected handoff from active companion plugins to theme modules. */
+function lakecare_theme_modules_notice() {
     if (!is_admin() || !current_user_can('activate_plugins')) {
         return;
+    }
+    if (isset($_GET['lakecare_theme_modules']) && is_string($_GET['lakecare_theme_modules']) && 'switched' === sanitize_key(wp_unslash($_GET['lakecare_theme_modules']))) {
+        echo '<div class="notice notice-success is-dismissible"><p>LakeCare now provides its forms, booking, and course features through the active theme.</p></div>';
     }
     if (!function_exists('is_plugin_active')) {
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
     }
 
-    $plugin_file = 'lakecare-forms/lakecare-forms.php';
-    if (!is_plugin_active($plugin_file)) {
+    $plugin_files = array(
+        'lakecare-forms/lakecare-forms.php',
+        'lakecare-session-booking/session-booking.php',
+        'carefirst-courses/carefirst-courses.php',
+    );
+    $active = array();
+    foreach ($plugin_files as $plugin_file) {
+        if (is_plugin_active($plugin_file)) {
+            $active[] = $plugin_file;
+        }
+    }
+    if (!$active) {
         return;
     }
 
-    $deactivate_url = add_query_arg(
-        array('action' => 'deactivate', 'plugin' => $plugin_file),
-        admin_url('plugins.php')
-    );
-    $deactivate_url = wp_nonce_url($deactivate_url, 'deactivate-plugin_' . $plugin_file);
-    echo '<div class="notice notice-info"><p><strong>LakeCare Forms is built into this theme.</strong> The standalone plugin is still active. You can deactivate it; the theme will continue to provide the forms and existing submissions/settings will be kept. <a class="button" href="' . esc_url($deactivate_url) . '">Switch to theme-integrated forms</a></p></div>';
+    $url = wp_nonce_url(admin_url('admin-post.php?action=lakecare_switch_to_theme_modules'), 'lakecare_switch_to_theme_modules');
+    echo '<div class="notice notice-info"><p><strong>LakeCare features are built into this theme.</strong> Standalone companion plugins are still active. Switch them off to use the theme modules; their saved data and settings are retained. <a class="button" href="' . esc_url($url) . '">Switch to theme-integrated features</a></p></div>';
 }
-add_action('admin_notices', 'lakecare_forms_standalone_notice');
+add_action('admin_notices', 'lakecare_theme_modules_notice');
+
+function lakecare_switch_to_theme_modules() {
+    if (!current_user_can('activate_plugins')) {
+        wp_die(esc_html__('You are not allowed to deactivate LakeCare companion plugins.', 'lakecare'), '', array('response' => 403));
+    }
+    check_admin_referer('lakecare_switch_to_theme_modules');
+    require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    $plugin_files = array(
+        'lakecare-forms/lakecare-forms.php',
+        'lakecare-session-booking/session-booking.php',
+        'carefirst-courses/carefirst-courses.php',
+    );
+    $active = array();
+    foreach ($plugin_files as $plugin_file) {
+        if (is_plugin_active($plugin_file)) {
+            $active[] = $plugin_file;
+        }
+    }
+    if ($active) {
+        deactivate_plugins($active, false);
+    }
+    wp_safe_redirect(add_query_arg('lakecare_theme_modules', 'switched', admin_url('plugins.php')));
+    exit;
+}
+add_action('admin_post_lakecare_switch_to_theme_modules', 'lakecare_switch_to_theme_modules');
 
 /**
  * Keep the CareFirst student-only wp-admin redirect from blocking users who
@@ -216,109 +278,6 @@ function lakecare_enqueue_design_system() {
     );
 }
 add_action('wp_enqueue_scripts', 'lakecare_enqueue_design_system', 100);
-
-/** Bundled plugins required for Session Booking and CareFirst Academy courses. */
-function lakecare_companion_plugins() {
-    $bundle_dir = get_template_directory() . '/companion-plugin/';
-    return array(
-        'Session Booking' => array(
-            'main_file' => 'lakecare-session-booking/session-booking.php',
-            'package' => $bundle_dir . 'lakecare-session-booking.zip',
-        ),
-        'CareFirst Courses' => array(
-            'main_file' => 'carefirst-courses/carefirst-courses.php',
-            'package' => $bundle_dir . 'carefirst-courses.zip',
-        ),
-    );
-}
-
-function lakecare_missing_companion_plugins() {
-    if ( ! function_exists( 'is_plugin_active' ) ) {
-        require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    }
-    $missing = array();
-    foreach ( lakecare_companion_plugins() as $name => $plugin ) {
-        if ( ! is_plugin_active( $plugin['main_file'] ) ) {
-            $missing[ $name ] = $plugin;
-        }
-    }
-    return $missing;
-}
-
-/** One-click installs and activates the bundled Session Booking and CareFirst Courses plugins. */
-function lakecare_companion_plugin_notice() {
-    if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
-        return;
-    }
-    $result = get_transient( 'lakecare_companion_setup_result' );
-    if ( is_array( $result ) ) {
-        delete_transient( 'lakecare_companion_setup_result' );
-        $class = ! empty( $result['ok'] ) ? 'notice-success' : 'notice-error';
-        echo '<div class="notice ' . esc_attr( $class ) . '"><p>' . esc_html( isset( $result['message'] ) ? $result['message'] : '' ) . '</p></div>';
-    }
-    $missing = lakecare_missing_companion_plugins();
-    if ( ! $missing ) {
-        return;
-    }
-    $url = wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_setup_companion_plugins' ), 'lakecare_setup_companion_plugins' );
-    echo '<div class="notice notice-info"><p><strong>LakeCare features:</strong> contact and intake forms are built into the theme; booking and CareFirst Academy courses use bundled plugins. <a class="button button-primary" href="' . esc_url( $url ) . '">Install and activate booking and Academy plugins</a></p></div>';
-}
-add_action( 'admin_notices', 'lakecare_companion_plugin_notice' );
-
-function lakecare_setup_companion_plugins() {
-    if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
-        wp_die( esc_html__( 'You are not allowed to install LakeCare plugins.', 'lakecare' ), '', array( 'response' => 403 ) );
-    }
-    check_admin_referer( 'lakecare_setup_companion_plugins' );
-    require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    require_once ABSPATH . 'wp-admin/includes/file.php';
-    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-
-    $errors = array();
-    foreach ( lakecare_missing_companion_plugins() as $name => $plugin ) {
-        if ( ! file_exists( WP_PLUGIN_DIR . '/' . $plugin['main_file'] ) ) {
-            if ( ! is_readable( $plugin['package'] ) ) {
-                $errors[] = $name . ' package is missing from the theme.';
-                continue;
-            }
-            $temporary_zip = wp_tempnam( basename( $plugin['package'] ) );
-            if ( ! $temporary_zip || ! copy( $plugin['package'], $temporary_zip ) ) {
-                $errors[] = 'Could not prepare the ' . $name . ' package for installation.';
-                continue;
-            }
-            $local_package = static function ( $reply, $package ) use ( $temporary_zip ) {
-                return $package === $temporary_zip ? $temporary_zip : $reply;
-            };
-            add_filter( 'upgrader_pre_download', $local_package, 10, 2 );
-            $upgrader = new Plugin_Upgrader( new Automatic_Upgrader_Skin() );
-            $installed = $upgrader->install( $temporary_zip );
-            remove_filter( 'upgrader_pre_download', $local_package, 10 );
-            if ( file_exists( $temporary_zip ) ) {
-                wp_delete_file( $temporary_zip );
-            }
-            if ( is_wp_error( $installed ) ) {
-                $errors[] = $name . ': ' . $installed->get_error_message();
-                continue;
-            }
-            if ( ! $installed || ! file_exists( WP_PLUGIN_DIR . '/' . $plugin['main_file'] ) ) {
-                $errors[] = 'WordPress could not install ' . $name . '. Check filesystem permissions and try again.';
-                continue;
-            }
-        }
-        // Keep activation hooks enabled: bundled plugins create their database tables and defaults there.
-        $activated = activate_plugin( $plugin['main_file'], '', false, false );
-        if ( is_wp_error( $activated ) ) {
-            $errors[] = $name . ': ' . $activated->get_error_message();
-        }
-    }
-
-    $ok = empty( $errors );
-    $message = $ok ? 'Session Booking and CareFirst Courses are installed and active. Contact and intake forms are provided by the theme.' : implode( ' ', $errors );
-    set_transient( 'lakecare_companion_setup_result', array( 'ok' => $ok, 'message' => $message ), MINUTE_IN_SECONDS );
-    wp_safe_redirect( admin_url( 'plugins.php' ) );
-    exit;
-}
-add_action( 'admin_post_lakecare_setup_companion_plugins', 'lakecare_setup_companion_plugins' );
 
 // The theme already loads the LakeCare Inter/Judson font pair used by the companion booking plugin.
 add_filter('ssb_load_google_fonts', '__return_false');

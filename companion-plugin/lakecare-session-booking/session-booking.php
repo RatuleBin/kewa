@@ -11,16 +11,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.5.7' );
-define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
+if ( ! defined( 'SSB_VERSION' ) ) {
+	define( 'SSB_VERSION', '1.5.7' );
+}
+if ( ! defined( 'SSB_URL' ) ) {
+	$ssb_url = defined( 'SSB_THEME_MODE' ) && SSB_THEME_MODE
+		? trailingslashit( get_template_directory_uri() ) . 'companion-plugin/lakecare-session-booking/'
+		: plugin_dir_url( __FILE__ );
+	define( 'SSB_URL', $ssb_url );
+}
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';
 
-register_activation_hook( __FILE__, [ 'SSB', 'activate' ] );
-register_deactivation_hook( __FILE__, function () {
-	wp_clear_scheduled_hook( 'ssb_send_reminders' );
-} );
-add_action( 'plugins_loaded', [ 'SSB', 'init' ] );
+if ( ! ( defined( 'SSB_THEME_MODE' ) && SSB_THEME_MODE ) ) {
+	register_activation_hook( __FILE__, [ 'SSB', 'activate' ] );
+	register_deactivation_hook( __FILE__, function () {
+		wp_clear_scheduled_hook( 'ssb_send_reminders' );
+	} );
+}
 
 final class SSB {
 
@@ -45,7 +53,9 @@ final class SSB {
 		add_action( 'wp_ajax_nopriv_ssb_book', [ __CLASS__, 'ajax_book' ] );
 		add_action( 'admin_menu', [ __CLASS__, 'admin_menu' ], 9 );
 		add_action( 'admin_menu', [ __CLASS__, 'admin_menu_settings' ], 11 );
-		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ __CLASS__, 'action_links' ] );
+		if ( ! ( defined( 'SSB_THEME_MODE' ) && SSB_THEME_MODE ) ) {
+			add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ __CLASS__, 'action_links' ] );
+		}
 		add_action( 'admin_init', [ __CLASS__, 'register_settings' ] );
 		add_action( 'admin_post_ssb_status', [ __CLASS__, 'admin_status' ] );
 		SSB_Emails::init();
@@ -883,4 +893,14 @@ final class SSB {
 		</div>
 		<?php
 	}
+}
+
+if ( defined( 'SSB_THEME_MODE' ) && SSB_THEME_MODE ) {
+	if ( get_option( 'lakecare_theme_ssb_version' ) !== SSB_VERSION ) {
+		SSB::activate();
+		update_option( 'lakecare_theme_ssb_version', SSB_VERSION, false );
+	}
+	SSB::init();
+} else {
+	add_action( 'plugins_loaded', [ 'SSB', 'init' ] );
 }

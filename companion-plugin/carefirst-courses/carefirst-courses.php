@@ -11,10 +11,21 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CAREFIRST_LMS_VERSION', '1.0.6' );
-define( 'CAREFIRST_LMS_FILE', __FILE__ );
-define( 'CAREFIRST_LMS_DIR', plugin_dir_path( __FILE__ ) );
-define( 'CAREFIRST_LMS_URL', plugin_dir_url( __FILE__ ) );
+if ( ! defined( 'CAREFIRST_LMS_VERSION' ) ) {
+	define( 'CAREFIRST_LMS_VERSION', '1.0.6' );
+}
+if ( ! defined( 'CAREFIRST_LMS_FILE' ) ) {
+	define( 'CAREFIRST_LMS_FILE', __FILE__ );
+}
+if ( ! defined( 'CAREFIRST_LMS_DIR' ) ) {
+	define( 'CAREFIRST_LMS_DIR', plugin_dir_path( __FILE__ ) );
+}
+if ( ! defined( 'CAREFIRST_LMS_URL' ) ) {
+	$carefirst_lms_url = defined( 'CAREFIRST_LMS_THEME_MODE' ) && CAREFIRST_LMS_THEME_MODE
+		? trailingslashit( get_template_directory_uri() ) . 'companion-plugin/carefirst-courses/'
+		: plugin_dir_url( __FILE__ );
+	define( 'CAREFIRST_LMS_URL', $carefirst_lms_url );
+}
 
 require_once CAREFIRST_LMS_DIR . 'includes/helpers.php';
 require_once CAREFIRST_LMS_DIR . 'includes/db.php';
@@ -32,7 +43,6 @@ if ( is_admin() ) {
 	require_once CAREFIRST_LMS_DIR . 'includes/admin-reviews.php';
 }
 
-register_activation_hook( __FILE__, 'carefirst_lms_activate' );
 function carefirst_lms_activate() {
 	carefirst_lms_install_tables();
 	carefirst_lms_register_role();
@@ -41,15 +51,13 @@ function carefirst_lms_activate() {
 	flush_rewrite_rules();
 }
 
-// Keep the database up to date after plugin updates.
-add_action( 'plugins_loaded', function () {
+/** Keep the database and payment-safety defaults up to date after plugin/theme updates. */
+function carefirst_lms_maybe_upgrade() {
 	if ( get_option( 'carefirst_lms_db_version' ) !== CAREFIRST_LMS_VERSION ) {
 		carefirst_lms_install_tables();
 		carefirst_lms_register_role();
 	}
 
-	// Older plugin versions defaulted to free demo enrollments when no Stripe key existed.
-	// Move that implicit default to Stripe only; administrators can explicitly re-enable demo mode for testing.
 	if ( '1' !== get_option( 'carefirst_lms_payment_safety_version' ) ) {
 		$settings = get_option( 'carefirst_lms_settings', array() );
 		if ( is_array( $settings ) && ( ! isset( $settings['payment_mode'] ) || 'auto' === $settings['payment_mode'] ) ) {
@@ -58,9 +66,20 @@ add_action( 'plugins_loaded', function () {
 		}
 		update_option( 'carefirst_lms_payment_safety_version', '1' );
 	}
-} );
+}
 
-// Make sure the Student Dashboard page exists (after a plugin update, or if the page was deleted).
+if ( defined( 'CAREFIRST_LMS_THEME_MODE' ) && CAREFIRST_LMS_THEME_MODE ) {
+	// Theme code loads after plugins_loaded, so initialize the version checks now.
+	if ( get_option( 'carefirst_lms_db_version' ) !== CAREFIRST_LMS_VERSION ) {
+		carefirst_lms_activate();
+	}
+	carefirst_lms_maybe_upgrade();
+} else {
+	register_activation_hook( __FILE__, 'carefirst_lms_activate' );
+	add_action( 'plugins_loaded', 'carefirst_lms_maybe_upgrade' );
+}
+
+// Make sure the Student Dashboard page exists (after a plugin update or if the page was deleted).
 add_action( 'init', function () {
 	if ( get_option( 'carefirst_lms_page_checked' ) !== CAREFIRST_LMS_VERSION ) {
 		carefirst_lms_ensure_dashboard_page();
