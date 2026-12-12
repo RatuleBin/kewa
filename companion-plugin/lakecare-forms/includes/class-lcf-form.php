@@ -60,7 +60,11 @@ abstract class LCF_Form {
 	}
 
 	protected function url( $relative ) {
-		return plugins_url( ltrim( $relative, '/' ), $this->config['file'] );
+		$relative = ltrim( $relative, '/' );
+		if ( defined( 'LCF_THEME_MODE' ) && LCF_THEME_MODE ) {
+			return trailingslashit( get_template_directory_uri() ) . 'companion-plugin/lakecare-forms/forms/' . $this->id() . '/' . $relative;
+		}
+		return plugins_url( $relative, $this->config['file'] );
 	}
 
 	/** Truncate text without requiring the optional mbstring extension. */
