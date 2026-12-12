@@ -217,3 +217,72 @@
   .lc-home-partnership-options li{min-height:46px;padding:10px 12px 10px 30px}
   .lc-home-partnership-actions{align-items:stretch}
 }
+
+/* Alternate homepage art direction: centered editorial hero and a light partnership feature. */
+.lc-home-hero-redesign{padding:clamp(52px,7vw,82px) 0 clamp(54px,7vw,76px);background:radial-gradient(ellipse at 50% 0,rgba(42,142,156,.095),transparent 58%),linear-gradient(180deg,#f7faf8 0%,#fff 100%)}
+.lc-home-hero-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.lc-home-hero-redesign .lc-home-hero-copy{max-width:930px;margin:0 auto;text-align:center}
+.lc-home-hero-redesign .lc-home-hero-copy>.lc-home-export-kicker{margin:0 auto;padding:8px 14px;border:1px solid rgba(42,142,156,.18);border-radius:999px;background:#fff;letter-spacing:.12em}
+.lc-home-hero-redesign .lc-home-hero-copy h1{max-width:880px;margin:22px auto 15px;font-size:clamp(3rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.045em}
+.lc-home-hero-redesign .lc-home-hero-lead{max-width:730px;margin:0 auto;color:#53686b;font-size:clamp(1.05rem,1.45vw,1.2rem);line-height:1.75}
+.lc-home-hero-redesign .lc-home-hero-actions{justify-content:center;margin-top:24px}
+.lc-home-hero-redesign .lc-home-hero-visual{width:min(100%,1120px);margin:40px auto 0;padding:0 0 18px 18px}
+.lc-home-hero-redesign .lc-home-hero-visual:before{top:-14px;right:-12px;width:40%;height:46%;border:1px solid rgba(42,142,156,.12);background:linear-gradient(135deg,#e2efeb,#eff5f2)}
+.lc-home-hero-redesign .lc-home-hero-visual img{aspect-ratio:1.82;border-radius:24px;object-position:center 48%;box-shadow:0 26px 58px rgba(29,60,63,.14)}
+.lc-home-hero-redesign .lc-home-hero-visual figcaption{right:-2px;bottom:0;min-height:48px;padding:11px 17px;border-radius:999px;font-size:.82rem}
+.lc-home-hero-redesign .lc-home-hero-visual figcaption:before{width:8px;height:8px;border-radius:50%;background:var(--home-teal);content:""}
+.lc-home-hero-audiences{display:flex;width:min(100%,1040px);align-items:center;justify-content:center;gap:19px;margin:24px auto 0;padding:17px 20px;border:1px solid #e2eae7;border-radius:16px;background:rgba(255,255,255,.84);box-shadow:0 8px 24px rgba(31,69,72,.04)}
+.lc-home-hero-audiences .lc-home-audience-label{flex:0 0 auto;margin:0;color:#65777a}
+.lc-home-hero-audiences .lc-home-audience{justify-content:center;gap:8px;margin:0;padding:0;border:0}
+.lc-home-hero-audiences .lc-home-audience li{padding:7px 11px;border-color:#e3ece9;background:#f8fbfa;color:#42595c;font-size:.77rem}
+.lc-home-partnership-redesign{isolation:isolate;padding:clamp(62px,8vw,100px) 0;background:linear-gradient(135deg,#f2f7f5 0%,#faf8f2 100%);color:var(--home-ink)}
+.lc-home-partnership-redesign:before{position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 9% 88%,rgba(42,142,156,.08),transparent 32%);content:"";pointer-events:none}
+.lc-home-partnership-redesign:after{right:-160px;bottom:-280px;top:auto;width:520px;height:520px;border-color:rgba(42,142,156,.13);box-shadow:0 0 0 48px rgba(42,142,156,.025),0 0 0 100px rgba(42,142,156,.02)}
+.lc-home-partnership-redesign .lc-home-partnership-inner{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,6vw,78px)}
+.lc-home-partnership-redesign .lc-home-partnership-visual{padding:0 18px 18px 0}
+.lc-home-partnership-redesign .lc-home-partnership-visual:before{top:16px;right:0;bottom:0;left:16px;border-color:rgba(42,142,156,.22);background:rgba(255,255,255,.52)}
+.lc-home-partnership-redesign .lc-home-partnership-visual img{aspect-ratio:1.3;border:5px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 22px 52px rgba(31,69,72,.14)}
+.lc-home-partnership-redesign .lc-home-partnership-visual figcaption{right:0;bottom:0;border-color:#dce9e5;background:#fff;color:#285f65;box-shadow:0 10px 28px rgba(31,69,72,.12)}
+.lc-home-partnership-redesign .lc-home-partnership-copy{max-width:600px}
+.lc-home-partnership-redesign .lc-home-export-kicker{padding:0;border:0;background:transparent;color:#287c85;font-size:.73rem;letter-spacing:.13em}
+.lc-home-partnership-redesign h2{max-width:560px;margin:15px 0 13px;color:#233f43;font-size:clamp(2.15rem,4vw,3.3rem);line-height:1.08;letter-spacing:-.035em}
+.lc-home-partnership-redesign p{max-width:550px;color:#596d70;font-size:1rem;line-height:1.75}
+.lc-home-partnership-redesign .lc-home-partnership-options-title{margin:23px 0 11px;color:#52686b;font-size:.72rem;letter-spacing:.12em}
+.lc-home-partnership-redesign .lc-home-partnership-options{grid-template-columns:1fr;gap:8px}
+.lc-home-partnership-redesign .lc-home-partnership-options li{min-height:48px;padding:11px 14px 11px 40px;border-color:#e1eae6;border-radius:12px;background:rgba(255,255,255,.8);color:#345256;font-size:.86rem;box-shadow:0 4px 12px rgba(31,69,72,.035)}
+.lc-home-partnership-redesign .lc-home-partnership-options li:before{left:15px;width:9px;height:9px;background:#3b9296;box-shadow:0 0 0 4px rgba(59,146,150,.1)}
+.lc-home-partnership-redesign .lc-home-partnership-actions{gap:11px;margin-top:24px}
+.lc-home-partnership-redesign .lc-home-partnership-button{min-height:50px;border-color:#267c85;background:#267c85;color:#fff!important;box-shadow:0 8px 20px rgba(31,109,120,.17)}
+.lc-home-partnership-redesign .lc-home-partnership-button:hover,.lc-home-partnership-redesign .lc-home-partnership-button:focus-visible{border-color:#1f6670;background:#1f6670;color:#fff!important;box-shadow:0 12px 25px rgba(31,109,120,.22)}
+.lc-home-partnership-redesign .lc-home-partnership-button-outline{border-color:#a9c5c1;background:transparent;color:#285f65!important;box-shadow:none}
+.lc-home-partnership-redesign .lc-home-partnership-button-outline:hover,.lc-home-partnership-redesign .lc-home-partnership-button-outline:focus-visible{border-color:#267c85;background:#e6f1ef;color:#285f65!important;box-shadow:none}
+@media(max-width:900px){
+  .lc-home-hero-redesign .lc-home-hero-visual{margin-top:32px}
+  .lc-home-partnership-redesign .lc-home-partnership-inner{grid-template-columns:1fr;gap:36px}
+  .lc-home-partnership-redesign .lc-home-partnership-visual{max-width:680px}
+  .lc-home-partnership-redesign .lc-home-partnership-visual img{aspect-ratio:1.65}
+  .lc-home-partnership-redesign .lc-home-partnership-copy{max-width:680px}
+}
+@media(max-width:680px){
+  .lc-home-hero-redesign{padding:48px 0 55px}
+  .lc-home-hero-redesign .lc-home-hero-copy h1{font-size:clamp(2.6rem,9vw,3.75rem)}
+  .lc-home-hero-redesign .lc-home-hero-visual{margin-top:28px;padding:0 8px 15px 8px}
+  .lc-home-hero-redesign .lc-home-hero-visual img{aspect-ratio:1.55;border-radius:18px}
+  .lc-home-hero-audiences{align-items:flex-start;flex-direction:column;gap:9px;padding:15px}
+  .lc-home-hero-audiences .lc-home-audience{justify-content:flex-start}
+  .lc-home-partnership-redesign{padding:56px 0 62px}
+  .lc-home-partnership-redesign .lc-home-partnership-inner{gap:29px}
+  .lc-home-partnership-redesign .lc-home-partnership-visual{max-width:100%;padding-right:10px}
+  .lc-home-partnership-redesign .lc-home-partnership-visual img{aspect-ratio:1.48}
+  .lc-home-partnership-redesign .lc-home-partnership-actions{align-items:flex-start;flex-direction:row}
+}
+@media(max-width:420px){
+  .lc-home-hero-redesign .lc-home-hero-copy h1{font-size:clamp(2.35rem,10vw,2.9rem)}
+  .lc-home-hero-redesign .lc-home-hero-visual img{aspect-ratio:1.5}
+  .lc-home-hero-redesign .lc-home-hero-visual figcaption{right:-1px;padding:9px 13px;font-size:.74rem}
+  .lc-home-hero-audiences .lc-home-audience{gap:6px}
+  .lc-home-hero-audiences .lc-home-audience li{font-size:.72rem}
+  .lc-home-partnership-redesign .lc-home-partnership-visual img{aspect-ratio:1.45}
+  .lc-home-partnership-redesign .lc-home-partnership-actions{align-items:stretch;flex-direction:column}
+  .lc-home-partnership-redesign .lc-home-partnership-button{width:100%}
+}
