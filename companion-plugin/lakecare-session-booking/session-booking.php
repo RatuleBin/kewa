@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Session Booking
  * Description: Appointment booking for LakeCare approved sessions. Add it to any page with the shortcode [session_booking].
- * Version: 1.5.6
+ * Version: 1.5.7
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.5.6' );
+define( 'SSB_VERSION', '1.5.7' );
 define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';
@@ -632,20 +632,37 @@ final class SSB {
 			}
 		}
 
+		$rate_limit = max( 1, (int) apply_filters( 'ssb_booking_rate_limit', 5 ) );
+		$remote_ip  = isset( $_SERVER['REMOTE_ADDR'] ) && is_scalar( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$remote_ip  = apply_filters( 'ssb_booking_client_ip', $remote_ip );
+		$remote_ip  = is_scalar( $remote_ip ) ? sanitize_text_field( (string) $remote_ip ) : 'unknown';
+		$remote_ip  = '' !== $remote_ip ? $remote_ip : 'unknown';
+		$rate_key   = 'ssb_booking_rl_' . md5( $remote_ip );
+
 		$lock_name = 'ssb_' . substr( md5( $wpdb->prefix . 'ssb_bookings' ), 0, 48 );
 		$locked    = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock_name ) );
 		if ( 1 !== $locked ) {
 			wp_send_json_error( [ 'message' => 'Booking is temporarily busy. Please try again.' ] );
 		}
 
-		$error      = '';
-		$booking_id = 0;
-		$auto       = ! empty( self::settings()['auto_confirm'] );
+		$error        = '';
+		$rate_limited = false;
+		$booking_id   = 0;
+		$auto         = ! empty( self::settings()['auto_confirm'] );
 		try {
-			$valid = wp_list_pluck( self::get_slots( $service, $date ), 'value' );
-			if ( ! preg_match( '/^\d{2}:\d{2}$/', $time ) || ! in_array( $time, $valid, true ) ) {
-				$error = 'Sorry, that time is no longer available. Please pick another.';
+			// Count valid booking attempts while holding the same lock used for slot creation.
+			$attempts = (int) get_transient( $rate_key );
+			if ( $attempts >= $rate_limit ) {
+				$error        = 'You have made several booking requests. Please try again later.';
+				$rate_limited = true;
 			} else {
+				set_transient( $rate_key, $attempts + 1, HOUR_IN_SECONDS );
+			}
+
+			$valid = $error ? [] : wp_list_pluck( self::get_slots( $service, $date ), 'value' );
+			if ( ! $error && ( ! preg_match( '/^\d{2}:\d{2}$/', $time ) || ! in_array( $time, $valid, true ) ) ) {
+				$error = 'Sorry, that time is no longer available. Please pick another.';
+			} elseif ( ! $error ) {
 				$tz    = wp_timezone();
 				$start = new DateTimeImmutable( "$date $time:00", $tz );
 				$end   = $start->modify( '+' . (int) $svc['duration'] . ' minutes' );
@@ -672,7 +689,7 @@ final class SSB {
 		}
 
 		if ( $error || ! $booking_id ) {
-			wp_send_json_error( [ 'message' => $error ?: 'Something went wrong. Please try again.' ] );
+			wp_send_json_error( [ 'message' => $error ?: 'Something went wrong. Please try again.' ], $rate_limited ? 429 : 400 );
 		}
 
 		$booking     = self::get( $booking_id );
