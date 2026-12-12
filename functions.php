@@ -16,6 +16,61 @@ function lakecare_theme_setup() {
 add_action('after_setup_theme', 'lakecare_theme_setup');
 
 /**
+ * Load LakeCare Forms from the theme so contact and intake forms do not require
+ * a separately installed plugin. If the standalone plugin is active, let it
+ * own the bootstrap for this request to avoid duplicate classes and hooks.
+ */
+function lakecare_boot_embedded_forms() {
+    if (class_exists('LCF_Registry', false)) {
+        return;
+    }
+
+    // Avoid duplicate shortcodes if either legacy standalone form is active.
+    if (class_exists('LakeCare_Contact_Form', false) || class_exists('LakeCare_Intake_Form', false)) {
+        return;
+    }
+
+    $forms_dir = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms/';
+    if (!is_readable($forms_dir . 'includes/class-lcf-form.php') || !is_readable($forms_dir . 'includes/class-lcf-registry.php')) {
+        return;
+    }
+
+    if (!defined('LCF_VERSION')) { define('LCF_VERSION', '1.3.1'); }
+    if (!defined('LCF_FILE')) { define('LCF_FILE', $forms_dir . 'lakecare-forms.php'); }
+    if (!defined('LCF_DIR')) { define('LCF_DIR', $forms_dir); }
+    if (!defined('LCF_MENU_SLUG')) { define('LCF_MENU_SLUG', 'lakecare-forms'); }
+    if (!defined('LCF_THEME_MODE')) { define('LCF_THEME_MODE', true); }
+
+    require_once $forms_dir . 'includes/class-lcf-form.php';
+    require_once $forms_dir . 'includes/class-lcf-registry.php';
+    LCF_Registry::instance()->boot();
+}
+add_action('after_setup_theme', 'lakecare_boot_embedded_forms', 20);
+
+/** Offer a safe one-click handoff from the old standalone plugin to the theme module. */
+function lakecare_forms_standalone_notice() {
+    if (!is_admin() || !current_user_can('activate_plugins')) {
+        return;
+    }
+    if (!function_exists('is_plugin_active')) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+
+    $plugin_file = 'lakecare-forms/lakecare-forms.php';
+    if (!is_plugin_active($plugin_file)) {
+        return;
+    }
+
+    $deactivate_url = add_query_arg(
+        array('action' => 'deactivate', 'plugin' => $plugin_file),
+        admin_url('plugins.php')
+    );
+    $deactivate_url = wp_nonce_url($deactivate_url, 'deactivate-plugin_' . $plugin_file);
+    echo '<div class="notice notice-info"><p><strong>LakeCare Forms is built into this theme.</strong> The standalone plugin is still active. You can deactivate it; the theme will continue to provide the forms and existing submissions/settings will be kept. <a class="button" href="' . esc_url($deactivate_url) . '">Switch to theme-integrated forms</a></p></div>';
+}
+add_action('admin_notices', 'lakecare_forms_standalone_notice');
+
+/**
  * Keep the CareFirst student-only wp-admin redirect from blocking users who
  * have legitimate WordPress site/plugin management capabilities. This is a
  * redirect exception only; WordPress still enforces access on each admin page.
@@ -162,14 +217,10 @@ function lakecare_enqueue_design_system() {
 }
 add_action('wp_enqueue_scripts', 'lakecare_enqueue_design_system', 100);
 
-/** Bundled plugins required by the booking and contact form pages. */
+/** Bundled plugins required for Session Booking and CareFirst Academy courses. */
 function lakecare_companion_plugins() {
     $bundle_dir = get_template_directory() . '/companion-plugin/';
     return array(
-        'LakeCare Forms' => array(
-            'main_file' => 'lakecare-forms/lakecare-forms.php',
-            'package' => $bundle_dir . 'lakecare-forms.zip',
-        ),
         'Session Booking' => array(
             'main_file' => 'lakecare-session-booking/session-booking.php',
             'package' => $bundle_dir . 'lakecare-session-booking.zip',
@@ -194,7 +245,7 @@ function lakecare_missing_companion_plugins() {
     return $missing;
 }
 
-/** One click installs and activates only the bundled LakeCare form and booking plugins. */
+/** One-click installs and activates the bundled Session Booking and CareFirst Courses plugins. */
 function lakecare_companion_plugin_notice() {
     if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
         return;
@@ -210,7 +261,7 @@ function lakecare_companion_plugin_notice() {
         return;
     }
     $url = wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_setup_companion_plugins' ), 'lakecare_setup_companion_plugins' );
-    echo '<div class="notice notice-info"><p><strong>LakeCare features:</strong> booking, contact forms, and CareFirst Academy courses use the bundled plugins. <a class="button button-primary" href="' . esc_url( $url ) . '">Install and activate required plugins</a></p></div>';
+    echo '<div class="notice notice-info"><p><strong>LakeCare features:</strong> contact and intake forms are built into the theme; booking and CareFirst Academy courses use bundled plugins. <a class="button button-primary" href="' . esc_url( $url ) . '">Install and activate booking and Academy plugins</a></p></div>';
 }
 add_action( 'admin_notices', 'lakecare_companion_plugin_notice' );
 
@@ -225,10 +276,6 @@ function lakecare_setup_companion_plugins() {
 
     $errors = array();
     foreach ( lakecare_missing_companion_plugins() as $name => $plugin ) {
-        if ( 'LakeCare Forms' === $name && ( class_exists( 'LakeCare_Contact_Form' ) || class_exists( 'LakeCare_Intake_Form' ) ) ) {
-            $errors[] = 'Deactivate the old standalone LakeCare contact or intake plugin before activating LakeCare Forms.';
-            continue;
-        }
         if ( ! file_exists( WP_PLUGIN_DIR . '/' . $plugin['main_file'] ) ) {
             if ( ! is_readable( $plugin['package'] ) ) {
                 $errors[] = $name . ' package is missing from the theme.';
@@ -266,7 +313,7 @@ function lakecare_setup_companion_plugins() {
     }
 
     $ok = empty( $errors );
-    $message = $ok ? 'LakeCare Forms, Session Booking, and CareFirst Courses are installed and active.' : implode( ' ', $errors );
+    $message = $ok ? 'Session Booking and CareFirst Courses are installed and active. Contact and intake forms are provided by the theme.' : implode( ' ', $errors );
     set_transient( 'lakecare_companion_setup_result', array( 'ok' => $ok, 'message' => $message ), MINUTE_IN_SECONDS );
     wp_safe_redirect( admin_url( 'plugins.php' ) );
     exit;
