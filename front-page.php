@@ -12,7 +12,15 @@ $home_partner_image = get_theme_file_uri('/assets/images/lakecare-home-partnersh
         <span class="lc-home-export-kicker">LakeCare <span aria-hidden="true">·</span> Learn. Care. Grow.</span>
         <h1 id="lakecare-home-title">Helping people and communities learn, care, and grow.</h1>
         <p class="lc-home-hero-lead">LakeCare brings together learning, care, youth development, and storytelling to help people and organizations take their next step.</p>
-        <p class="lc-home-audience">For individuals, churches and ministries, schools, nonprofits, and community organizations.</p>
+        <div class="lc-home-audience-block">
+          <span class="lc-home-audience-label">Who we serve</span>
+          <ul class="lc-home-audience" aria-label="LakeCare audiences">
+            <li>Individuals</li>
+            <li>Churches and ministries</li>
+            <li>Schools and nonprofits</li>
+            <li>Community organizations</li>
+          </ul>
+        </div>
         <div class="lc-home-hero-actions">
           <a class="lc-home-export-button" href="#lakecare-divisions">Explore our programs <span aria-hidden="true">↓</span></a>
           <a class="lc-home-text-link" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Talk with our team <span aria-hidden="true">→</span></a>
@@ -119,11 +127,17 @@ $home_partner_image = get_theme_file_uri('/assets/images/lakecare-home-partnersh
       </figure>
       <div class="lc-home-partnership-copy">
         <span class="lc-home-export-kicker">For organizations and communities</span>
-        <h2 id="lc-home-partner-title">Good work grows through partnership.</h2>
-        <p>Tell us about your community, goals, and timing. We’ll help identify an appropriate path for collaboration, workshops, curriculum licensing, or implementation support.</p>
+        <h2 id="lc-home-partner-title">Turn community goals into shared progress.</h2>
+        <p>Every community has its own needs. Tell us what you’re working toward, and explore a partnership approach that fits your people, goals, and timing.</p>
+        <h3 class="lc-home-partnership-options-title">Ways to work together</h3>
+        <ul class="lc-home-partnership-options">
+          <li>Collaborative workshops</li>
+          <li>Curriculum licensing</li>
+          <li>Implementation support</li>
+        </ul>
         <div class="lc-home-partnership-actions">
-          <a class="lc-home-partnership-button" href="<?php echo esc_url(home_url('/partnership/')); ?>">Explore partnerships <span aria-hidden="true">→</span></a>
-          <a class="lc-home-partnership-button lc-home-partnership-button-outline" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact LakeCare</a>
+          <a class="lc-home-partnership-button" href="<?php echo esc_url(home_url('/partnership/')); ?>">Explore partnership options <span aria-hidden="true">→</span></a>
+          <a class="lc-home-partnership-button lc-home-partnership-button-outline" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Talk with LakeCare</a>
         </div>
       </div>
     </div>
