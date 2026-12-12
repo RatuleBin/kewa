@@ -21,8 +21,8 @@ $home_partner_image = get_theme_file_uri('/assets/images/lakecare-home-partnersh
         <img src="<?php echo esc_url($home_hero); ?>" alt="Community members sharing ideas around a table in a welcoming learning space" width="1536" height="1024" fetchpriority="high">
         <figcaption>People first. Purpose always.</figcaption>
       </figure>
-      <div class="lc-home-hero-audiences">
-        <span class="lc-home-audience-label">Who we serve</span>
+      <div class="lc-home-hero-audiences" aria-labelledby="lc-home-audiences-title">
+        <span id="lc-home-audiences-title" class="lc-home-audience-label">Who we serve</span>
         <ul class="lc-home-audience" aria-label="LakeCare audiences">
           <li>Individuals</li>
           <li>Churches and ministries</li>
