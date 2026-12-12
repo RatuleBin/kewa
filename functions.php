@@ -16,6 +16,31 @@ function lakecare_theme_setup() {
 add_action('after_setup_theme', 'lakecare_theme_setup');
 
 /**
+ * Repair a damaged built-in Administrator role only when LakeCare is activated.
+ * WordPress core populates its canonical default role capabilities additively;
+ * this does not remove or overwrite existing roles or capabilities.
+ */
+function lakecare_restore_default_administrator_caps() {
+    $administrator = get_role('administrator');
+    if (!$administrator || $administrator->has_cap('manage_options')) {
+        return;
+    }
+
+    require_once ABSPATH . 'wp-admin/includes/schema.php';
+    if (function_exists('populate_roles')) {
+        populate_roles();
+    }
+
+    // Guarantee the key settings capability even if a host has trimmed core's
+    // role population helpers. This only adds a missing capability.
+    $administrator = get_role('administrator');
+    if ($administrator && !$administrator->has_cap('manage_options')) {
+        $administrator->add_cap('manage_options');
+    }
+}
+add_action('after_switch_theme', 'lakecare_restore_default_administrator_caps');
+
+/**
  * Load LakeCare Forms from the theme so contact and intake forms do not require
  * a separately installed plugin. If the standalone plugin is active, let it
  * own the bootstrap for this request to avoid duplicate classes and hooks.

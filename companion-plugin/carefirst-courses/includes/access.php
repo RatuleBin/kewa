@@ -15,6 +15,11 @@ function carefirst_lms_is_student_only( $user = null ) {
 	if ( ! $user || ! $user->exists() ) {
 		return false;
 	}
+	// Never classify the built-in Administrator role as student-only, even if
+	// its capabilities were damaged before the theme's activation repair ran.
+	if ( in_array( 'administrator', (array) $user->roles, true ) ) {
+		return false;
+	}
 	// Treat plugin/site administrators as staff even when a custom role omits the
 	// usual content-editing capabilities. They must not be redirected away from
 	// wp-admin after activating the Academy plugin. This does not grant access;
