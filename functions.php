@@ -15,6 +15,31 @@ function lakecare_theme_setup() {
 }
 add_action('after_setup_theme', 'lakecare_theme_setup');
 
+/**
+ * Keep the CareFirst student-only wp-admin redirect from blocking users who
+ * have legitimate WordPress site/plugin management capabilities. This is a
+ * redirect exception only; WordPress still enforces access on each admin page.
+ */
+function lakecare_allow_staff_wp_admin_access($block_admin) {
+    $staff_capabilities = array(
+        'manage_options',
+        'activate_plugins',
+        'install_plugins',
+        'update_plugins',
+        'edit_plugins',
+        'switch_themes',
+    );
+
+    foreach ($staff_capabilities as $capability) {
+        if (current_user_can($capability)) {
+            return false;
+        }
+    }
+
+    return $block_admin;
+}
+add_filter('carefirst_lms_block_admin', 'lakecare_allow_staff_wp_admin_access', 10, 1);
+
 /** Use the LakeCare logo as the public site icon when the theme renders the page head. */
 function lakecare_theme_favicon() {
     remove_action('wp_head', 'wp_site_icon', 99);
