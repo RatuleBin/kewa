@@ -1216,3 +1216,40 @@ body.page-id-2597 #care-contact-form .care-form-status:not(:empty) {
 	body.page-id-2597 #care-contact-form .care-control,
 	body.page-id-2597 #care-contact-form .care-submit { transition: none; }
 }
+
+/* Booking page: keep private individual sessions distinct from organization inquiries. */
+body.page-id-26 .lc-booking-services {
+	box-sizing: border-box;
+	width: min(100% - 48px, 1240px);
+	margin: 0 auto;
+	padding: clamp(52px, 7vw, 96px) 0;
+	color: #203440;
+}
+body.page-id-26 .lc-booking-services-intro { max-width: 760px; margin: 0 auto 34px; text-align: center; }
+body.page-id-26 .lc-booking-eyebrow { margin: 0 0 8px; color: #137a87; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+body.page-id-26 .lc-booking-services-intro h2 { margin: 0 0 12px; color: #174f55; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.12; }
+body.page-id-26 .lc-booking-services-intro > p:not(.lc-booking-eyebrow) { color: #52636d; line-height: 1.7; }
+body.page-id-26 .lc-booking-availability { display: inline-block; margin: 10px 0 0; padding: 10px 16px; border-radius: 999px; background: #edf6f5; color: #174f55 !important; font-size: .92rem; }
+body.page-id-26 .lc-booking-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+body.page-id-26 .lc-booking-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(22px, 2.5vw, 30px); border: 1px solid #e3ebec; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(25, 55, 65, .07); }
+body.page-id-26 .lc-booking-service-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0 0 16px; color: #137a87; font-size: .84rem; font-weight: 700; }
+body.page-id-26 .lc-booking-service-meta span { padding: 4px 10px; border-radius: 999px; background: #edf6f5; color: #0b535c; }
+body.page-id-26 .lc-booking-service-card h3 { margin: 0 0 12px; color: #174f55; font-size: 1.3rem; line-height: 1.3; }
+body.page-id-26 .lc-booking-service-card > p:not(.lc-booking-service-meta) { margin: 0 0 14px; color: #52636d; font-size: .96rem; line-height: 1.65; }
+body.page-id-26 .lc-booking-service-card .lc-booking-prerequisite { padding: 12px 14px; border-left: 3px solid #d7a94b; border-radius: 0 8px 8px 0; background: #fbf7ec; color: #3f4b50; font-size: .88rem; }
+body.page-id-26 .lc-booking-cta { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; margin-top: auto; padding: 11px 16px; border: 1px solid #137a87; border-radius: 7px; background: #137a87; color: #fff; font-weight: 700; text-align: center; text-decoration: none; transition: background-color .18s ease, transform .18s ease; }
+body.page-id-26 .lc-booking-cta:hover { background: #0b535c; color: #fff; transform: translateY(-1px); }
+body.page-id-26 .lc-booking-cta:focus-visible { outline: 3px solid #d7a94b; outline-offset: 3px; }
+body.page-id-26 .lc-booking-organization { display: flex; justify-content: space-between; align-items: center; gap: 28px; margin-top: 28px; padding: clamp(22px, 3vw, 34px); border: 1px solid #dfe8e9; border-radius: 14px; background: #f5f8f8; }
+body.page-id-26 .lc-booking-organization h3 { margin: 0 0 8px; color: #174f55; font-size: 1.35rem; }
+body.page-id-26 .lc-booking-organization p:not(.lc-booking-eyebrow) { max-width: 740px; margin: 0; color: #52636d; line-height: 1.65; }
+body.page-id-26 .lc-booking-cta-secondary { flex: 0 0 auto; background: transparent; color: #0b535c; }
+body.page-id-26 .lc-booking-cta-secondary:hover { background: #137a87; color: #fff; }
+@media (max-width: 900px) { body.page-id-26 .lc-booking-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+	body.page-id-26 .lc-booking-services { width: min(100% - 32px, 520px); padding: 42px 0; }
+	body.page-id-26 .lc-booking-service-grid { grid-template-columns: 1fr; gap: 14px; }
+	body.page-id-26 .lc-booking-organization { align-items: stretch; flex-direction: column; gap: 18px; }
+	body.page-id-26 .lc-booking-availability { border-radius: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { body.page-id-26 .lc-booking-cta { transition: none; } }
