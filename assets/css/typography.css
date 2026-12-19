@@ -31,7 +31,8 @@ body:not(#lakecare-type-override) :is(h3, h4, h5, h6,
   .elementor-element-80e311d .elementor-heading-title,
   .elementor-element-41f64fc .elementor-heading-title,
   .elementor-element-f031eb1 .elementor-heading-title,
-  .elementor-element-996a210 .elementor-heading-title) {
+  .elementor-element-996a210 .elementor-heading-title,
+  .elementor-251 :is(.elementor-element-3ce141b, .elementor-element-152f211, .elementor-element-310e5e2, .elementor-element-3c9a2ac, .elementor-element-863f2bf, .elementor-element-bfba9d0, .elementor-element-1027298, .elementor-element-43fce1e, .elementor-element-62d6117) .elementor-heading-title) {
   font-family: var(--lakecare-type-subheading-family) !important;
   font-size: var(--lakecare-type-subheading) !important;
   font-weight: 700 !important;
