@@ -914,3 +914,34 @@ body.page-id-1669 .elementor-1669 :is(.elementor-element-42d6a30,.elementor-elem
  body.page-id-1669 .elementor-1669 :is(.elementor-element-428c20a,.elementor-element-70101a6,.elementor-element-a496e42) { font-size:16px!important; }
  body.page-id-1669 .elementor-1669 :is(.elementor-element-2d9c5fa,.elementor-element-98fde69,.elementor-element-1df7f50) .elementor-icon-list-item { font-size:16px!important; }
 }
+
+/* Keep About content inset from the viewport and use real images rather than
+   Elementor lazy-loaded backgrounds, which can otherwise stay hidden. */
+body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90,.elementor-element-f0895ac) {
+ padding-left:clamp(24px,6vw,120px)!important;
+ padding-right:clamp(24px,6vw,120px)!important;
+}
+body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90,.elementor-element-f0895ac) > .e-con-inner {
+ width:100%!important;
+ max-width:1500px!important;
+ margin-inline:auto!important;
+}
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04) {
+ display:block!important;
+ overflow:hidden;
+ background:none!important;
+}
+body.page-id-1669 .elementor-1669 .lc-about-section-image {
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ object-fit:cover;
+}
+@media(max-width:767px) {
+ body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90,.elementor-element-f0895ac) {
+  padding-left:24px!important;
+  padding-right:24px!important;
+ }
+ body.page-id-1669 .elementor-1669 .elementor-element-ae91d04 { flex:0 0 auto!important; }
+}

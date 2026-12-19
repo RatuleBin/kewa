@@ -121,6 +121,7 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	$home = untrailingslashit( home_url( '/' ) );
 	$assets = lakecare_snapshot_asset_origin();
 	$theme_uri = get_template_directory_uri();
+	$content = str_replace( '{{LAKECARE_THEME}}', $theme_uri, $content );
 	// Keep the Elementskit glyph font available locally with the theme's bundled CSS.
 	$content = str_replace(
 		'{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=4.1.0',
