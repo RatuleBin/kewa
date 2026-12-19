@@ -801,7 +801,7 @@ body.page-id-2597 .lc-contact-page { box-sizing:border-box; max-width:none; marg
 body.page-id-2597 .lc-contact-image { min-height:620px; border-radius:10px; background:url('../images/contact-students.jpg') center/cover no-repeat; }
 body.page-id-2597 .lc-contact-form-section { box-sizing:border-box; width:100%; max-width:none; margin:0; padding:40px; border:1px solid #e1e6e8; border-radius:20px; background:#fff; box-shadow:0 16px 45px rgba(30,53,65,.09); }
 body.page-id-2597 #care-contact-form { font-family:Inter,Arial,sans-serif; color:#1d3340; }
-body.page-id-2597 .care-form-heading h3 { margin:0 0 10px; font:600 26px/1.25 Inter,Arial,sans-serif; color:#1d3340; }
+body.page-id-2597 .care-form-heading :is(h1,h3) { margin:0 0 10px; font:600 26px/1.25 Inter,Arial,sans-serif; color:#1d3340; }
 body.page-id-2597 .care-form-heading p { margin:0 0 26px; color:#647682; font-size:14px; line-height:1.55; }
 body.page-id-2597 .care-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; }
 body.page-id-2597 .care-form-group.full-width { grid-column:1/-1; }
@@ -1063,4 +1063,13 @@ body.home .elementor-251 .elementor-element-2c463ec { width:100%!important; max-
  body.home .elementor-251 #xs_client_2 .single-client { min-height:130px; }
  body.home .elementor-251 #xs_client_2 .single-client img { height:130px; }
  body.home .elementor-251 .elementor-element-dd5ad7a { padding:40px 24px!important; }
+}
+
+/* Reveal Elementor's entrance-animated snapshot content on Home and CareFirst Academy
+   even if the frontend animation JavaScript is delayed or unavailable. */
+body:is(.page-id-251, .page-id-2555) .elementor-invisible {
+	visibility: visible !important;
+	opacity: 1 !important;
+	animation: none !important;
+	transform: none !important;
 }
