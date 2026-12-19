@@ -17,6 +17,11 @@ The About Us “Our Team” button opens `/our-team/`. The theme creates the mis
 ## Typography
 The shared type scale is defined in `assets/css/typography.css`: headings are 40px (32px on mobile), subheadings are 24px (21px on mobile), and descriptions and buttons are 16px. Titles and subheadings use Judson; descriptions and buttons use Inter. The four font-family variables and four size variables in that file can be adjusted independently for the whole site; icon fonts are preserved.
 
+## Development and packaging
+The WordPress templates and hooks live in `functions.php`; CareFirst administration and activation are isolated in `inc/carefirst-admin.php`. Captured content belongs in `snapshots/`, page-specific CSS in `assets/css/snapshots/`, and shared frontend assets in `assets/`. Do not edit the ZIP directly: run `python3 scripts/build_theme_zip.py`, then `python3 tests/theme_package.py` and `python3 tests/site_consistency.py`. The package excludes development tests, build scripts, and the separately installed `mu-plugins` recovery tool.
+
+The Academy course catalog and dashboard require their companion shortcodes. If unavailable or disabled, visitors see an unavailable message rather than captured course IDs, prices, or nonfunctional enrollment controls.
+
 ## Install
 1. Use the provided `lakecare-theme.zip` package, or package the repository-root theme files into a theme ZIP.
 2. In WordPress, go to **Appearance → Themes → Add New → Upload Theme** and upload the ZIP.
