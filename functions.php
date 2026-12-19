@@ -193,6 +193,20 @@ function lakecare_snapshot_output_site_enhancements() {
 	if ( ! is_readable( $file ) ) { return; }
 	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) md5_file( $file ) );
 	echo '<link rel="stylesheet" id="lakecare-site-enhancements-css" href="' . esc_url( $url ) . '" media="all" />' . "\n";
+	// Keep these two requested footer treatments explicit and last in the cascade, including over Elementor inline styles.
+	echo '<style id="lakecare-footer-color-fixes">
+	body .elementor-location-footer .elementor-element-19c21e7,
+	body .elementor-location-footer .elementor-element-19c21e7 * { color: #000 !important; }
+	body .elementor-location-footer .elementor-element-19c21e7 svg,
+	body .elementor-location-footer .elementor-element-19c21e7 svg * { fill: currentColor !important; }
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button,
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button:hover,
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button:focus-visible {
+		background: #fff !important; background-color: #fff !important; background-image: none !important;
+		border-color: #fff !important; color: #153f45 !important;
+	}
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button * { color: #153f45 !important; }
+	</style>' . "\n";
 	$responsive_file = get_template_directory() . '/assets/css/responsive-overrides.css';
 	if ( is_readable( $responsive_file ) ) {
 		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) md5_file( $responsive_file ) );
