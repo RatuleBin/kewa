@@ -130,7 +130,7 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	// Serve captured media from the theme when a bundled copy exists. Plugin CSS and other
 	// runtime assets remain on the source asset origin because companion plugins provide them.
 	$content = preg_replace_callback(
-		'~(?:\{\{LAKECARE_HOME\}\}|https?://olive-koala-859332\.hostingersite\.com)/wp-content/uploads/(\d{4}/\d{2}/[^?"\'<>\s,]+)~i',
+		'~(?:\{\{LAKECARE_HOME\}\}|https?://olive-koala-859332\.hostingersite\.com)/wp-content/uploads/(elementor/css/[^?"\'<>\s,]+|\d{4}/\d{2}/[^?"\'<>\s,]+)~i',
 		static function ( $match ) use ( $theme_uri ) {
 			$relative = $match[1];
 			$local = get_template_directory() . '/assets/images/uploads/' . $relative;
@@ -333,20 +333,6 @@ function lakecare_snapshot_content( $slug ) {
 	$html = lakecare_snapshot_localize_img_srcset( $html );
 	// Keep the About page readable if Elementor's entrance-animation scripts fail to initialize.
 	if ( 'about-us' === $slug ) { $html = preg_replace( '/\\belementor-invisible\\b/', '', $html ); }
-	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
-		$form = do_shortcode( '[care_contact_form]' );
-		// Only replace the captured working markup when the plugin returned an actual form
-		// with user-facing controls; a partial wrapper must not blank the contact section.
-		$has_form = is_string( $form ) && preg_match( '~<form\b~i', $form );
-		$control_count = is_string( $form ) ? preg_match_all( '~<(?:input|select|textarea)\b~i', $form, $unused_controls ) : 0;
-		$has_contact_fields = is_string( $form ) && $control_count >= 4
-			&& preg_match( '~<label\b~i', $form )
-			&& preg_match( '~<textarea\b~i', $form )
-			&& preg_match( '~<input\b[^>]*type=["\x27]email~i', $form );
-		if ( $has_form && $has_contact_fields ) {
-			$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
-		}
-	}
 	if ( 'booking-now' === $slug ) {
 		$booking_enabled = lakecare_forms_is_enabled( 'booking-now' );
 		$booking = $booking_enabled && shortcode_exists( 'session_booking' ) ? trim( do_shortcode( '[session_booking]' ) ) : '';
@@ -457,7 +443,7 @@ function lakecare_forms_catalog() {
 	return array(
 		'care-media' => array( 'label' => 'CARE Media inquiry', 'page' => 'CARE Media', 'owner' => 'theme', 'form_id' => 'cmInquiryForm' ),
 		'partnership' => array( 'label' => 'Partnership inquiry', 'page' => 'Partnership', 'owner' => 'theme', 'form_id' => 'lcPartnerForm' ),
-		'contact-us' => array( 'label' => 'Contact inquiry (plugin + fallback)', 'page' => 'Contact Us', 'owner' => 'LakeCare Forms plugin (native) / theme fallback', 'form_id' => 'careCustomContactForm', 'theme_fallback' => true ),
+		'contact-us' => array( 'label' => 'Contact inquiry', 'page' => 'Contact Us', 'owner' => 'theme', 'form_id' => 'careCustomContactForm', 'theme_fallback' => true ),
 		'booking-now' => array( 'label' => 'Session booking', 'page' => 'Booking Now', 'owner' => 'Session Booking plugin', 'form_id' => '' ),
 		'carefirst-academy' => array( 'label' => 'Course/enrollment forms', 'page' => 'Carefirst Academy', 'owner' => 'CareFirst Academy plugin', 'form_id' => '' ),
 		'student-dashboard' => array( 'label' => 'Student dashboard forms', 'page' => 'Student Dashboard', 'owner' => 'CareFirst Academy plugin', 'form_id' => '' ),
