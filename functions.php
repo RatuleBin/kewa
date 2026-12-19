@@ -531,6 +531,48 @@ function lakecare_forms_register_entry_type() {
 }
 add_action( 'init', 'lakecare_forms_register_entry_type' );
 
+/** Activate the installed companion LMS once when this theme is activated. */
+function lakecare_activate_companion_academy() {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	delete_transient( 'lakecare_academy_activation_notice' );
+	$candidates = array();
+	foreach ( get_plugins() as $file => $plugin ) {
+		// The captured site identifies its LMS directory as carefirst-courses.
+		if ( 0 === strpos( $file, 'carefirst-courses/' ) ) { $candidates[] = $file; }
+	}
+	if ( 1 !== count( $candidates ) ) {
+		$message = $candidates
+			? 'Multiple plugins were found in the CareFirst Courses directory. Activate the correct LMS manually.'
+			: 'CareFirst Courses is not installed. Install the genuine companion plugin, then activate it from Plugins.';
+		set_transient( 'lakecare_academy_activation_notice', $message, WEEK_IN_SECONDS );
+		return;
+	}
+	$file = $candidates[0];
+	if ( is_plugin_active( $file ) ) { return; }
+	if ( ! current_user_can( 'activate_plugin', $file ) ) {
+		set_transient( 'lakecare_academy_activation_notice', 'CareFirst Courses could not be activated automatically. Ask an administrator with plugin activation permissions to activate it.', WEEK_IN_SECONDS );
+		return;
+	}
+	if ( is_multisite() && is_network_only_plugin( $file ) ) {
+		set_transient( 'lakecare_academy_activation_notice', 'CareFirst Courses requires network activation. Ask a network administrator to activate it.', WEEK_IN_SECONDS );
+		return;
+	}
+	$result = activate_plugin( $file );
+	if ( is_wp_error( $result ) ) {
+		set_transient( 'lakecare_academy_activation_notice', 'CareFirst Courses could not be activated automatically: ' . $result->get_error_message(), WEEK_IN_SECONDS );
+	}
+}
+add_action( 'after_switch_theme', 'lakecare_activate_companion_academy' );
+
+function lakecare_academy_activation_admin_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) { return; }
+	$message = get_transient( 'lakecare_academy_activation_notice' );
+	if ( ! $message ) { return; }
+	delete_transient( 'lakecare_academy_activation_notice' );
+	echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
+}
+add_action( 'admin_notices', 'lakecare_academy_activation_admin_notice' );
+
 /** Provide an administrator entry point without replacing the standalone LMS. */
 function lakecare_academy_register_admin_page() {
 	add_menu_page( 'CareFirst Academy', 'CareFirst Academy', 'manage_options', 'lakecare-academy', 'lakecare_academy_admin_page', 'dashicons-welcome-learn-more', 58 );
