@@ -346,13 +346,21 @@ function lakecare_snapshot_content( $slug ) {
 		if ( $has_booking_root ) {
 			$booking = preg_replace_callback( '~<div\b(?=[^>]*class="[^"]*\bssb-app\b)[^>]*>~i', static function ( $match ) {
 				$root = $match[0];
-				if ( ! preg_match( '~\bid="~i', $root ) ) { $root = preg_replace( '~<div\b~i', '<div id="lakecare-booking-form"', $root, 1 ); }
-				return $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecare.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecare.com">our team</a>.</p></noscript>';
+				$anchor = '';
+				if ( ! preg_match( '~\bid="([^"]*)"~i', $root, $id_match ) ) {
+					$root = preg_replace( '~<div\b~i', '<div id="lakecare-booking-form" tabindex="-1"', $root, 1 );
+				} elseif ( 'lakecare-booking-form' !== $id_match[1] ) {
+					// Preserve a plugin-owned root ID while giving snapshot booking buttons a stable target.
+					$anchor = '<span id="lakecare-booking-form" class="lakecare-booking-anchor" tabindex="-1"></span>';
+				} elseif ( ! preg_match( '~\btabindex="~i', $root ) ) {
+					$root = substr( $root, 0, -1 ) . ' tabindex="-1">';
+				}
+				return $anchor . $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecare.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecare.com">our team</a>.</p></noscript>';
 			}, $booking, 1 );
 		} else {
 			$booking = ! $booking_enabled
-				? '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily paused.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>'
-			: '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>';
+				? '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" tabindex="-1" role="status"><strong>Online booking is temporarily paused.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>'
+			: '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" tabindex="-1" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>';
 		}
 		$html = preg_replace_callback( '~<div\b[^>]*class="[^"]*\bssb-app\b[^"]*"[^>]*></div>~i', static function () use ( $booking ) { return $booking; }, $html, 1 );
 		$html = str_replace( 'href="#"', 'href="#lakecare-booking-form"', $html );
