@@ -945,3 +945,55 @@ body.page-id-1669 .elementor-1669 .lc-about-section-image {
  }
  body.page-id-1669 .elementor-1669 .elementor-element-ae91d04 { flex:0 0 auto!important; }
 }
+
+/* CareFirst Academy reference spacing: a shared gutter and predictable inner
+   layouts, independent of Elementor's widget and container defaults. */
+body.page-id-2555 .elementor-2555 {
+ --academy-reference-gutter: clamp(24px, 7.7vw, 148px);
+}
+body.page-id-2555 .elementor-2555 :is(.elementor-element-5cdd417,.elementor-element-a363bff,.elementor-element-c44ed9e,.elementor-element-f111ee6) {
+ box-sizing:border-box;
+ padding-left:var(--academy-reference-gutter)!important;
+ padding-right:var(--academy-reference-gutter)!important;
+}
+body.page-id-2555 .elementor-2555 :is(.elementor-element-5cdd417,.elementor-element-a363bff,.elementor-element-c44ed9e,.elementor-element-f111ee6) > .e-con-inner {
+ box-sizing:border-box;
+ width:100%!important;
+ max-width:1624px!important;
+ margin-inline:auto!important;
+ padding:0!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+}
+body.page-id-2555 .elementor-2555 :is(.elementor-element-8c098fe,.elementor-element-84bf652,.elementor-element-f031eb1,.elementor-element-a9bc667,.elementor-element-61a05a0) {
+ width:100%!important;
+ max-width:none!important;
+}
+body.page-id-2555 .elementor-2555 :is(.elementor-element-8c098fe,.elementor-element-84bf652,.elementor-element-a9bc667) .elementor-heading-title { margin:0 0 16px!important; }
+body.page-id-2555 .elementor-2555 :is(.elementor-element-f100b95,.elementor-element-3be1fc3,.elementor-element-bcc8a3b) p { margin:0!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc { width:100%!important; margin-top:32px!important; align-items:stretch!important; }
+/* Each captured mission card already has two nested containers. Reset their
+   Elementor padding so it does not double the card's padding. */
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc > .elementor-element { box-sizing:border-box; min-height:0!important; padding:24px!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc > .elementor-element > .elementor-element,
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc > .elementor-element > .elementor-element > .elementor-element {
+ width:100%!important; padding:0!important;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc .elementor-icon { width:56px!important; height:56px!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-b015c37 { margin-top:32px!important; }
+body.page-id-2555 .elementor-2555 .cfl-wrap { box-sizing:border-box; width:min(100%,1500px)!important; margin-inline:auto!important; }
+body.page-id-2555 .elementor-2555 .cfl-card { display:flex!important; flex-direction:column!important; height:100%!important; }
+body.page-id-2555 .elementor-2555 .cfl-card-img { display:block!important; width:100%!important; height:auto!important; aspect-ratio:16/9!important; object-fit:cover!important; }
+body.page-id-2555 .elementor-2555 .cfl-card-body { display:flex!important; flex:1 1 auto!important; flex-direction:column!important; min-height:0!important; }
+body.page-id-2555 .elementor-2555 .cfl-card-foot { margin-top:auto!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-996a210 { margin:32px 0 24px!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-996a210 > .elementor-element { display:flex!important; align-items:center!important; justify-content:center!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-7535db4 { box-sizing:border-box; width:100%!important; margin:0!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-d800fd6 { width:100%!important; align-items:center!important; text-align:center!important; }
+body.page-id-2555 .elementor-2555 .elementor-element-61a05a0 .elementor-heading-title { text-align:center!important; }
+@media(max-width:767px) {
+ body.page-id-2555 .elementor-2555 { --academy-reference-gutter:24px; }
+ body.page-id-2555 .elementor-2555 .elementor-element-41f64fc { margin-top:24px!important; }
+ body.page-id-2555 .elementor-2555 .elementor-element-7535db4 { padding:40px 24px!important; }
+}
