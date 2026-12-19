@@ -2,6 +2,70 @@
 /** LakeCare theme recreated from the repository's current WordPress-rendered page files. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+/** Schedule a daily cleanup of expired WordPress transients (not active page/object caches). */
+function lakecare_schedule_cache_cleanup() {
+	if ( ! wp_next_scheduled( 'lakecare_daily_cache_cleanup' ) ) {
+		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'lakecare_daily_cache_cleanup' );
+	}
+}
+add_action( 'init', 'lakecare_schedule_cache_cleanup' );
+add_action( 'after_switch_theme', 'lakecare_schedule_cache_cleanup' );
+
+/** Delete expired transient values and their timeout markers from the current site's options table. */
+function lakecare_cleanup_expired_transients() {
+	global $wpdb;
+	$now = time();
+	$options = $wpdb->options;
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE timeout_row, value_row
+			FROM {$options} AS timeout_row
+			LEFT JOIN {$options} AS value_row
+				ON value_row.option_name = REPLACE(timeout_row.option_name, '_transient_timeout_', '_transient_')
+			WHERE timeout_row.option_name LIKE %s
+			AND CAST(timeout_row.option_value AS UNSIGNED) < %d",
+			$wpdb->esc_like( '_transient_timeout_' ) . '%',
+			$now
+		)
+	);
+	// Site transients live in sitemeta on multisite and options on single-site installs.
+	if ( is_multisite() ) {
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE timeout_row, value_row
+				FROM {$wpdb->sitemeta} AS timeout_row
+				LEFT JOIN {$wpdb->sitemeta} AS value_row
+					ON value_row.meta_key = REPLACE(timeout_row.meta_key, '_site_transient_timeout_', '_site_transient_')
+					AND value_row.site_id = timeout_row.site_id
+				WHERE timeout_row.meta_key LIKE %s
+				AND CAST(timeout_row.meta_value AS UNSIGNED) < %d",
+				$wpdb->esc_like( '_site_transient_timeout_' ) . '%',
+				$now
+			)
+		);
+	} else {
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE timeout_row, value_row
+				FROM {$options} AS timeout_row
+				LEFT JOIN {$options} AS value_row
+					ON value_row.option_name = REPLACE(timeout_row.option_name, '_site_transient_timeout_', '_site_transient_')
+				WHERE timeout_row.option_name LIKE %s
+				AND CAST(timeout_row.option_value AS UNSIGNED) < %d",
+				$wpdb->esc_like( '_site_transient_timeout_' ) . '%',
+				$now
+			)
+		);
+	}
+}
+add_action( 'lakecare_daily_cache_cleanup', 'lakecare_cleanup_expired_transients' );
+
+/** Remove the scheduled task when the theme is switched off. */
+function lakecare_unschedule_cache_cleanup() {
+	wp_clear_scheduled_hook( 'lakecare_daily_cache_cleanup' );
+}
+add_action( 'switch_theme', 'lakecare_unschedule_cache_cleanup' );
+
 function lakecare_snapshot_pages() {
 	return array(
 		'home' => array( 'title' => 'LakeCare', 'classes' => array( 'home', 'wp-singular', 'page-template-default', 'page', 'page-id-251', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-251' ) ),
