@@ -5,6 +5,9 @@ This standalone theme was assembled from the latest rendered page files tracked 
 ## Brand consistency
 All pages use the supplied Care Advocacy visual system: Judson headings, Inter body and buttons, primary teal (#137A87) with deep teal (#0B535C), pale teal fills (#EBF6F7 and #F3FAFB), high-contrast text colors (headings #0F172A, body copy #334155, secondary copy #475569, quiet metadata #64748B, teal links #137A87), soft white surfaces (#F8FAFC and #FFFFFF), 22/16/10px radii, and subtle teal/slate shadows. The responsive type scale follows the supplied page's display and card hierarchy. The shared stylesheet is loaded after captured page and plugin CSS and rebinds page-specific palette and font variables to the shared brand tokens, while preserving intentional contrast such as white text over dark hero imagery. White text is used on the dark callouts, course dialog headers, and the Home carousel, where a dark overlay improves contrast over photographs; light cards and form fields retain dark text. Smooth anchor scrolling respects reduced-motion preferences.
 
+## Typography
+The shared type scale is defined in `assets/css/typography.css`: headings are 40px (32px on mobile), subheadings are 24px (21px on mobile), and descriptions and buttons are 16px. Headings use Judson; descriptions and buttons use Inter. Edit the four CSS variables there to adjust the scale sitewide.
+
 ## Install
 1. Use the provided `lakecare-theme.zip` package, or package the repository-root theme files into a theme ZIP.
 2. In WordPress, go to **Appearance → Themes → Add New → Upload Theme** and upload the ZIP.
