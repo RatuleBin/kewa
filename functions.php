@@ -169,7 +169,13 @@ function lakecare_snapshot_enqueue_inline_css() {
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_inline_css', 5 );
 
+/** Let the companion LMS own its full-screen dashboard and styles. */
+function lakecare_uses_academy_dashboard() {
+	return function_exists( 'carefirst_is_dashboard_page' ) && carefirst_is_dashboard_page() && apply_filters( 'carefirst_lms_dashboard_fullscreen', true );
+}
+
 function lakecare_snapshot_head_assets() {
+	if ( lakecare_uses_academy_dashboard() ) { return; }
 	$slug = lakecare_snapshot_slug();
 	$file = get_template_directory() . '/snapshots/' . $slug . '-head.html';
 	if ( ! isset( lakecare_snapshot_pages()[ $slug ] ) || ! is_readable( $file ) ) { return; }
@@ -191,6 +197,7 @@ add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
 
 /** Load the global brand layer after captured/plugin styles on every front-end template. */
 function lakecare_snapshot_output_site_enhancements() {
+	if ( lakecare_uses_academy_dashboard() ) { return; }
 	$file = get_template_directory() . '/assets/css/site-enhancements.css';
 	if ( ! is_readable( $file ) ) { return; }
 	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) md5_file( $file ) );
@@ -235,6 +242,7 @@ add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );
 
 /** Reuse the current WordPress-registered page scripts where possible, so Elementor gets fresh dependencies. */
 function lakecare_snapshot_enqueue_scripts() {
+	if ( lakecare_uses_academy_dashboard() ) { return; }
 	$slug = lakecare_snapshot_slug();
 	$file = get_template_directory() . '/snapshots/scripts.json';
 	if ( ! isset( lakecare_snapshot_pages()[ $slug ] ) || ! is_readable( $file ) ) { return; }
@@ -413,6 +421,7 @@ function lakecare_snapshot_content( $slug ) {
 }
 
 function lakecare_snapshot_template( $template ) {
+	if ( lakecare_uses_academy_dashboard() ) { return $template; }
 	$slug = lakecare_snapshot_slug();
 	if ( isset( lakecare_snapshot_pages()[ $slug ] ) && is_readable( get_template_directory() . '/snapshots/' . $slug . '.html' ) ) {
 		return get_template_directory() . '/page-snapshot.php';
