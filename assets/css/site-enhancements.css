@@ -765,6 +765,22 @@ body .elementor-location-footer .elementor-element-19c21e7 :is(.elementor-headin
 body .elementor-location-footer .elementor-element-19c21e7 .elementor-heading-title {
 	color: #000000 !important;
 }
+/* Distinguish the footer contact details with a deep, high-contrast brand teal. */
+body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-text,
+body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-item a {
+	color: #174F55 !important;
+	font-weight: 700 !important;
+}
+body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-icon,
+body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-icon svg {
+	color: #147B80 !important;
+	fill: currentColor !important;
+}
+body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-item a:hover,
+body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-item a:focus-visible {
+	color: #0A3439 !important;
+	text-decoration: underline !important;
+}
 body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item a:hover,
 body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item a:focus-visible {
 	color: #153f45 !important;

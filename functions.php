@@ -197,6 +197,12 @@ function lakecare_snapshot_output_site_enhancements() {
 	echo '<style id="lakecare-footer-color-fixes">
 	body .elementor-location-footer .elementor-element-19c21e7,
 	body .elementor-location-footer .elementor-element-19c21e7 * { color: #000 !important; }
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-text,
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-item a {
+		color: #174F55 !important; font-weight: 700 !important;
+	}
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-icon,
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-icon svg { color: #147B80 !important; fill: currentColor !important; }
 	body .elementor-location-footer .elementor-element-19c21e7 svg,
 	body .elementor-location-footer .elementor-element-19c21e7 svg * { fill: currentColor !important; }
 	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button,
