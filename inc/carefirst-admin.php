@@ -197,4 +197,3 @@ function lakecare_academy_admin_page() {
 	</div>
 	<?php
 }
-
