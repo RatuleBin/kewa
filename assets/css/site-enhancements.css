@@ -775,3 +775,24 @@ body .elementor-location-footer .elementor-element-7c48447f .elementor-button:fo
 body .elementor-location-footer .elementor-element-7c48447f .elementor-button :is(span, i, svg) {
 	color: #153f45 !important;
 }
+
+/* Contact Us: restore the original image-and-form composition. */
+body.page-id-2597 .lc-contact-page { box-sizing:border-box; max-width:none; margin:0; padding:100px max(24px, calc((100% - 1624px) / 2)); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:70px; align-items:stretch; background:#f5f5f5; }
+body.page-id-2597 .lc-contact-image { min-height:620px; border-radius:10px; background:url('../images/contact-students.jpg') center/cover no-repeat; }
+body.page-id-2597 .lc-contact-form-section { box-sizing:border-box; width:100%; max-width:none; margin:0; padding:40px; border:1px solid #e1e6e8; border-radius:20px; background:#fff; box-shadow:0 16px 45px rgba(30,53,65,.09); }
+body.page-id-2597 #care-contact-form { font-family:Inter,Arial,sans-serif; color:#1d3340; }
+body.page-id-2597 .care-form-heading h3 { margin:0 0 10px; font:600 26px/1.25 Inter,Arial,sans-serif; color:#1d3340; }
+body.page-id-2597 .care-form-heading p { margin:0 0 26px; color:#647682; font-size:14px; line-height:1.55; }
+body.page-id-2597 .care-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; }
+body.page-id-2597 .care-form-group.full-width { grid-column:1/-1; }
+body.page-id-2597 .care-form-label { display:flex; justify-content:space-between; margin:0 0 6px; color:#203440; font-size:13px; font-weight:700; }
+body.page-id-2597 .care-required { color:#147984; }
+body.page-id-2597 .care-optional { color:#8897a0; font-size:12px; font-weight:400; }
+body.page-id-2597 #care-contact-form .care-control { box-sizing:border-box; width:100%; height:48px; padding:12px 14px; border:1px solid #d9e1e3; border-radius:9px; background:#fbfcfc; color:#263d49; font:14px/1.4 Inter,Arial,sans-serif; }
+body.page-id-2597 #care-contact-form .care-control::placeholder { color:#9aa8b1; }
+body.page-id-2597 #care-contact-form textarea.care-control { min-height:116px; resize:vertical; }
+body.page-id-2597 #care-contact-form .care-submit { display:flex; justify-content:center; align-items:center; gap:12px; width:100%; margin-top:22px; padding:15px; border:0; border-radius:9px; background:#137a87; color:#fff; font:700 14px/1.4 Inter,Arial,sans-serif; cursor:pointer; }
+body.page-id-2597 #care-contact-form .care-submit:hover { background:#0b535c; }
+body.page-id-2597 .care-form-footnote { margin:14px 0 0; text-align:center; color:#82939e; font-size:12px; line-height:1.5; }
+@media(max-width:767px) { body.page-id-2597 .lc-contact-page { grid-template-columns:1fr; gap:24px; padding:40px 20px; } body.page-id-2597 .lc-contact-image { min-height:360px; } body.page-id-2597 .lc-contact-form-section { padding:24px; } }
+@media(max-width:480px) { body.page-id-2597 .care-form-grid { grid-template-columns:1fr; } body.page-id-2597 .care-form-group.full-width { grid-column:auto; } }
