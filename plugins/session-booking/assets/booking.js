@@ -33,6 +33,8 @@
 		var pre = locked || new URLSearchParams(window.location.search).get('service') || '';
 		var t = C.today.split('-');
 		var st = { step: 1, svc: null, date: null, time: null, slots: null, result: '', name: '', view: new Date(+t[0], +t[1] - 1, 1) };
+		var slotRequest = 0;
+		var bookingPending = false;
 
 		var found = C.services.filter(function (s) { return s.id === pre || s.slug === pre; })[0];
 		if (found) { st.svc = found; st.step = 2; }
@@ -154,14 +156,17 @@
 		}
 
 		function load() {
-			var date = st.date, fd = new FormData();
-			fd.append('service', st.svc.id);
+			var date = st.date, service = st.svc.id, requestId = ++slotRequest, fd = new FormData();
+			fd.append('service', service);
 			fd.append('date', date);
 			send('ssb_slots', fd).then(function (r) {
-				if (st.date !== date) { return; }
+				if (requestId !== slotRequest || st.date !== date || !st.svc || st.svc.id !== service) { return; }
 				st.slots = r.success ? r.data.slots : [];
 				render({ focus: '.ssb-slot' });
-			}).catch(function () { st.slots = []; render(); });
+			}).catch(function () {
+				if (requestId !== slotRequest || st.date !== date || !st.svc || st.svc.id !== service) { return; }
+				st.slots = []; render();
+			});
 		}
 
 		function top() { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -171,12 +176,15 @@
 			if (!b || !root.contains(b)) { return; }
 			var a = b.getAttribute('data-act');
 			if (a === 'pick') {
+				slotRequest++;
 				st.svc = byId(b.getAttribute('data-id')); st.step = 2; st.date = st.time = st.slots = null; render({ enter: true }); top();
 			} else if (a === 'prev' || a === 'next') {
 				st.view.setMonth(st.view.getMonth() + (a === 'next' ? 1 : -1)); render({ focus: '[data-act="' + a + '"]:not([disabled])' });
 			} else if (a === 'day') {
+				slotRequest++;
 				st.date = b.getAttribute('data-date'); st.time = null; st.slots = null; render({ focus: '[data-date="' + st.date + '"]' }); load();
 			} else if (a === 'time') {
+				if (!st.slots || !st.slots.some(function (slot) { return slot.value === b.getAttribute('data-time'); })) { return; }
 				st.time = b.getAttribute('data-time'); st.step = 3; render({ enter: true }); top();
 			} else if (a === 'back') {
 				if (st.step === 3) { st.step = 2; } else if (st.step === 2 && !locked) { st.step = 1; }
@@ -197,6 +205,7 @@
 			nameEl.setAttribute('aria-invalid', nameBad ? 'true' : 'false');
 			emailEl.setAttribute('aria-invalid', emailBad ? 'true' : 'false');
 			msg.textContent = '';
+			if (bookingPending) { return; }
 			if (nameBad || emailBad) { msg.textContent = 'Enter your name and a valid email address.'; (nameBad ? nameEl : emailEl).focus(); return; }
 			if (st.svc.prereq.length && f.querySelectorAll('.ssb-prereq input:not(:checked)').length) { msg.textContent = 'Confirm every item under "Before you book" to continue.'; return; }
 
@@ -204,12 +213,13 @@
 			fd.append('service', st.svc.id);
 			fd.append('date', st.date);
 			fd.append('time', st.time);
+			bookingPending = true;
 			btn.disabled = true; btn.textContent = 'Booking\u2026';
 
 			send('ssb_book', fd).then(function (r) {
 				if (r.success) { st.name = name; st.result = r.data.message; st.step = 4; render({ enter: true }); top(); }
-				else { msg.textContent = (r.data && r.data.message) || 'Something went wrong. Try again.'; btn.disabled = false; btn.textContent = 'Confirm booking'; }
-			}).catch(function () { msg.textContent = 'Network error. Check your connection and try again.'; btn.disabled = false; btn.textContent = 'Confirm booking'; });
+				else { msg.textContent = (r.data && r.data.message) || 'Something went wrong. Try again.'; bookingPending = false; btn.disabled = false; btn.textContent = 'Confirm booking'; }
+			}).catch(function () { msg.textContent = 'Network error. Check your connection and try again.'; bookingPending = false; btn.disabled = false; btn.textContent = 'Confirm booking'; });
 		});
 
 		render();

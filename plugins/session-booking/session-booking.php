@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Session Booking
  * Description: Appointment booking for discovery calls and one-on-one sessions. Add it to any page with the shortcode [session_booking].
- * Version: 1.6.0
+ * Version: 1.6.1
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.6.0' );
+define( 'SSB_VERSION', '1.6.1' );
 define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';
@@ -593,9 +593,17 @@ final class SSB {
 			}
 		}
 
+		// Serialize bookings for this local calendar day so simultaneous requests cannot
+		// both pass the availability check and reserve overlapping time slots.
+		$lock_name = 'ssb_' . substr( md5( $wpdb->prefix . '|' . $date ), 0, 32 );
+		$locked = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock_name ) );
+		if ( '1' !== (string) $locked ) {
+			wp_send_json_error( [ 'message' => 'We could not safely reserve this time. Please try again.' ] );
+		}
 		$valid = wp_list_pluck( self::get_slots( $service, $date ), 'value' );
 		if ( ! preg_match( '/^\d{2}:\d{2}$/', $time ) || ! in_array( $time, $valid, true ) ) {
-			wp_send_json_error( [ 'message' => 'Sorry, that time is no longer available. Please pick another.' ] );
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock_name ) );
+			wp_send_json_error( [ 'message' => 'Sorry, that time was just booked. Choose another available time.' ] );
 		}
 
 		$tz    = self::timezone();
@@ -616,6 +624,7 @@ final class SSB {
 			'prereq'   => $svc['prereq'] ? 1 : 0,
 			'created'  => wp_date( 'Y-m-d H:i:s', time(), $tz ),
 		] );
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock_name ) );
 		if ( ! $ok ) {
 			wp_send_json_error( [ 'message' => 'Something went wrong. Please try again.' ] );
 		}

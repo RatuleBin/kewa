@@ -82,9 +82,8 @@
 			status.setAttribute('role', 'status');
 			status.setAttribute('aria-live', 'polite');
 			status.setAttribute('aria-atomic', 'true');
-			var originalText = button ? button.textContent : '';
-			if (button) { button.disabled = true; button.textContent = 'Sending…'; }
-			status.textContent = '';
+			if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+			status.textContent = 'Sending…';
 			status.classList.remove('is-success', 'is-error');
 
 			var payload = new FormData(form);
@@ -110,7 +109,7 @@
 					status.classList.add('is-error');
 				})
 				.finally(function () {
-					if (button) { button.disabled = false; button.textContent = originalText; }
+					if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
 				});
 		});
 	});
