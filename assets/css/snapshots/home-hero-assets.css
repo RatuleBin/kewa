@@ -223,3 +223,28 @@
 		animation: none !important;
 	}
 }
+
+/* Keep the four card subtitles visible and legible even when Elementor's animation
+   runtime is delayed or unavailable. */
+.elementor-251 :is(.elementor-element-3ce141b, .elementor-element-152f211, .elementor-element-310e5e2, .elementor-element-3c9a2ac),
+.elementor-251 :is(.elementor-element-3ce141b, .elementor-element-152f211, .elementor-element-310e5e2, .elementor-element-3c9a2ac) .elementor-heading-title {
+	visibility: visible !important;
+	opacity: 1 !important;
+	animation: none !important;
+	transform: none !important;
+}
+.elementor-251 :is(.elementor-element-3ce141b, .elementor-element-152f211, .elementor-element-310e5e2, .elementor-element-3c9a2ac) .elementor-heading-title {
+	max-width: 34ch;
+	margin: 0 auto 16px;
+	color: #fff !important;
+	font-size: clamp(1.05rem, 2.2vw, 1.55rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+@media (max-width: 767px) {
+	.elementor-251 :is(.elementor-element-3ce141b, .elementor-element-152f211, .elementor-element-310e5e2, .elementor-element-3c9a2ac) .elementor-heading-title {
+		max-width: 28ch;
+		font-size: clamp(1rem, 4.2vw, 1.25rem) !important;
+	}
+}
