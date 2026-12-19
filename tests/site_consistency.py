@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Check shared snapshot structure without needing a WordPress installation."""
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAPSHOTS = ROOT / 'snapshots'
+PAGES = sorted(p for p in SNAPSHOTS.glob('*.html') if not p.name.endswith('-head.html'))
+SLUGS = {p.stem for p in PAGES}
+
+class Snapshot(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.h1 = 0
+        self.footer = 0
+        self.links = []
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'h1': self.h1 += 1
+        if tag == 'footer': self.footer += 1
+        if tag == 'a' and 'href' in attrs: self.links.append(attrs['href'])
+        if tag == 'img' and 'src' in attrs: self.images.append(attrs['src'])
+
+for path in PAGES:
+    source = path.read_text(encoding='utf-8')
+    cleaned = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', source, flags=re.I | re.S)
+    page = Snapshot()
+    page.feed(cleaned)
+    assert (SNAPSHOTS / (path.stem + '-head.html')).exists(), f'{path.name}: missing head'
+    assert (ROOT / 'assets/css/snapshots' / (path.stem + '.css')).exists(), f'{path.name}: missing CSS'
+    if path.stem == 'student-dashboard':
+        assert 'id="cfd-app"' in source, 'dashboard plugin mount missing'
+        continue  # The dashboard deliberately owns its UI and chrome.
+    assert page.h1 == 1, f'{path.name}: expected one H1, got {page.h1}'
+    assert page.footer == 1, f'{path.name}: expected shared footer'
+    for href in page.links:
+        if not href.startswith('/') or href.startswith('//'): continue
+        target = href.split('#', 1)[0].split('?', 1)[0].strip('/')
+        if target and not target.startswith('wp-'):
+            assert target in SLUGS, f'{path.name}: unknown page {href}'
+    for src in page.images:
+        if src.startswith('{{LAKECARE_THEME}}/assets/'):
+            assert (ROOT / src.replace('{{LAKECARE_THEME}}/', '')).is_file(), f'{path.name}: missing image {src}'
+
+about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
+assert 'href="/our-team/"' in about, 'About Us team link missing'
+typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
+for role in ('heading', 'subheading', 'description', 'button'):
+    assert f'--lakecare-type-{role}-family:' in typography
+    assert f'--lakecare-type-{role}:' in typography
+print(f'Checked {len(PAGES)} page snapshots, shared routes, and typography roles.')

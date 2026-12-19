@@ -220,6 +220,11 @@ function lakecare_snapshot_output_site_enhancements() {
 		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) md5_file( $responsive_file ) );
 		echo '<link rel="stylesheet" id="lakecare-responsive-overrides-css" href="' . esc_url( $responsive_url ) . '" media="all" />' . "\n";
 	}
+	$consistency_file = get_template_directory() . '/assets/css/consistency.css';
+	if ( is_readable( $consistency_file ) ) {
+		$consistency_url = get_template_directory_uri() . '/assets/css/consistency.css?ver=' . rawurlencode( (string) md5_file( $consistency_file ) );
+		echo '<link rel="stylesheet" id="lakecare-consistency-css" href="' . esc_url( $consistency_url ) . '" media="all" />' . "\n";
+	}
 	$typography_file = get_template_directory() . '/assets/css/typography.css';
 	if ( is_readable( $typography_file ) ) {
 		$typography_url = get_template_directory_uri() . '/assets/css/typography.css?ver=' . rawurlencode( (string) md5_file( $typography_file ) );
