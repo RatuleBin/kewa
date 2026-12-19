@@ -856,3 +856,45 @@ body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button {
  body.page-id-2555 .elementor-2555 .cfl-wrap { width:100%!important; }
  body.page-id-2555 .elementor-2555 .elementor-element-996a210 .elementor-heading-title { font-size:21px!important; }
 }
+
+/* About Us: restore the original full-width photo and paired-section layout. */
+body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b {
+ box-sizing:border-box; min-height:560px!important; padding:45px 24px!important;
+ background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/05/Untitled-design-1.png') center/cover no-repeat!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-6b48f85 { width:100%!important; background:transparent!important; padding:0!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-6b48f85:before { display:none!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-6b48f85 > .e-con-inner { max-width:1300px!important; margin:auto!important; padding:0!important; text-align:center!important; align-items:center!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-c88ea7c .elementor-heading-title { font:400 clamp(40px,3.3vw,64px)/1.15 Judson,Georgia,serif!important; color:#fff!important; text-transform:none!important; letter-spacing:0!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-4326e88 .elementor-heading-title { font:400 clamp(18px,1.4vw,24px)/1.4 Judson,Georgia,serif!important; max-width:none!important; color:#fff!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-fbc7e6e { max-width:1300px!important; color:#fff!important; font:400 19px/1.55 Inter,Arial,sans-serif!important; text-align:center!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-fbc7e6e p { color:#fff!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-42d6a30 { text-align:center!important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90) { background:#dedede!important; padding:125px 24px!important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90) > .e-con-inner { width:min(100%,1624px)!important; max-width:1624px!important; gap:clamp(40px,5vw,90px)!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb > .e-con-inner { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-40dd395 { min-height:0!important; width:100%!important; aspect-ratio:788/674; border-radius:8px!important; background:url('../images/about-community.jpg') center/cover no-repeat!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-ad0d63a .elementor-heading-title,
+body.page-id-1669 .elementor-1669 .elementor-element-bd6e68e .elementor-heading-title { font:400 clamp(40px,3.2vw,60px)/1.15 Judson,Georgia,serif!important; color:#253544!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-80e311d .elementor-heading-title { font:400 25px/1.3 Judson,Georgia,serif!important; color:#253544!important; margin-top:24px!important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-2d9c5fa,.elementor-element-98fde69,.elementor-element-1df7f50) .elementor-icon-list-item { font-size:19px!important; line-height:1.5!important; margin-block:8px!important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-2d9c5fa,.elementor-element-98fde69,.elementor-element-1df7f50) svg { fill:#137a87!important; width:16px!important; height:16px!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-f0895ac { background:#eee!important; padding:125px 24px!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-f0895ac > .e-con-inner { max-width:1624px!important; width:min(100%,1624px)!important; margin:auto!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-6af7ac4 { box-sizing:border-box; max-width:none!important; width:100%!important; padding:90px 80px!important; background:#dce4ed!important; border-radius:8px!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-685e4fd { max-width:1450px!important; text-align:center!important; align-items:center!important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-428c20a,.elementor-element-70101a6,.elementor-element-a496e42) { color:#46515e!important; font:400 19px/1.6 Inter,Arial,sans-serif!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-b2b9d90 > .e-con-inner { display:flex!important; flex-direction:row-reverse!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-ae91d04 { min-height:0!important; width:100%!important; aspect-ratio:765/558; border-radius:8px!important; background:url('../images/about-students.jpg') center/cover no-repeat!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-0d2c50a { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip-path:inset(50%); }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-42d6a30,.elementor-element-1c6c038,.elementor-element-c57fbfb) .elementor-button { border-radius:999px!important; background:#137a87!important; color:#fff!important; box-shadow:none!important; }
+@media(max-width:767px) {
+ body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b { min-height:0!important; padding:65px 20px!important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-fbc7e6e { font-size:16px!important; }
+ body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90,.elementor-element-f0895ac) { padding:55px 20px!important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb > .e-con-inner { grid-template-columns:minmax(0,1fr)!important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-b2b9d90 > .e-con-inner { flex-direction:column-reverse!important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-6af7ac4 { padding:42px 24px!important; }
+ body.page-id-1669 .elementor-1669 :is(.elementor-element-428c20a,.elementor-element-70101a6,.elementor-element-a496e42) { font-size:16px!important; }
+ body.page-id-1669 .elementor-1669 :is(.elementor-element-2d9c5fa,.elementor-element-98fde69,.elementor-element-1df7f50) .elementor-icon-list-item { font-size:16px!important; }
+}
