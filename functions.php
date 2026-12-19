@@ -66,7 +66,7 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	// Serve captured media from the theme when a bundled copy exists. Plugin CSS and other
 	// runtime assets remain on the source asset origin because companion plugins provide them.
 	$content = preg_replace_callback(
-		'~(?:\{\{LAKECARE_HOME\}\}|https?://olive-koala-859332\.hostingersite\.com)/wp-content/uploads/(\d{4}/\d{2}/[^?"\'<>\s,]+)~i',
+		'~(?:\{\{LAKECARE_HOME\}\}|https?://olive-koala-859332\.hostingersite\.com)/wp-content/uploads/(elementor/css/[^?"\'<>\s,]+|\d{4}/\d{2}/[^?"\'<>\s,]+)~i',
 		static function ( $match ) use ( $theme_uri ) {
 			$relative = $match[1];
 			$local = get_template_directory() . '/assets/images/uploads/' . $relative;
