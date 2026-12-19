@@ -68,6 +68,25 @@ function lakecare_activate_companion_academy() {
 }
 add_action( 'after_switch_theme', 'lakecare_activate_companion_academy' );
 
+/** Also run once when this theme is updated while already active.
+ * A later deliberate plugin deactivation is not repeatedly overridden.
+ */
+function lakecare_academy_setup_on_theme_update() {
+	if ( get_option( 'lakecare_academy_bundled_setup_v1' ) || ! current_user_can( 'manage_options' ) || ! current_user_can( 'activate_plugins' ) ) { return; }
+	if ( ( isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' !== $_SERVER['REQUEST_METHOD'] ) || ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) || ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) ) { return; }
+	// Attempt once; a failed install can be retried explicitly on the setup screen.
+	if ( ! add_option( 'lakecare_academy_bundled_setup_v1', 1, '', false ) ) { return; }
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	if ( is_plugin_active( 'carefirst-courses/carefirst-courses.php' ) ) { return; }
+	lakecare_activate_companion_academy();
+	if ( is_plugin_active( 'carefirst-courses/carefirst-courses.php' ) ) {
+		set_transient( 'lakecare_academy_enabled_notice', 1, MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'edit.php?post_type=carefirst_course' ) );
+		exit;
+	}
+}
+add_action( 'admin_init', 'lakecare_academy_setup_on_theme_update', 20 );
+
 function lakecare_academy_activation_admin_notice() {
 	if ( ! current_user_can( 'manage_options' ) ) { return; }
 	$message = get_transient( 'lakecare_academy_activation_notice' );
@@ -76,6 +95,32 @@ function lakecare_academy_activation_admin_notice() {
 	echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
 }
 add_action( 'admin_notices', 'lakecare_academy_activation_admin_notice' );
+
+/** Allow an administrator to install or enable the bundled LMS on an already-active theme. */
+function lakecare_academy_enable_plugin() {
+	if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'activate_plugins' ) ) {
+		wp_die( esc_html__( 'You are not allowed to activate plugins.' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'lakecare_enable_academy' );
+	lakecare_activate_companion_academy();
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	wp_clean_plugins_cache( true );
+	if ( is_plugin_active( 'carefirst-courses/carefirst-courses.php' ) ) {
+		set_transient( 'lakecare_academy_enabled_notice', 1, MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'edit.php?post_type=carefirst_course' ) );
+	} else {
+		wp_safe_redirect( admin_url( 'admin.php?page=lakecare-academy' ) );
+	}
+	exit;
+}
+add_action( 'admin_post_lakecare_enable_academy', 'lakecare_academy_enable_plugin' );
+
+function lakecare_academy_enabled_admin_notice() {
+	if ( ! current_user_can( 'manage_options' ) || ! get_transient( 'lakecare_academy_enabled_notice' ) ) { return; }
+	delete_transient( 'lakecare_academy_enabled_notice' );
+	echo '<div class="notice notice-success is-dismissible"><p>CareFirst Courses is active. Use the CareFirst Academy menu to manage courses, students, payments, reviews and settings. Review payment settings before accepting enrollments.</p></div>';
+}
+add_action( 'admin_notices', 'lakecare_academy_enabled_admin_notice' );
 
 /** Provide an administrator entry point without replacing the standalone LMS. */
 function lakecare_academy_register_admin_page() {
@@ -120,6 +165,18 @@ function lakecare_academy_admin_page() {
 			</ul>
 		<?php else : ?>
 			<p>No installed plugin with CareFirst in its name or file path was found. The plugin ZIP is bundled in the theme under bundled-plugins.</p>
+		<?php endif; ?>
+		<?php if ( ! is_plugin_active( 'carefirst-courses/carefirst-courses.php' ) && current_user_can( 'activate_plugins' ) ) : ?>
+			<?php if ( isset( $matches['carefirst-courses/carefirst-courses.php'] ) || current_user_can( 'install_plugins' ) ) : ?>
+				<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+					<?php wp_nonce_field( 'lakecare_enable_academy' ); ?>
+					<input type="hidden" name="action" value="lakecare_enable_academy">
+					<?php submit_button( 'Install / activate CareFirst Courses', 'primary', 'submit', false ); ?>
+				</form>
+				<p>After activation, the Academy management menu will replace this status page. The supplied plugin can allow free demo enrollments until payment is configured.</p>
+			<?php else : ?>
+				<p>Ask an administrator with permission to install plugins to install and activate CareFirst Courses.</p>
+			<?php endif; ?>
 		<?php endif; ?>
 		<p>Course shortcode: <strong><?php echo shortcode_exists( 'carefirst_courses' ) ? 'Available' : 'Not available'; ?></strong>. Student dashboard shortcode: <strong><?php echo shortcode_exists( 'carefirst_dashboard' ) ? 'Available' : 'Not available'; ?></strong>.</p>
 		<?php if ( $academy_menus ) : ?>
