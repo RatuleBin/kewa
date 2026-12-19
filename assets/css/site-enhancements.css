@@ -1299,3 +1299,61 @@ body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d
  body.home .elementor-251 #xs_client_2 .lakecare-affiliate img { max-height:120px; }
 }
 body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) p { color:#334155!important; }
+
+/* CareFirst Academy polish: retain the reference layout while giving cards,
+   course details and the student call to action a consistent finish. */
+body.page-id-2555 .elementor-2555 .elementor-element-3ce438d {
+ max-width:840px;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc > .elementor-element {
+ border:1px solid #dce8e8!important;
+ border-radius:14px!important;
+ box-shadow:0 8px 24px rgba(15,45,48,.07)!important;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc .elementor-icon {
+ display:grid!important;
+ place-items:center;
+}
+body.page-id-2555 .elementor-2555 .cfl-card {
+ border-color:#dce8e8!important;
+ box-shadow:0 8px 24px rgba(15,45,48,.08)!important;
+}
+body.page-id-2555 .elementor-2555 .cfl-card-body h3 {
+ margin:0 0 12px;
+ overflow-wrap:anywhere;
+}
+body.page-id-2555 .elementor-2555 .cfl-card-body p { margin:0 0 16px; }
+body.page-id-2555 .elementor-2555 .cfl-meta {
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px 16px;
+}
+body.page-id-2555 .elementor-2555 .cfl-card-foot { padding-top:8px; }
+body.page-id-2555 .elementor-2555 .cfl-card-foot .cfl-btn { cursor:pointer; }
+body.page-id-2555 .elementor-2555 .elementor-element-996a210 > .elementor-element {
+ box-sizing:border-box;
+ padding:18px!important;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-996a210 .elementor-heading-title {
+ overflow-wrap:anywhere;
+ text-align:center;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-7535db4 {
+ border:1px solid #dce8e8;
+ border-radius:14px!important;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button {
+ min-height:48px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button:hover,
+body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button:focus-visible {
+ background:#0b535c!important;
+ color:#fff!important;
+}
+@media (max-width:767px) {
+ body.page-id-2555 .elementor-2555 .elementor-element-996a210 > .elementor-element { padding:14px 10px!important; }
+ body.page-id-2555 .elementor-2555 .cfl-card-foot { gap:12px; }
+}
