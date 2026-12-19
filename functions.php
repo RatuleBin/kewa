@@ -162,7 +162,7 @@ function lakecare_snapshot_enqueue_inline_css() {
 	$slug = lakecare_snapshot_slug();
 	$css = get_template_directory() . '/assets/css/snapshots/' . $slug . '.css';
 	if ( isset( lakecare_snapshot_pages()[ $slug ] ) && is_readable( $css ) ) {
-		wp_enqueue_style( 'lakecare-snapshot-inline-' . $slug, get_template_directory_uri() . '/assets/css/snapshots/' . $slug . '.css', array(), filemtime( $css ) );
+		wp_enqueue_style( 'lakecare-snapshot-inline-' . $slug, get_template_directory_uri() . '/assets/css/snapshots/' . $slug . '.css', array(), md5_file( $css ) );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_inline_css', 5 );
@@ -178,7 +178,7 @@ function lakecare_snapshot_head_assets() {
 		if ( 'home' === $slug ) {
 			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
 			if ( is_readable( $hero_css ) ) {
-				$hero_css_url = get_template_directory_uri() . '/assets/css/snapshots/home-hero-assets.css?ver=' . rawurlencode( (string) filemtime( $hero_css ) );
+				$hero_css_url = get_template_directory_uri() . '/assets/css/snapshots/home-hero-assets.css?ver=' . rawurlencode( (string) md5_file( $hero_css ) );
 			$assets .= "\n<link rel='stylesheet' id='lakecare-home-hero-assets-css' href='" . esc_url( $hero_css_url ) . "' media='all' />\n";
 		}
 		}
@@ -191,11 +191,11 @@ add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
 function lakecare_snapshot_output_site_enhancements() {
 	$file = get_template_directory() . '/assets/css/site-enhancements.css';
 	if ( ! is_readable( $file ) ) { return; }
-	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) filemtime( $file ) );
+	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) md5_file( $file ) );
 	echo '<link rel="stylesheet" id="lakecare-site-enhancements-css" href="' . esc_url( $url ) . '" media="all" />' . "\n";
 	$responsive_file = get_template_directory() . '/assets/css/responsive-overrides.css';
 	if ( is_readable( $responsive_file ) ) {
-		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) filemtime( $responsive_file ) );
+		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) md5_file( $responsive_file ) );
 		echo '<link rel="stylesheet" id="lakecare-responsive-overrides-css" href="' . esc_url( $responsive_url ) . '" media="all" />' . "\n";
 	}
 }
