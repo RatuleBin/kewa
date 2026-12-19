@@ -248,3 +248,26 @@
 		font-size: clamp(1rem, 4.2vw, 1.25rem) !important;
 	}
 }
+
+/* Clear heading/subheading hierarchy for each hero card. */
+.elementor-251 :is(.elementor-element-74a8564, .elementor-element-8d86490, .elementor-element-b1ededb, .elementor-element-8294761),
+.elementor-251 :is(.elementor-element-74a8564, .elementor-element-8d86490, .elementor-element-b1ededb, .elementor-element-8294761) .elementor-heading-title {
+	visibility: visible !important;
+	opacity: 1 !important;
+	animation: none !important;
+	transform: none !important;
+}
+.elementor-251 :is(.elementor-element-74a8564, .elementor-element-8d86490, .elementor-element-b1ededb, .elementor-element-8294761) .elementor-heading-title {
+	margin: 0 auto 8px !important;
+	color: #fff !important;
+	font-size: clamp(2rem, 4.2vw, 3.25rem) !important;
+	font-weight: 700 !important;
+	line-height: 1.08 !important;
+	text-shadow: 0 2px 14px rgba(0, 0, 0, .5);
+}
+.elementor-251 .elementor-element-3ce141b .elementor-heading-title {
+	max-width: 38ch;
+	margin-inline: auto;
+	font-size: clamp(1.1rem, 2.1vw, 1.55rem) !important;
+	font-weight: 500 !important;
+}
