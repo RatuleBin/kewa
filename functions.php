@@ -69,6 +69,7 @@ add_action( 'switch_theme', 'lakecare_unschedule_cache_cleanup' );
 function lakecare_snapshot_pages() {
 	return array(
 		'home' => array( 'title' => 'LakeCare', 'classes' => array( 'home', 'wp-singular', 'page-template-default', 'page', 'page-id-251', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-251' ) ),
+		'our-team' => array( 'title' => 'Our Team', 'classes' => array( 'wp-singular', 'page', 'wp-embed-responsive', 'gutenkit', 'gutenkit-frontend', 'elementor-default', 'elementor-kit-13' ) ),
 		'about-us' => array( 'title' => 'About Us', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-1669', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-1669' ) ),
 		'booking-now' => array( 'title' => 'Booking Now', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-26', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-26' ) ),
 		'care-advocacy' => array( 'title' => 'Care Advocacy', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-239', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-239' ) ),
@@ -121,6 +122,7 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	$home = untrailingslashit( home_url( '/' ) );
 	$assets = lakecare_snapshot_asset_origin();
 	$theme_uri = get_template_directory_uri();
+	$content = str_replace( '{{LAKECARE_THEME}}', $theme_uri, $content );
 	// Keep the Elementskit glyph font available locally with the theme's bundled CSS.
 	$content = str_replace(
 		'{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=4.1.0',
@@ -162,7 +164,7 @@ function lakecare_snapshot_enqueue_inline_css() {
 	$slug = lakecare_snapshot_slug();
 	$css = get_template_directory() . '/assets/css/snapshots/' . $slug . '.css';
 	if ( isset( lakecare_snapshot_pages()[ $slug ] ) && is_readable( $css ) ) {
-		wp_enqueue_style( 'lakecare-snapshot-inline-' . $slug, get_template_directory_uri() . '/assets/css/snapshots/' . $slug . '.css', array(), filemtime( $css ) );
+		wp_enqueue_style( 'lakecare-snapshot-inline-' . $slug, get_template_directory_uri() . '/assets/css/snapshots/' . $slug . '.css', array(), md5_file( $css ) );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_inline_css', 5 );
@@ -178,7 +180,7 @@ function lakecare_snapshot_head_assets() {
 		if ( 'home' === $slug ) {
 			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
 			if ( is_readable( $hero_css ) ) {
-				$hero_css_url = get_template_directory_uri() . '/assets/css/snapshots/home-hero-assets.css?ver=' . rawurlencode( (string) filemtime( $hero_css ) );
+				$hero_css_url = get_template_directory_uri() . '/assets/css/snapshots/home-hero-assets.css?ver=' . rawurlencode( (string) md5_file( $hero_css ) );
 			$assets .= "\n<link rel='stylesheet' id='lakecare-home-hero-assets-css' href='" . esc_url( $hero_css_url ) . "' media='all' />\n";
 		}
 		}
@@ -191,12 +193,37 @@ add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
 function lakecare_snapshot_output_site_enhancements() {
 	$file = get_template_directory() . '/assets/css/site-enhancements.css';
 	if ( ! is_readable( $file ) ) { return; }
-	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) filemtime( $file ) );
+	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) md5_file( $file ) );
 	echo '<link rel="stylesheet" id="lakecare-site-enhancements-css" href="' . esc_url( $url ) . '" media="all" />' . "\n";
+	// Keep these two requested footer treatments explicit and last in the cascade, including over Elementor inline styles.
+	echo '<style id="lakecare-footer-color-fixes">
+	body .elementor-location-footer .elementor-element-19c21e7,
+	body .elementor-location-footer .elementor-element-19c21e7 * { color: #000 !important; }
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-text,
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-item a {
+		color: #174F55 !important; font-weight: 700 !important;
+	}
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-icon,
+	body .elementor-location-footer .elementor-element-19c21e7 .elementor-element-5dd43543 .elementor-icon-list-icon svg { color: #147B80 !important; fill: currentColor !important; }
+	body .elementor-location-footer .elementor-element-19c21e7 svg,
+	body .elementor-location-footer .elementor-element-19c21e7 svg * { fill: currentColor !important; }
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button,
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button:hover,
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button:focus-visible {
+		background: #fff !important; background-color: #fff !important; background-image: none !important;
+		border-color: #fff !important; color: #153f45 !important;
+	}
+	body .elementor-location-footer .elementor-element-7c48447f a.elementor-button * { color: #153f45 !important; }
+	</style>' . "\n";
 	$responsive_file = get_template_directory() . '/assets/css/responsive-overrides.css';
 	if ( is_readable( $responsive_file ) ) {
-		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) filemtime( $responsive_file ) );
+		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) md5_file( $responsive_file ) );
 		echo '<link rel="stylesheet" id="lakecare-responsive-overrides-css" href="' . esc_url( $responsive_url ) . '" media="all" />' . "\n";
+	}
+	$typography_file = get_template_directory() . '/assets/css/typography.css';
+	if ( is_readable( $typography_file ) ) {
+		$typography_url = get_template_directory_uri() . '/assets/css/typography.css?ver=' . rawurlencode( (string) md5_file( $typography_file ) );
+		echo '<link rel="stylesheet" id="lakecare-typography-css" href="' . esc_url( $typography_url ) . '" media="all" />' . "\n";
 	}
 }
 add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );
@@ -313,20 +340,6 @@ function lakecare_snapshot_content( $slug ) {
 	$html = lakecare_snapshot_localize_img_srcset( $html );
 	// Keep the About page readable if Elementor's entrance-animation scripts fail to initialize.
 	if ( 'about-us' === $slug ) { $html = preg_replace( '/\\belementor-invisible\\b/', '', $html ); }
-	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
-		$form = do_shortcode( '[care_contact_form]' );
-		// Only replace the captured working markup when the plugin returned an actual form
-		// with user-facing controls; a partial wrapper must not blank the contact section.
-		$has_form = is_string( $form ) && preg_match( '~<form\b~i', $form );
-		$control_count = is_string( $form ) ? preg_match_all( '~<(?:input|select|textarea)\b~i', $form, $unused_controls ) : 0;
-		$has_contact_fields = is_string( $form ) && $control_count >= 4
-			&& preg_match( '~<label\b~i', $form )
-			&& preg_match( '~<textarea\b~i', $form )
-			&& preg_match( '~<input\b[^>]*type=["\x27]email~i', $form );
-		if ( $has_form && $has_contact_fields ) {
-			$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
-		}
-	}
 	if ( 'booking-now' === $slug ) {
 		$booking_enabled = lakecare_forms_is_enabled( 'booking-now' );
 		$booking = $booking_enabled && shortcode_exists( 'session_booking' ) ? trim( do_shortcode( '[session_booking]' ) ) : '';
@@ -334,13 +347,21 @@ function lakecare_snapshot_content( $slug ) {
 		if ( $has_booking_root ) {
 			$booking = preg_replace_callback( '~<div\b(?=[^>]*class="[^"]*\bssb-app\b)[^>]*>~i', static function ( $match ) {
 				$root = $match[0];
-				if ( ! preg_match( '~\bid="~i', $root ) ) { $root = preg_replace( '~<div\b~i', '<div id="lakecare-booking-form"', $root, 1 ); }
-				return $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecare.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecare.com">our team</a>.</p></noscript>';
+				$anchor = '';
+				if ( ! preg_match( '~\bid="([^"]*)"~i', $root, $id_match ) ) {
+					$root = preg_replace( '~<div\b~i', '<div id="lakecare-booking-form" tabindex="-1"', $root, 1 );
+				} elseif ( 'lakecare-booking-form' !== $id_match[1] ) {
+					// Preserve a plugin-owned root ID while giving snapshot booking buttons a stable target.
+					$anchor = '<span id="lakecare-booking-form" class="lakecare-booking-anchor" tabindex="-1"></span>';
+				} elseif ( ! preg_match( '~\btabindex="~i', $root ) ) {
+					$root = substr( $root, 0, -1 ) . ' tabindex="-1">';
+				}
+				return $anchor . $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecare.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecare.com">our team</a>.</p></noscript>';
 			}, $booking, 1 );
 		} else {
 			$booking = ! $booking_enabled
-				? '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily paused.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>'
-			: '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>';
+				? '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" tabindex="-1" role="status"><strong>Online booking is temporarily paused.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>'
+			: '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" tabindex="-1" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>';
 		}
 		$html = preg_replace_callback( '~<div\b[^>]*class="[^"]*\bssb-app\b[^"]*"[^>]*></div>~i', static function () use ( $booking ) { return $booking; }, $html, 1 );
 		$html = str_replace( 'href="#"', 'href="#lakecare-booking-form"', $html );
@@ -424,6 +445,25 @@ function lakecare_snapshot_provision_pages() {
 }
 add_action( 'after_switch_theme', 'lakecare_snapshot_provision_pages' );
 
+/** Add the new Team route on already-active installations without altering existing pages. */
+function lakecare_provision_team_page_once() {
+	if ( get_option( 'lakecare_team_page_provisioned' ) ) { return; }
+	$existing = get_page_by_path( 'our-team', OBJECT, 'page' );
+	if ( $existing ) {
+		update_option( 'lakecare_team_page_provisioned', 1, false );
+		return;
+	}
+	$id = wp_insert_post( array(
+		'post_type' => 'page',
+		'post_status' => 'publish',
+		'post_title' => 'Our Team',
+		'post_name' => 'our-team',
+		'post_content' => '',
+	), true );
+	if ( ! is_wp_error( $id ) && $id ) { update_option( 'lakecare_team_page_provisioned', 1, false ); }
+}
+add_action( 'init', 'lakecare_provision_team_page_once' );
+
 
 function lakecare_snapshot_theme_setup() {
 	add_theme_support( 'title-tag' );
@@ -437,7 +477,7 @@ function lakecare_forms_catalog() {
 	return array(
 		'care-media' => array( 'label' => 'CARE Media inquiry', 'page' => 'CARE Media', 'owner' => 'theme', 'form_id' => 'cmInquiryForm' ),
 		'partnership' => array( 'label' => 'Partnership inquiry', 'page' => 'Partnership', 'owner' => 'theme', 'form_id' => 'lcPartnerForm' ),
-		'contact-us' => array( 'label' => 'Contact inquiry (plugin + fallback)', 'page' => 'Contact Us', 'owner' => 'LakeCare Forms plugin (native) / theme fallback', 'form_id' => 'careCustomContactForm', 'theme_fallback' => true ),
+		'contact-us' => array( 'label' => 'Contact inquiry', 'page' => 'Contact Us', 'owner' => 'theme', 'form_id' => 'careCustomContactForm', 'theme_fallback' => true ),
 		'booking-now' => array( 'label' => 'Session booking', 'page' => 'Booking Now', 'owner' => 'Session Booking plugin', 'form_id' => '' ),
 		'carefirst-academy' => array( 'label' => 'Course/enrollment forms', 'page' => 'Carefirst Academy', 'owner' => 'CareFirst Academy plugin', 'form_id' => '' ),
 		'student-dashboard' => array( 'label' => 'Student dashboard forms', 'page' => 'Student Dashboard', 'owner' => 'CareFirst Academy plugin', 'form_id' => '' ),

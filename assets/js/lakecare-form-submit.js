@@ -32,7 +32,7 @@
 	document.querySelectorAll('#careCustomContactForm').forEach(function (form) {
 		var topic = form.querySelector('#inquiry_type');
 		var buttons = form.querySelectorAll('[data-contact-topic]');
-		if (!topic || !buttons.length) return;
+		if (!topic) return;
 		function syncTopics() {
 			buttons.forEach(function (button) {
 				var selected = button.getAttribute('data-contact-topic') === topic.value;
