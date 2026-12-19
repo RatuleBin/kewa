@@ -2,7 +2,7 @@
 /** CareFirst Academy administration and companion plugin activation. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** Activate the installed companion LMS once when this theme is activated. */
+/** Install the bundled companion if absent and activate it when the theme is activated. */
 function lakecare_activate_companion_academy() {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	delete_transient( 'lakecare_academy_activation_notice' );
@@ -10,6 +10,27 @@ function lakecare_activate_companion_academy() {
 	foreach ( get_plugins() as $file => $plugin ) {
 		// The captured site identifies its LMS directory as carefirst-courses.
 		if ( 0 === strpos( $file, 'carefirst-courses/' ) ) { $candidates[] = $file; }
+	}
+	if ( ! $candidates ) {
+		$package = get_template_directory() . '/bundled-plugins/carefirst-courses.zip';
+		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) || ! is_readable( $package ) || file_exists( WP_PLUGIN_DIR . '/carefirst-courses' ) ) {
+			set_transient( 'lakecare_academy_activation_notice', 'CareFirst Courses could not be installed automatically. Install the bundled plugin manually, or ask a site administrator for help.', WEEK_IN_SECONDS );
+			return;
+		}
+		// Use WordPress's upgrader, never overwrite an existing plugin directory.
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/misc.php';
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		$upgrader = new Plugin_Upgrader( new Automatic_Upgrader_Skin() );
+		$installed = $upgrader->install( $package );
+		if ( is_wp_error( $installed ) || ! $installed ) {
+			set_transient( 'lakecare_academy_activation_notice', 'CareFirst Courses could not be installed automatically. Upload the bundled plugin ZIP via Plugins, or ask your host for help with filesystem permissions.', WEEK_IN_SECONDS );
+			return;
+		}
+		wp_clean_plugins_cache( true );
+		foreach ( get_plugins() as $file => $plugin ) {
+			if ( 0 === strpos( $file, 'carefirst-courses/' ) ) { $candidates[] = $file; }
+		}
 	}
 	if ( 1 !== count( $candidates ) ) {
 		$message = $candidates
@@ -28,8 +49,20 @@ function lakecare_activate_companion_academy() {
 		set_transient( 'lakecare_academy_activation_notice', 'CareFirst Courses requires network activation. Ask a network administrator to activate it.', WEEK_IN_SECONDS );
 		return;
 	}
+	// Reuse the theme's empty placeholder instead of creating student-dashboard-2.
+	// Never replace an existing LMS dashboard setting or a page containing user content.
+	$assigned_dashboard = 0;
+	if ( ! get_option( 'carefirst_lms_dashboard_page' ) ) {
+		global $wpdb;
+		$existing_shortcode_page = $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE '%[carefirst_dashboard%' LIMIT 1" );
+		$placeholder = get_page_by_path( 'student-dashboard', OBJECT, 'page' );
+		if ( ! $existing_shortcode_page && $placeholder && 'publish' === $placeholder->post_status && '' === trim( $placeholder->post_content ) && add_option( 'carefirst_lms_dashboard_page', (int) $placeholder->ID ) ) {
+			$assigned_dashboard = (int) $placeholder->ID;
+		}
+	}
 	$result = activate_plugin( $file );
 	if ( is_wp_error( $result ) ) {
+		if ( $assigned_dashboard && (int) get_option( 'carefirst_lms_dashboard_page' ) === $assigned_dashboard ) { delete_option( 'carefirst_lms_dashboard_page' ); }
 		set_transient( 'lakecare_academy_activation_notice', 'CareFirst Courses could not be activated automatically: ' . $result->get_error_message(), WEEK_IN_SECONDS );
 	}
 }
@@ -46,6 +79,10 @@ add_action( 'admin_notices', 'lakecare_academy_activation_admin_notice' );
 
 /** Provide an administrator entry point without replacing the standalone LMS. */
 function lakecare_academy_register_admin_page() {
+	global $menu;
+	foreach ( (array) $menu as $item ) {
+		if ( isset( $item[1], $item[2] ) && 'edit.php?post_type=carefirst_course' === $item[2] && current_user_can( $item[1] ) ) { return; }
+	}
 	add_menu_page( 'CareFirst Academy', 'CareFirst Academy', 'manage_options', 'lakecare-academy', 'lakecare_academy_admin_page', 'dashicons-welcome-learn-more', 58 );
 }
 add_action( 'admin_menu', 'lakecare_academy_register_admin_page', 99 );
@@ -82,7 +119,7 @@ function lakecare_academy_admin_page() {
 			<?php endforeach; ?>
 			</ul>
 		<?php else : ?>
-			<p>No installed plugin with CareFirst in its name or file path was found. The LMS plugin is not bundled with this theme.</p>
+			<p>No installed plugin with CareFirst in its name or file path was found. The plugin ZIP is bundled in the theme under bundled-plugins.</p>
 		<?php endif; ?>
 		<p>Course shortcode: <strong><?php echo shortcode_exists( 'carefirst_courses' ) ? 'Available' : 'Not available'; ?></strong>. Student dashboard shortcode: <strong><?php echo shortcode_exists( 'carefirst_dashboard' ) ? 'Available' : 'Not available'; ?></strong>.</p>
 		<?php if ( $academy_menus ) : ?>
