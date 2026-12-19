@@ -1253,3 +1253,106 @@ body.page-id-26 .lc-booking-cta-secondary:hover { background: #137a87; color: #f
 	body.page-id-26 .lc-booking-availability { border-radius: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { body.page-id-26 .lc-booking-cta { transition: none; } }
+
+/* Home: keep affiliate logos independent of carousel initialization and give
+   the mission, motto and tagline clear contrast against their section. */
+body.home .elementor-251 #xs_client_2 .lakecare-affiliates-grid {
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:clamp(16px,2.5vw,36px);
+ width:100%; margin:0; padding:0; list-style:none;
+}
+body.home .elementor-251 #xs_client_2 .lakecare-affiliate {
+ box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+ min-width:0; min-height:220px; margin:0; padding:20px;
+ border:1px solid #e2e8f0; border-radius:10px; background:#fff;
+}
+body.home .elementor-251 #xs_client_2 .lakecare-affiliate img {
+ display:block; width:auto; height:auto; max-width:100%; max-height:180px;
+ object-fit:contain;
+}
+body.home .elementor-251 #xs_client_2 .elementor-element-451a05c7,
+body.home .elementor-251 #xs_client_2 .elementor-element-451a05c7 .ekit-wid-con { width:100%; }
+body.home .elementor-251 #xs_client_2 .elementor-element-654c203 { width:100%; margin-bottom:32px; text-align:center; }
+body.home .elementor-251 .elementor-element-e03b06a { background:#ebf6f7!important; }
+body.home .elementor-251 .elementor-element-0b69b07 {
+ display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;
+ align-items:stretch;
+}
+body.home .elementor-251 :is(.elementor-element-b38586d,.elementor-element-821d31a) { display:contents!important; }
+body.home .elementor-251 :is(.elementor-element-b775181,.elementor-element-ffc90c4,.elementor-element-d85c4f8) {
+ box-sizing:border-box; min-width:0; width:100%!important; height:100%;
+ padding:clamp(24px,2.5vw,36px)!important; border:1px solid #d8e9eb;
+ border-radius:16px; background:#fff!important; box-shadow:0 8px 24px rgba(15,65,72,.06);
+}
+body.home .elementor-251 :is(.elementor-element-c7fa157,.elementor-element-19bc5be,.elementor-element-8464098) { padding:0!important; background:transparent!important; }
+body.home .elementor-251 :is(.elementor-element-e6cc75b,.elementor-element-bcf9033,.elementor-element-9dea901) .elementor-heading-title { color:#0f172a!important; }
+body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) { color:#334155!important; }
+@media(max-width:900px) {
+ body.home .elementor-251 .elementor-element-0b69b07 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ body.home .elementor-251 #xs_client_2 .lakecare-affiliates-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+ body.home .elementor-251 .elementor-element-0b69b07 { grid-template-columns:minmax(0,1fr); gap:16px; }
+ body.home .elementor-251 #xs_client_2 .lakecare-affiliate { min-height:145px; padding:12px; }
+ body.home .elementor-251 #xs_client_2 .lakecare-affiliate img { max-height:120px; }
+}
+body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) p { color:#334155!important; }
+
+/* CareFirst Academy polish: retain the reference layout while giving cards,
+   course details and the student call to action a consistent finish. */
+body.page-id-2555 .elementor-2555 .elementor-element-3ce438d {
+ max-width:840px;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc > .elementor-element {
+ border:1px solid #dce8e8!important;
+ border-radius:14px!important;
+ box-shadow:0 8px 24px rgba(15,45,48,.07)!important;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-41f64fc .elementor-icon {
+ display:grid!important;
+ place-items:center;
+}
+body.page-id-2555 .elementor-2555 .cfl-card {
+ border-color:#dce8e8!important;
+ box-shadow:0 8px 24px rgba(15,45,48,.08)!important;
+}
+body.page-id-2555 .elementor-2555 .cfl-card-body h3 {
+ margin:0 0 12px;
+ overflow-wrap:anywhere;
+}
+body.page-id-2555 .elementor-2555 .cfl-card-body p { margin:0 0 16px; }
+body.page-id-2555 .elementor-2555 .cfl-meta {
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px 16px;
+}
+body.page-id-2555 .elementor-2555 .cfl-card-foot { padding-top:8px; }
+body.page-id-2555 .elementor-2555 .cfl-card-foot .cfl-btn { cursor:pointer; }
+body.page-id-2555 .elementor-2555 .elementor-element-996a210 > .elementor-element {
+ box-sizing:border-box;
+ padding:18px!important;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-996a210 .elementor-heading-title {
+ overflow-wrap:anywhere;
+ text-align:center;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-7535db4 {
+ border:1px solid #dce8e8;
+ border-radius:14px!important;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button {
+ min-height:48px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+}
+body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button:hover,
+body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button:focus-visible {
+ background:#0b535c!important;
+ color:#fff!important;
+}
+@media (max-width:767px) {
+ body.page-id-2555 .elementor-2555 .elementor-element-996a210 > .elementor-element { padding:14px 10px!important; }
+ body.page-id-2555 .elementor-2555 .cfl-card-foot { gap:12px; }
+}

@@ -1,0 +1,36 @@
+/* Shared visual rhythm for the custom content pages. Elementor reference layouts
+   and the student dashboard keep their own structure and functionality. */
+:root {
+  --lakecare-content-width: 1200px;
+  --lakecare-card-radius: 16px;
+  --lakecare-card-shadow: 0 8px 28px rgba(15, 23, 42, .06);
+  --lakecare-focus-color: #137a87;
+}
+
+body :is(.care-community-2027, .care-media-wrapper, .lakecare-next-wrapper, .lc-partner) :is(.care-container, .care-media-container, .cn-container, .lc-container) {
+  box-sizing: border-box;
+  max-width: var(--lakecare-content-width) !important;
+  margin-inline: auto !important;
+}
+body :is(.care-info-card, .care-offering-card, .care-prog-card, .care-audience-card, .care-focus-card, .care-workshop-card, .cn-pathway-card, .cm-future-card, .lc-offering-card, .lc-team-card) {
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: var(--lakecare-card-radius) !important;
+  box-shadow: var(--lakecare-card-shadow) !important;
+}
+
+/* A consistent visible keyboard focus treatment without affecting the color or
+   icon font of carousel arrows, close buttons, or navigation controls. */
+body :is(main, .site-main, [data-elementor-type="wp-page"]) :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--lakecare-focus-color) !important;
+  outline-offset: 3px;
+}
+body :is(main, .site-main, [data-elementor-type="wp-page"]) :is(a, button, summary) {
+  -webkit-tap-highlight-color: rgba(19, 122, 135, .2);
+}
+
+@media (max-width: 767px) {
+  body :is(.care-info-card, .care-offering-card, .care-prog-card, .care-audience-card, .care-focus-card, .care-workshop-card, .cn-pathway-card, .cm-future-card, .lc-offering-card, .lc-team-card) {
+    max-width: 100%;
+  }
+}
