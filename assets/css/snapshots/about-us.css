@@ -294,3 +294,23 @@ body .elementor-1669 .elementor-element-ae91d04 {
 		padding: 30px 22px !important;
 	}
 }
+
+/* The belief-list title carried Elementor's entrance-animation hidden state in the snapshot.
+   Reveal it reliably even when the animation runtime does not initialize. */
+body .elementor-1669 .elementor-element-0d2c50a,
+body .elementor-1669 .elementor-element-0d2c50a .elementor-heading-title {
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	animation: none !important;
+	transform: none !important;
+}
+body .elementor-1669 .elementor-element-0d2c50a .elementor-heading-title {
+	margin: 0 0 14px !important;
+	font-family: Georgia, 'Times New Roman', serif !important;
+	font-size: clamp(24px, 3vw, 36px) !important;
+	font-weight: 500 !important;
+	line-height: 1.15 !important;
+	color: #344656 !important;
+	text-transform: capitalize !important;
+}
