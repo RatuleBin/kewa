@@ -69,6 +69,7 @@ add_action( 'switch_theme', 'lakecare_unschedule_cache_cleanup' );
 function lakecare_snapshot_pages() {
 	return array(
 		'home' => array( 'title' => 'LakeCare', 'classes' => array( 'home', 'wp-singular', 'page-template-default', 'page', 'page-id-251', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-251' ) ),
+		'our-team' => array( 'title' => 'Our Team', 'classes' => array( 'wp-singular', 'page', 'wp-embed-responsive', 'gutenkit', 'gutenkit-frontend', 'elementor-default', 'elementor-kit-13' ) ),
 		'about-us' => array( 'title' => 'About Us', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-1669', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-1669' ) ),
 		'booking-now' => array( 'title' => 'Booking Now', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-26', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-26' ) ),
 		'care-advocacy' => array( 'title' => 'Care Advocacy', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-239', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-239' ) ),
@@ -443,6 +444,25 @@ function lakecare_snapshot_provision_pages() {
 	}
 }
 add_action( 'after_switch_theme', 'lakecare_snapshot_provision_pages' );
+
+/** Add the new Team route on already-active installations without altering existing pages. */
+function lakecare_provision_team_page_once() {
+	if ( get_option( 'lakecare_team_page_provisioned' ) ) { return; }
+	$existing = get_page_by_path( 'our-team', OBJECT, 'page' );
+	if ( $existing ) {
+		update_option( 'lakecare_team_page_provisioned', 1, false );
+		return;
+	}
+	$id = wp_insert_post( array(
+		'post_type' => 'page',
+		'post_status' => 'publish',
+		'post_title' => 'Our Team',
+		'post_name' => 'our-team',
+		'post_content' => '',
+	), true );
+	if ( ! is_wp_error( $id ) && $id ) { update_option( 'lakecare_team_page_provisioned', 1, false ); }
+}
+add_action( 'init', 'lakecare_provision_team_page_once' );
 
 
 function lakecare_snapshot_theme_setup() {

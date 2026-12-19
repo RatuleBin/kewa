@@ -998,6 +998,73 @@ body.page-id-2555 .elementor-2555 .elementor-element-61a05a0 .elementor-heading-
  body.page-id-2555 .elementor-2555 .elementor-element-7535db4 { padding:40px 24px!important; }
 }
 
+/* Home reference: full-bleed carousel, paired introduction and calm sections. */
+body.home .elementor-251 { --home-gutter:clamp(24px,7.7vw,148px); }
+body.home .elementor-251 .elementor-element-4a7c74d { position:relative; width:100%; }
+body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element {
+ box-sizing:border-box; display:flex!important; align-items:center!important;
+ min-height:clamp(640px,43vw,830px)!important;
+}
+body.home .elementor-251 .elementor-element-cd97057:not(.elementor-motion-effects-element-type-background) {
+ background-image:linear-gradient(rgba(8,20,24,.58),rgba(8,20,24,.58)),url('../images/uploads/2026/04/2-scaled.png')!important;
+ background-position:center; background-size:cover;
+}
+body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner {
+ box-sizing:border-box; width:min(100% - 96px,1424px)!important; max-width:1424px!important;
+ margin:0 auto!important; padding:65px 0!important;
+}
+body.home .elementor-251 :is(.elementor-element-b99e404,.elementor-element-525cd31,.elementor-element-df7bde6,.elementor-element-c748d3b) {
+ width:100%; max-width:1400px; align-items:flex-start!important; text-align:left!important;
+}
+body.home .elementor-251 .elementor-element-4a7c74d :is(.elementor-heading-title,.elementor-widget-text-editor,.elementor-icon-list-text) { color:#fff!important; text-align:left!important; }
+body.home .elementor-251 .elementor-element-4a7c74d :is(.elementor-element-3ce141b,.elementor-element-152f211,.elementor-element-310e5e2,.elementor-element-3c9a2ac) .elementor-heading-title { max-width:none!important; margin:0 0 16px!important; }
+body.home .elementor-251 .elementor-element-4a7c74d .elementor-icon-list-icon svg { fill:#fff!important; width:14px; height:14px; }
+body.home .elementor-251 .elementor-swiper-button { position:absolute; z-index:4; top:50%; display:grid; place-items:center; width:48px; height:48px; border-radius:8px; background:#137a87; color:#fff; cursor:pointer; transform:translateY(-50%); }
+body.home .elementor-251 .elementor-swiper-button-prev { left:12px; }
+body.home .elementor-251 .elementor-swiper-button-next { right:12px; }
+body.home .elementor-251 .elementor-element-96c776b { box-sizing:border-box; background:#dedede!important; padding:clamp(80px,11vw,210px) var(--home-gutter)!important; }
+body.home .elementor-251 .elementor-element-96c776b > .e-con-inner { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(36px,6vw,100px); width:100%!important; max-width:1624px!important; margin:auto!important; padding:0!important; }
+body.home .elementor-251 .elementor-element-d5a7727 { width:100%!important; min-width:0; }
+body.home .elementor-251 .elementor-element-6b639c6 { display:block!important; min-width:0; width:100%!important; overflow:hidden; border-radius:8px; background:none!important; }
+body.home .elementor-251 .lakecare-home-what-image { display:block; width:100%; height:auto; aspect-ratio:790/678; object-fit:cover; }
+body.home .elementor-251 .elementor-element-3a4d99f .elementor-icon-list-icon svg { width:18px; height:18px; fill:#137a87; }
+/* Keep the existing mission, motto and tagline available rather than leaving
+   the large empty area caused by a failed entrance animation. */
+body.home .elementor-251 .elementor-element-e03b06a { box-sizing:border-box; width:100%; padding:70px var(--home-gutter)!important; background:#eee; }
+body.home .elementor-251 .elementor-element-0b69b07 { width:100%; max-width:1624px; margin:auto; }
+body.home .elementor-251 :is(.elementor-element-b38586d,.elementor-element-821d31a) { display:grid!important; gap:24px; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+body.home .elementor-251 .elementor-element-821d31a { margin-top:24px; }
+body.home .elementor-251 #xs_testi_8 { box-sizing:border-box; background:#eee!important; padding:clamp(80px,9vw,170px) var(--home-gutter)!important; }
+body.home .elementor-251 #xs_testi_8 > .e-con-inner { width:100%!important; max-width:1424px!important; margin:auto!important; padding:0!important; }
+body.home .elementor-251 #xs_testi_8 .elementor-element-3f26b95 { width:100%; text-align:center; }
+body.home .elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper .swiper-wrapper { display:flex!important; }
+body.home .elementor-251 .elementor-element-24fd2e8e .swiper-slide-inner { height:100%; }
+body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-single-testimonial-slider { text-align:center; background:#dce4ed!important; border:0; border-radius:8px; box-shadow:none; }
+body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-stars { display:flex; justify-content:center; gap:4px; margin:0; padding:0; list-style:none; }
+body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-stars svg { width:16px; height:16px; fill:#263b4d; }
+body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-commentor-bio { border:0; }
+body.home .elementor-251 #xs_client_2 { box-sizing:border-box; background:#dedede!important; padding:clamp(85px,12vw,220px) var(--home-gutter)!important; }
+body.home .elementor-251 #xs_client_2 > .e-con-inner { width:100%!important; max-width:1624px!important; margin:auto!important; padding:0!important; }
+body.home .elementor-251 #xs_client_2 .ekit-main-swiper { overflow:hidden; width:100%; }
+body.home .elementor-251 #xs_client_2 .swiper-wrapper { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,3vw,48px); width:100%!important; transform:none!important; }
+body.home .elementor-251 #xs_client_2 .swiper-slide { width:100%!important; margin:0!important; }
+body.home .elementor-251 #xs_client_2 .single-client { display:flex; justify-content:center; align-items:center; min-height:200px; background:#fff; }
+body.home .elementor-251 #xs_client_2 .single-client img { display:block; width:auto; max-width:100%; height:200px; object-fit:contain; }
+body.home .elementor-251 .elementor-element-91c4e76 { box-sizing:border-box; background:#eee!important; padding:clamp(80px,10vw,200px) var(--home-gutter)!important; }
+body.home .elementor-251 .elementor-element-91c4e76 > .e-con-inner { width:100%!important; max-width:1624px!important; margin:auto!important; padding:0!important; }
+body.home .elementor-251 .elementor-element-dd5ad7a { box-sizing:border-box; width:100%!important; padding:75px 50px!important; border-radius:8px; background:#dce4ed!important; text-align:center; }
+body.home .elementor-251 .elementor-element-2c463ec { width:100%!important; max-width:1450px; margin:auto; align-items:center; text-align:center; }
+@media(max-width:767px) {
+ body.home .elementor-251 { --home-gutter:24px; }
+ body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element { min-height:600px!important; }
+ body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width:calc(100% - 96px)!important; padding:50px 0!important; }
+ body.home .elementor-251 .elementor-element-96c776b > .e-con-inner { grid-template-columns:minmax(0,1fr); }
+ body.home .elementor-251 #xs_client_2 .swiper-wrapper { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ body.home .elementor-251 #xs_client_2 .single-client { min-height:130px; }
+ body.home .elementor-251 #xs_client_2 .single-client img { height:130px; }
+ body.home .elementor-251 .elementor-element-dd5ad7a { padding:40px 24px!important; }
+}
+
 /* Reveal Elementor's entrance-animated snapshot content on Home and CareFirst Academy
    even if the frontend animation JavaScript is delayed or unavailable. */
 body:is(.page-id-251, .page-id-2555) .elementor-invisible {
