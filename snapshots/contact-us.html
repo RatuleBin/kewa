@@ -60,18 +60,8 @@
 
 <main id="content" class="site-main post-2597 page type-page status-publish hentry">
 	<div class="page-content lc-contact-page">
-		<section class="lc-contact-hero" aria-labelledby="lc-contact-title">
-			<p class="lc-contact-eyebrow">We’re here to help</p>
-			<h1 id="lc-contact-title">Contact LakeCare</h1>
-			<p>Tell us what you need and our team will connect you with the right person. We typically respond within two business days.</p>
-		</section>
-		<section class="lc-contact-details" aria-label="Contact information">
-			<div><h2>Call our team</h2><p><a href="tel:+17249132207">+1 (724) 913-2207</a></p></div>
-			<div><h2>Email us</h2><p><a href="mailto:info@lakecare.com">info@lakecare.com</a></p></div>
-		</section>
-		<section id="contact-form" class="lc-contact-form-section" aria-labelledby="lc-contact-form-title">
-			<h2 id="lc-contact-form-title">Send us a message</h2>
-			<p>Choose a topic and share a few details. Required fields are marked.</p>
+		<div class="lc-contact-image" role="img" aria-label="A student standing with classmates outdoors"></div>
+		<section id="contact-form" class="lc-contact-form-section" aria-label="Contact form">
 			<div id="care-contact-form">
   <div class="care-shell">
     <div class="care-form-panel">
@@ -80,12 +70,7 @@
         <p>Choose the topic that fits best and share a few details. Fields marked with <span class="care-required">*</span> are required.</p>
       </div>
 
-      <form id="careCustomContactForm" novalidate>
-        <div class="care-hp-field" aria-hidden="true">
-          <label for="website_hp">Leave this field empty</label>
-          <input type="text" name="website_hp" id="website_hp" tabindex="-1" autocomplete="off">
-        </div>
-
+      <form id="careCustomContactForm">
         <div class="care-form-grid">
           <div class="care-form-group">
             <label for="full_name" class="care-form-label">Full name <span class="care-required">*</span></label>
@@ -109,15 +94,6 @@
 
           <div class="care-form-group full-width">
             <label for="inquiry_type" class="care-form-label">What can we help with? <span class="care-required">*</span></label>
-            <div class="care-inquiry-choices" role="group" aria-label="Choose what you need help with">
-              <button type="button" class="care-inquiry-choice" data-contact-topic="Program Partnership" aria-pressed="false">Organizational partnership</button>
-              <button type="button" class="care-inquiry-choice" data-contact-topic="Curriculum and Course Inquiry" aria-pressed="false">Curriculum and course inquiry</button>
-              <button type="button" class="care-inquiry-choice" data-contact-topic="Request a Workshop" aria-pressed="false">Workshop request</button>
-              <button type="button" class="care-inquiry-choice" data-contact-topic="Speaking Engagement" aria-pressed="false">Speaking request</button>
-              <button type="button" class="care-inquiry-choice" data-contact-topic="CareFirst Academy" aria-pressed="false">CareFirst Academy support</button>
-              <button type="button" class="care-inquiry-choice" data-contact-topic="CARE Next Program Inquiry" aria-pressed="false">CARE Next program inquiry</button>
-              <button type="button" class="care-inquiry-choice" data-contact-topic="General Inquiry" aria-pressed="false">General inquiry</button>
-            </div>
             <select id="inquiry_type" name="inquiry_type" class="care-control" required>
                               <option value="Program Partnership" >Organizational partnership</option>
                               <option value="Curriculum and Course Inquiry" >Curriculum and course inquiry</option>
