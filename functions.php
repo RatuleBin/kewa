@@ -121,6 +121,7 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	$home = untrailingslashit( home_url( '/' ) );
 	$assets = lakecare_snapshot_asset_origin();
 	$theme_uri = get_template_directory_uri();
+	$content = str_replace( '{{LAKECARE_THEME}}', $theme_uri, $content );
 	// Keep the Elementskit glyph font available locally with the theme's bundled CSS.
 	$content = str_replace(
 		'{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=4.1.0',
@@ -217,6 +218,11 @@ function lakecare_snapshot_output_site_enhancements() {
 	if ( is_readable( $responsive_file ) ) {
 		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) md5_file( $responsive_file ) );
 		echo '<link rel="stylesheet" id="lakecare-responsive-overrides-css" href="' . esc_url( $responsive_url ) . '" media="all" />' . "\n";
+	}
+	$typography_file = get_template_directory() . '/assets/css/typography.css';
+	if ( is_readable( $typography_file ) ) {
+		$typography_url = get_template_directory_uri() . '/assets/css/typography.css?ver=' . rawurlencode( (string) md5_file( $typography_file ) );
+		echo '<link rel="stylesheet" id="lakecare-typography-css" href="' . esc_url( $typography_url ) . '" media="all" />' . "\n";
 	}
 }
 add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );

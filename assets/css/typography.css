@@ -1,0 +1,58 @@
+/* Four reusable type roles. Change these tokens to update every page. */
+:root {
+  --lakecare-type-heading: 40px;
+  --lakecare-type-subheading: 24px;
+  --lakecare-type-description: 16px;
+  --lakecare-type-button: 16px;
+}
+
+/* The ID negation adds cascade weight without depending on a real element ID;
+   this keeps the scale consistent over captured Elementor and plugin styles. */
+body:not(#lakecare-type-override) :is(h1, h2, .elementor-heading-title, .ekit-heading--title, .elementskit-section-title) {
+  font-family: var(--lakecare-font-heading, Georgia, serif) !important;
+  font-size: var(--lakecare-type-heading) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+body:not(#lakecare-type-override) :is(h3, h4, h5, h6,
+  .elementor-location-footer h2,
+  .elementor-element-4326e88 .elementor-heading-title,
+  .elementor-element-80e311d .elementor-heading-title,
+  .elementor-element-41f64fc .elementor-heading-title,
+  .elementor-element-f031eb1 .elementor-heading-title,
+  .elementor-element-996a210 .elementor-heading-title) {
+  font-family: var(--lakecare-font-heading, Georgia, serif) !important;
+  font-size: var(--lakecare-type-subheading) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+body:not(#lakecare-type-override) :is(p, li, label, .elementor-widget-text-editor, .elementor-icon-list-text) {
+  font-family: var(--lakecare-font-body, Arial, sans-serif) !important;
+  font-size: var(--lakecare-type-description) !important;
+  font-weight: 400;
+  line-height: 1.65 !important;
+}
+body:not(#lakecare-type-override) :is(
+  button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler),
+  input[type="button"], input[type="submit"], input[type="reset"],
+  .elementor-button, .wp-block-button__link, .wp-element-button,
+  a.button, a[class*="-btn"], a[class*="-button"]
+) {
+  font-family: var(--lakecare-font-body, Arial, sans-serif) !important;
+  font-size: var(--lakecare-type-button) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+body:not(#lakecare-type-override) :is(button, .elementor-button, .wp-block-button__link, .wp-element-button, a.button, a[class*="-btn"], a[class*="-button"]) :is(span:not([class*="icon"]), strong) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --lakecare-type-heading: 32px;
+    --lakecare-type-subheading: 21px;
+  }
+}
