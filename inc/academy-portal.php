@@ -8,7 +8,8 @@ function lakecare_academy_catalog_url() {
 }
 
 function lakecare_academy_login_url() {
-	return add_query_arg( 'academy', 'courses', home_url( '/student-login/' ) );
+	$page = get_page_by_path( 'student-login', OBJECT, 'page' );
+	return add_query_arg( 'academy', 'courses', $page ? get_permalink( $page ) : home_url( '/student-login/' ) );
 }
 
 /** Add the route without changing an existing page's content. */
@@ -36,6 +37,16 @@ function lakecare_academy_catalog_gate() {
 }
 add_action( 'template_redirect', 'lakecare_academy_catalog_gate', 1 );
 
+/** Respect the existing dashboard availability switch even when the LMS owns its template. */
+function lakecare_academy_dashboard_gate() {
+	if ( function_exists( 'carefirst_is_dashboard_page' ) && carefirst_is_dashboard_page() && ! lakecare_forms_is_enabled( 'student-dashboard' ) ) {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
+		nocache_headers();
+		wp_die( esc_html__( 'The student dashboard is temporarily unavailable. Please contact LakeCare for help.' ), '', array( 'response' => 503 ) );
+	}
+}
+add_action( 'template_redirect', 'lakecare_academy_dashboard_gate', 1 );
+
 function lakecare_academy_catalog_template( $template ) {
 	return lakecare_is_academy_catalog() ? get_template_directory() . '/templates/academy-catalog.php' : $template;
 }
@@ -43,15 +54,18 @@ add_filter( 'template_include', 'lakecare_academy_catalog_template', 100 );
 
 /** Prevent guest use of LMS storefront shortcodes outside the protected catalog. */
 function lakecare_academy_guard_store_shortcodes( $return, $tag ) {
-	if ( false !== $return || is_user_logged_in() || ! in_array( $tag, array( 'carefirst_courses', 'carefirst_enroll' ), true ) ) { return $return; }
+	if ( false !== $return || ! in_array( $tag, array( 'carefirst_courses', 'carefirst_enroll' ), true ) ) { return $return; }
+	if ( ! lakecare_forms_is_enabled( 'carefirst-academy' ) ) { return '<p>Course enrollment is temporarily unavailable.</p>'; }
+	if ( is_user_logged_in() ) { return $return; }
 	return '<p>Please <a href="' . esc_url( lakecare_academy_login_url() ) . '">sign in to explore courses</a>.</p>';
 }
 add_filter( 'pre_do_shortcode_tag', 'lakecare_academy_guard_store_shortcodes', 10, 2 );
 
 /** Checkout is a student-only operation; Stripe webhooks remain publicly reachable. */
 function lakecare_academy_guard_checkout( $result, $server, $request ) {
-	if ( null === $result && '/carefirst/v1/checkout' === untrailingslashit( $request->get_route() ) && ! is_user_logged_in() ) {
-		return new WP_Error( 'lakecare_login_required', 'Sign in before enrolling in a course.', array( 'status' => 401 ) );
+	if ( null === $result && '/carefirst/v1/checkout' === untrailingslashit( $request->get_route() ) ) {
+		if ( ! lakecare_forms_is_enabled( 'carefirst-academy' ) ) { return new WP_Error( 'lakecare_enrollment_disabled', 'Course enrollment is temporarily unavailable.', array( 'status' => 503 ) ); }
+		if ( ! is_user_logged_in() ) { return new WP_Error( 'lakecare_login_required', 'Sign in before enrolling in a course.', array( 'status' => 401 ) ); }
 	}
 	return $result;
 }

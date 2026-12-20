@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check shared snapshot structure without needing a WordPress installation."""
 from html.parser import HTMLParser
+from collections import Counter
 from pathlib import Path
 import re
 
@@ -16,9 +17,14 @@ class Snapshot(HTMLParser):
         self.footer = 0
         self.links = []
         self.images = []
+        self.ids = Counter()
+        self.unsafe_blank_links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get('id'): self.ids[attrs['id']] += 1
+        if tag == 'a' and attrs.get('target') == '_blank' and not set(attrs.get('rel', '').split()) & {'noopener', 'noreferrer'}:
+            self.unsafe_blank_links.append(attrs.get('href', ''))
         if tag == 'h1': self.h1 += 1
         if tag == 'footer': self.footer += 1
         if tag == 'a' and 'href' in attrs: self.links.append(attrs['href'])
@@ -29,6 +35,8 @@ for path in PAGES:
     cleaned = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', source, flags=re.I | re.S)
     page = Snapshot()
     page.feed(cleaned)
+    assert not [id for id, count in page.ids.items() if count > 1], f'{path.name}: duplicate element IDs'
+    assert not page.unsafe_blank_links, f'{path.name}: unsafe target=_blank links'
     assert (SNAPSHOTS / (path.stem + '-head.html')).exists(), f'{path.name}: missing head'
     assert (ROOT / 'assets/css/snapshots' / (path.stem + '.css')).exists(), f'{path.name}: missing CSS'
     if path.stem == 'student-dashboard':
