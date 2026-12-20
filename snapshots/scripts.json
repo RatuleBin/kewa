@@ -224,5 +224,20 @@
     "{{LAKECARE_HOME}}/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.3.1",
     "{{LAKECARE_HOME}}/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.3.1",
     "{{LAKECARE_HOME}}/wp-content/plugins/text-unfold-for-elementor/assets/js/script.js?ver=1.2.1"
+  ],
+  "matters-of-the-heart": [
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/widgets/init/assets/js/nav-menu.js?ver=4.1.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/core.js?ver=4.1.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/nav-menu.js?ver=4.1.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.2.1",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/assets/libs/magnific-popup/jquery.magnific-popup.min.js?ver=4.1.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/header-search.js?ver=4.1.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/header-offcanvas.js?ver=4.1.0",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.3.1",
+    "{{LAKECARE_HOME}}/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.3.1",
+    "{{LAKECARE_HOME}}/wp-content/plugins/text-unfold-for-elementor/assets/js/script.js?ver=1.2.1"
   ]
 }

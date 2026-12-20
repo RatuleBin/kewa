@@ -73,6 +73,7 @@ function lakecare_snapshot_pages() {
 		'about-us' => array( 'title' => 'About Us', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-1669', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-1669' ) ),
 		'booking-now' => array( 'title' => 'Booking Now', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-26', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-26' ) ),
 		'care-advocacy' => array( 'title' => 'Care Advocacy', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-239', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-239' ) ),
+		'matters-of-the-heart' => array( 'title' => 'Matters of the Heart', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-matters-of-the-heart', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13' ) ),
 		'care-community-youth' => array( 'title' => 'CARE Community Youth', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3216', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3216' ) ),
 		'care-faith-youth' => array( 'title' => 'CARE Faith Youth', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3188', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3188' ) ),
 		'care-media' => array( 'title' => 'CARE Media', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-4265', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-4265' ) ),
@@ -479,6 +480,25 @@ function lakecare_provision_team_page_once() {
 	if ( ! is_wp_error( $id ) && $id ) { update_option( 'lakecare_team_page_provisioned', 1, false ); }
 }
 add_action( 'init', 'lakecare_provision_team_page_once' );
+
+/** Restore the Matters of the Heart route on sites where the theme is already active. */
+function lakecare_provision_matters_of_the_heart_page_once() {
+	if ( get_option( 'lakecare_matters_of_the_heart_page_provisioned' ) ) { return; }
+	$existing = get_page_by_path( 'matters-of-the-heart', OBJECT, 'page' );
+	if ( $existing ) {
+		update_option( 'lakecare_matters_of_the_heart_page_provisioned', 1, false );
+		return;
+	}
+	$id = wp_insert_post( array(
+		'post_type' => 'page',
+		'post_status' => 'publish',
+		'post_title' => 'Matters of the Heart',
+		'post_name' => 'matters-of-the-heart',
+		'post_content' => '',
+	), true );
+	if ( ! is_wp_error( $id ) && $id ) { update_option( 'lakecare_matters_of_the_heart_page_provisioned', 1, false ); }
+}
+add_action( 'init', 'lakecare_provision_matters_of_the_heart_page_once' );
 
 
 function lakecare_snapshot_theme_setup() {
