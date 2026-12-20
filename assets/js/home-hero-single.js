@@ -19,27 +19,33 @@
 		var index = 0;
 		var interval;
 		var duration = 650;
+		var hovering = false;
+		var focused = false;
+		var reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
-		carousel.style.setProperty('overflow', 'hidden', 'important');
-		carousel.style.setProperty('width', '100%', 'important');
-		wrapper.style.setProperty('display', 'grid', 'important');
-		wrapper.style.setProperty('width', '100%', 'important');
-		wrapper.style.setProperty('max-width', '100%', 'important');
-		wrapper.style.setProperty('transform', 'none', 'important');
+		function applyLayout() {
+			carousel.style.setProperty('overflow', 'hidden', 'important');
+			carousel.style.setProperty('width', '100%', 'important');
+			wrapper.style.setProperty('display', 'grid', 'important');
+			wrapper.style.setProperty('width', '100%', 'important');
+			wrapper.style.setProperty('max-width', '100%', 'important');
+			wrapper.style.setProperty('transform', 'none', 'important');
 
-		slides.forEach(function (slide) {
-			slide.style.setProperty('display', 'block', 'important');
-			slide.style.setProperty('width', '100%', 'important');
-			slide.style.setProperty('max-width', '100%', 'important');
-			slide.style.setProperty('min-width', '0', 'important');
-			slide.style.setProperty('flex', 'none', 'important');
-			slide.style.setProperty('grid-area', '1 / 1', 'important');
-			slide.style.setProperty('transition', 'opacity ' + duration + 'ms ease', 'important');
-			slide.style.setProperty('transform', 'none', 'important');
-			slide.style.setProperty('animation', 'none', 'important');
-			slide.style.setProperty('visibility', 'visible', 'important');
-			slide.style.setProperty('opacity', '1', 'important');
-		});
+			slides.forEach(function (slide) {
+				slide.style.setProperty('display', 'block', 'important');
+				slide.style.setProperty('width', '100%', 'important');
+				slide.style.setProperty('max-width', '100%', 'important');
+				slide.style.setProperty('min-width', '0', 'important');
+				slide.style.setProperty('flex', 'none', 'important');
+				slide.style.setProperty('grid-area', '1 / 1', 'important');
+				slide.style.setProperty('transition', reducedMotion && reducedMotion.matches ? 'none' : 'opacity ' + duration + 'ms ease', 'important');
+				slide.style.setProperty('transform', 'none', 'important');
+				slide.style.setProperty('animation', 'none', 'important');
+				slide.style.setProperty('visibility', 'visible', 'important');
+				slide.style.setProperty('opacity', '1', 'important');
+			});
+		}
+		applyLayout();
 
 		function showSlide(nextIndex, animate) {
 			index = (nextIndex + slides.length) % slides.length;
@@ -80,6 +86,7 @@
 				refreshQueued = true;
 				window.requestAnimationFrame(function () {
 					refreshQueued = false;
+					applyLayout();
 					showSlide(index, false);
 				});
 			});
@@ -89,7 +96,16 @@
 
 		function restart() {
 			window.clearInterval(interval);
+			if (slides.length < 2 || document.hidden || hovering || focused || (reducedMotion && reducedMotion.matches)) return;
 			interval = window.setInterval(function () { showSlide(index + 1, true); }, 3000);
+		}
+		widget.addEventListener('mouseenter', function () { hovering = true; restart(); });
+		widget.addEventListener('mouseleave', function () { hovering = false; restart(); });
+		widget.addEventListener('focusin', function () { focused = true; restart(); });
+		widget.addEventListener('focusout', function (event) { focused = widget.contains(event.relatedTarget); restart(); });
+		document.addEventListener('visibilitychange', restart);
+		if (reducedMotion && typeof reducedMotion.addEventListener === 'function') {
+			reducedMotion.addEventListener('change', function () { applyLayout(); showSlide(index, false); restart(); });
 		}
 
 		showSlide(0, false);
