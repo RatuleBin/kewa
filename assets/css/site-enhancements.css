@@ -2031,6 +2031,97 @@ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-elem
  body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top:16px!important; }
 }
 
+/* About Us — redesigned partner section: clear hierarchy, grouped lists, and a balanced photo panel. */
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb {
+	box-sizing: border-box;
+	padding: clamp(58px, 7vw, 112px) clamp(24px, 5vw, 96px) !important;
+	background: #f1f6f4 !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb > .e-con-inner {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: 1720px !important;
+	display: grid !important;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important;
+	align-items: stretch !important;
+	gap: clamp(34px, 4.2vw, 78px) !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-9f03e23 {
+	box-sizing: border-box;
+	align-self: center;
+	gap: 0 !important;
+	padding: clamp(28px, 3.5vw, 52px) !important;
+	border: 1px solid #e3ece9 !important;
+	border-radius: 22px !important;
+	background: #fff !important;
+	box-shadow: 0 18px 46px rgba(28, 54, 57, .08) !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-ad0d63a::before {
+	display: block;
+	margin-bottom: 13px;
+	color: #137a87;
+	font: 750 .75rem/1.2 Inter, Arial, sans-serif;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	content: "OUR PARTNERS";
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-ad0d63a .elementor-heading-title {
+	color: #243b40 !important;
+	font-size: clamp(2.25rem, 3vw, 3.35rem) !important;
+	line-height: 1.08 !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-2d9c5fa { margin-top: 22px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d {
+	margin-top: 30px !important;
+	padding-top: 24px;
+	border-top: 1px solid #e5eeeb;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d .elementor-heading-title {
+	color: #243b40 !important;
+	font-size: clamp(1.35rem, 1.8vw, 1.7rem) !important;
+	line-height: 1.25 !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-items {
+	display: grid !important;
+	gap: 11px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-item {
+	display: flex !important;
+	align-items: flex-start !important;
+	gap: 12px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: #46595c !important;
+	font-size: clamp(.96rem, 1.05vw, 1.08rem) !important;
+	line-height: 1.5 !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-icon { flex: 0 0 auto !important; margin-top: .42em !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-icon svg { width: 9px !important; height: 9px !important; fill: #137a87 !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top: 28px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 .elementor-button { min-height: 48px; padding: 0 24px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-40dd395 {
+	align-self: stretch;
+	min-height: 100% !important;
+	aspect-ratio: 788 / 674;
+	overflow: hidden;
+	border-radius: 22px !important;
+	background: none !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .lc-about-section-image { width: 100% !important; height: 100% !important; object-fit: cover; }
+@media (max-width: 980px) {
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb > .e-con-inner { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-9f03e23 { padding: clamp(26px, 5vw, 42px) !important; }
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-40dd395 { min-height: 0 !important; width: 100% !important; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb { padding: 44px 18px !important; }
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-9f03e23 { padding: 26px 22px !important; border-radius: 17px !important; }
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-40dd395 { border-radius: 17px !important; }
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d { margin-top: 24px !important; padding-top: 20px; }
+}
+
 /* Make CARE Law School escape the theme's boxed content column and span the viewport. */
 body.page-care-law-school .elementor-care-law-school,
 body.page-care-law-school .lc-law-page {
