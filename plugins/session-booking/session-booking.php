@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Session Booking
  * Description: Appointment booking for discovery calls and one-on-one sessions. Add it to any page with the shortcode [session_booking].
- * Version: 1.6.1
+ * Version: 1.6.2
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.6.1' );
+define( 'SSB_VERSION', '1.6.2' );
 define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';
@@ -560,6 +560,11 @@ final class SSB {
 		wp_send_json_success( [ 'slots' => self::get_slots( $service, $date ) ] );
 	}
 
+	/** Only an explicitly free service may be automatically confirmed. */
+	public static function should_auto_confirm( $service, $settings ) {
+		return ! empty( $settings['auto_confirm'] ) && isset( $service['price_cents'] ) && 0 === (int) $service['price_cents'];
+	}
+
 	public static function ajax_book() {
 		global $wpdb;
 		check_ajax_referer( 'ssb_nonce', 'nonce' );
@@ -610,7 +615,7 @@ final class SSB {
 		$start = new DateTimeImmutable( "$date $time:00", $tz );
 		$end   = $start->modify( '+' . (int) $svc['duration'] . ' minutes' );
 		// This plugin has no payment gateway. Never auto-confirm a paid service without a payment callback.
-		$auto  = ! empty( self::settings()['auto_confirm'] ) && 0 === (int) $svc['price_cents'];
+		$auto  = self::should_auto_confirm( $svc, self::settings() );
 
 		$ok = $wpdb->insert( self::table(), [
 			'service'  => $service,
