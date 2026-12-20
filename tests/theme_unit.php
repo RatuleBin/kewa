@@ -30,9 +30,11 @@ function shortcode_exists( $tag ) { return false; }
 function untrailingslashit( $value ) { return rtrim( $value, '/' ); }
 function home_url( $path = '/' ) { return 'https://example.test/subsite' . $path; }
 function get_page_by_path( $slug ) { return (object) array( 'post_name' => $slug ); }
-function get_permalink( $page ) { return 'https://example.test/subsite/?page_id=' . ( 'contact-us' === $page->post_name ? '42' : '99' ); }
+function get_permalink( $page ) { return 'student-password-reset' === $page->post_name ? home_url( '/student-password-reset/' ) : ( 'student-login' === $page->post_name ? home_url( '/student-login/' ) : 'https://example.test/subsite/?page_id=' . ( 'contact-us' === $page->post_name ? '42' : '99' ) ); }
 function add_query_arg( $key, $value, $url ) { return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . $key . '=' . $value; }
 function esc_url( $value ) { return htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' ); }
+function admin_url( $path = '' ) { return 'https://example.test/wp-admin/' . ltrim( $path, '/' ); }
+function wp_nonce_field( $action, $name = '_wpnonce', $referer = true, $display = true ) { return '<input type="hidden" name="' . esc_attr( $name ) . '" value="test-nonce">'; }
 class WP_Error { public $code; public $data; function __construct( $code, $message, $data ) { $this->code = $code; $this->data = $data; } }
 class TestRequest { private $route; function __construct( $route ) { $this->route = $route; } function get_route() { return $this->route; } }
 function esc_attr( $value ) { return htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' ); }
@@ -90,7 +92,14 @@ $login = lakecare_snapshot_content( 'student-login' );
 expect( strpos( $login, 'name="redirect_to" value="https://example.test/subsite/?page_id=99"' ) !== false, 'login redirects to the catalog permalink' );
 expect( strpos( $login, 'action="https://example.test/subsite/wp-login.php"' ) !== false, 'login form posts to local WordPress' );
 expect( strpos( $login, 'Lost your password?' ) !== false, 'password recovery remains available' );
-unset( $_GET['academy'] );
+expect( strpos( $login, '/student-password-reset/' ) !== false, 'password recovery links to the branded reset page' );
+$_GET['sent'] = '1';
+$reset = lakecare_snapshot_content( 'student-password-reset' );
+expect( strpos( $reset, 'name="user_login"' ) !== false && strpos( $reset, 'lakecare_password_reset_request' ) !== false, 'reset page renders a working POST form' );
+expect( strpos( $reset, 'If an account matches' ) !== false, 'reset responses do not disclose whether an account exists' );
+$recipients = lakecare_forms_parse_recipients( 'one@example.test, two@example.test; one@example.test invalid-address' );
+expect( 2 === count( $recipients ) && 'one@example.test' === $recipients[0] && 'two@example.test' === $recipients[1], 'notification recipients accept separators, validate, and deduplicate addresses' );
+unset( $_GET['academy'], $_GET['sent'] );
 $request = new TestRequest( '/carefirst/v1/checkout' );
 $error = lakecare_academy_guard_checkout( null, null, $request );
 expect( $error instanceof WP_Error && $error->data['status'] === 401, 'guests cannot start Academy checkout' );

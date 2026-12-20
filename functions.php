@@ -93,6 +93,7 @@ function lakecare_snapshot_pages() {
 		'about-us' => array( 'title' => 'About Us', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-1669', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-1669' ) ),
 		'booking-now' => array( 'title' => 'Booking Now', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-26', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-26' ) ),
 		'care-advocacy' => array( 'title' => 'Care Advocacy', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-239', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-239' ) ),
+		'care-law-school' => array( 'title' => 'CARE Law School', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-care-law-school', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'elementor-default', 'elementor-kit-13' ) ),
 		'matters-of-the-heart' => array( 'title' => 'Matters of the Heart', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-matters-of-the-heart', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13' ) ),
 		'care-community-youth' => array( 'title' => 'CARE Community Youth', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3216', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3216' ) ),
 		'care-faith-youth' => array( 'title' => 'CARE Faith Youth', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3188', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3188' ) ),
@@ -105,6 +106,7 @@ function lakecare_snapshot_pages() {
 		'privacy-policy' => array( 'title' => 'Privacy Policy', 'classes' => array( 'privacy-policy', 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3' ) ),
 		'student-dashboard' => array( 'title' => 'My learning · LakeCare', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-4398', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'cfd-body-page', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13' ) ),
 		'student-login' => array( 'title' => 'Student Login', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-4544', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-4544' ) ),
+		'student-password-reset' => array( 'title' => 'Reset Your Password', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-student-password-reset' ) ),
 	);
 }
 
@@ -382,6 +384,67 @@ function lakecare_snapshot_ensure_content_target( $html ) {
 	return $html;
 }
 
+function lakecare_password_reset_page_url( $redirect_to = '' ) {
+	$page = get_page_by_path( 'student-password-reset', OBJECT, 'page' );
+	$url = $page ? get_permalink( $page ) : home_url( '/student-password-reset/' );
+	if ( $redirect_to ) { $url = add_query_arg( 'redirect_to', $redirect_to, $url ); }
+	return $url;
+}
+
+/** Build the anonymous password-reset form while keeping personal data out of URLs. */
+function lakecare_password_reset_form_markup() {
+	$redirect_to = home_url( '/student-dashboard/' );
+	if ( isset( $_GET['redirect_to'] ) ) {
+		$candidate = wp_unslash( $_GET['redirect_to'] );
+		if ( function_exists( 'wp_validate_redirect' ) ) { $redirect_to = wp_validate_redirect( $candidate, $redirect_to ); }
+	}
+	$sent = isset( $_GET['sent'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['sent'] ) );
+	$nonce = wp_nonce_field( 'lakecare_password_reset', 'lakecare_reset_nonce', false, false );
+	$status = $sent ? '<p class="lc-reset-status" role="status">If an account matches that username or email address, we’ll send password-reset instructions shortly. Please check your inbox and spam folder.</p>' : '';
+	return $status . '<form class="lc-reset-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . $nonce
+		. '<input type="hidden" name="action" value="lakecare_password_reset_request">'
+		. '<input type="hidden" name="redirect_to" value="' . esc_attr( $redirect_to ) . '">'
+		. '<div class="lc-reset-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>'
+		. '<label class="lc-reset-label" for="lc-reset-identifier">Username or email address</label>'
+		. '<input class="lc-reset-input" id="lc-reset-identifier" name="user_login" type="text" autocomplete="username" required maxlength="190">'
+		. '<button class="lc-reset-submit" type="submit">Email me a reset link</button></form>';
+}
+
+/** Process requests with WordPress's one-time reset keys and generic responses to prevent account enumeration. */
+function lakecare_password_reset_request() {
+	$redirect_to = home_url( '/student-dashboard/' );
+	if ( isset( $_POST['redirect_to'] ) ) {
+		$candidate = wp_unslash( $_POST['redirect_to'] );
+		if ( function_exists( 'wp_validate_redirect' ) ) { $redirect_to = wp_validate_redirect( $candidate, $redirect_to ); }
+	}
+	$return_url = add_query_arg( array( 'sent' => '1', 'redirect_to' => $redirect_to ), lakecare_password_reset_page_url() );
+	$valid_nonce = isset( $_POST['lakecare_reset_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['lakecare_reset_nonce'] ) ), 'lakecare_password_reset' );
+	if ( $valid_nonce && empty( $_POST['company_website'] ) ) {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$rate_key = 'lc_reset_rate_' . substr( wp_hash( $ip ), 0, 24 );
+		$count = (int) get_transient( $rate_key );
+		if ( $count < 5 ) {
+			set_transient( $rate_key, $count + 1, 10 * MINUTE_IN_SECONDS );
+			$identifier = isset( $_POST['user_login'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['user_login'] ) ), 0, 190 ) : '';
+			$user = is_email( $identifier ) ? get_user_by( 'email', $identifier ) : get_user_by( 'login', $identifier );
+			if ( $user && ! is_wp_error( $user ) && is_email( $user->user_email ) ) {
+				$key = get_password_reset_key( $user );
+				if ( ! is_wp_error( $key ) ) {
+					$reset_url = network_site_url( 'wp-login.php', 'login' );
+					$reset_url = add_query_arg( array( 'action' => 'rp', 'key' => $key, 'login' => $user->user_login, 'redirect_to' => $redirect_to ), $reset_url );
+					$subject = sprintf( __( '[%s] Password Reset', 'default' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
+					$message = sprintf( __( 'A password reset was requested for this account: %s\n\nTo choose a new password, use this one-time link:\n\n%s\n\nIf you did not request this, you can safely ignore this email.', 'default' ), $user->user_login, $reset_url );
+					if ( ! wp_mail( $user->user_email, $subject, $message ) ) { error_log( '[LakeCare] Password reset email could not be sent.' ); }
+				}
+			}
+		}
+	}
+	wp_safe_redirect( $return_url );
+	exit;
+}
+add_action( 'admin_post_nopriv_lakecare_password_reset_request', 'lakecare_password_reset_request' );
+add_action( 'admin_post_lakecare_password_reset_request', 'lakecare_password_reset_request' );
+
 function lakecare_snapshot_content( $slug ) {
 	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
 	if ( ! is_readable( $file ) ) { return ''; }
@@ -390,6 +453,9 @@ function lakecare_snapshot_content( $slug ) {
 	$html = lakecare_snapshot_remove_style_blocks( $html );
 	$html = lakecare_snapshot_rewrite_urls( $html );
 	$html = lakecare_snapshot_localize_page_links( $html );
+	if ( 'student-password-reset' === $slug ) {
+		$html = str_replace( '<!-- LAKECARE_PASSWORD_RESET_FORM -->', lakecare_password_reset_form_markup(), $html );
+	}
 	$html = lakecare_snapshot_localize_img_srcset( $html );
 	// Keep the About page readable if Elementor's entrance-animation scripts fail to initialize.
 	if ( 'about-us' === $slug ) { $html = preg_replace( '/\\belementor-invisible\\b/', '', $html ); }
@@ -447,7 +513,7 @@ function lakecare_snapshot_content( $slug ) {
 			return $match[1] . esc_url( $redirect_url ) . $match[2];
 		}, $html, 1 );
 		$login_url = esc_url( wp_login_url() );
-		$reset_url = esc_url( wp_lostpassword_url( $dashboard_url ) );
+		$reset_url = esc_url( lakecare_password_reset_page_url( $dashboard_url ) );
 		$html = preg_replace_callback( '~<form\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
 			$tag = preg_replace( '~\saction="[^"]*"~i', ' action="' . $login_url . '"', $match[0], 1 );
 			return $tag;
@@ -502,6 +568,24 @@ function lakecare_snapshot_provision_pages() {
 add_action( 'after_switch_theme', 'lakecare_snapshot_provision_pages' );
 
 /** Add the new Team route on already-active installations without altering existing pages. */
+function lakecare_provision_care_law_school_page_once() {
+	if ( get_option( 'lakecare_care_law_school_page_provisioned' ) ) { return; }
+	$existing = get_page_by_path( 'care-law-school', OBJECT, 'page' );
+	if ( $existing ) {
+		update_option( 'lakecare_care_law_school_page_provisioned', 1, false );
+		return;
+	}
+	$id = wp_insert_post( array(
+		'post_type' => 'page',
+		'post_status' => 'publish',
+		'post_title' => 'CARE Law School',
+		'post_name' => 'care-law-school',
+		'post_content' => '',
+	), true );
+	if ( ! is_wp_error( $id ) && $id ) { update_option( 'lakecare_care_law_school_page_provisioned', 1, false ); }
+}
+add_action( 'init', 'lakecare_provision_care_law_school_page_once' );
+
 function lakecare_provision_team_page_once() {
 	if ( get_option( 'lakecare_team_page_provisioned' ) ) { return; }
 	$existing = get_page_by_path( 'our-team', OBJECT, 'page' );
@@ -539,6 +623,24 @@ function lakecare_provision_matters_of_the_heart_page_once() {
 }
 add_action( 'init', 'lakecare_provision_matters_of_the_heart_page_once' );
 
+/** Provision the branded password-reset route on existing installations without replacing content. */
+function lakecare_provision_password_reset_page_once() {
+	if ( get_option( 'lakecare_password_reset_page_provisioned' ) ) { return; }
+	$existing = get_page_by_path( 'student-password-reset', OBJECT, 'page' );
+	if ( $existing ) {
+		update_option( 'lakecare_password_reset_page_provisioned', 1, false );
+		return;
+	}
+	$id = wp_insert_post( array(
+		'post_type' => 'page',
+		'post_status' => 'publish',
+		'post_title' => 'Reset Your Password',
+		'post_name' => 'student-password-reset',
+		'post_content' => '',
+	), true );
+	if ( ! is_wp_error( $id ) && $id ) { update_option( 'lakecare_password_reset_page_provisioned', 1, false ); }
+}
+add_action( 'init', 'lakecare_provision_password_reset_page_once' );
 
 function lakecare_snapshot_theme_setup() {
 	add_theme_support( 'title-tag' );
@@ -560,12 +662,24 @@ function lakecare_forms_catalog() {
 	);
 }
 
+/** Parse a comma-, semicolon-, or whitespace-separated notification list. */
+function lakecare_forms_parse_recipients( $value ) {
+	$value = is_string( $value ) ? $value : '';
+	$parts = preg_split( '/[,;\s]+/', $value );
+	$recipients = array();
+	foreach ( $parts as $part ) {
+		$email = sanitize_email( trim( $part ) );
+		if ( $email && is_email( $email ) ) { $recipients[] = $email; }
+	}
+	return array_values( array_unique( $recipients ) );
+}
+
 function lakecare_forms_get_settings() {
 	$settings = get_option( 'lakecare_forms_settings', array() );
 	$settings = is_array( $settings ) ? $settings : array();
 	$enabled = isset( $settings['enabled'] ) && is_array( $settings['enabled'] ) ? $settings['enabled'] : array();
 	return array(
-		'recipient' => isset( $settings['recipient'] ) ? sanitize_email( $settings['recipient'] ) : sanitize_email( get_option( 'admin_email' ) ),
+		'recipient' => implode( ', ', lakecare_forms_parse_recipients( isset( $settings['recipient'] ) ? $settings['recipient'] : sanitize_email( get_option( 'admin_email' ) ) ) ),
 		'sender_name' => isset( $settings['sender_name'] ) ? sanitize_text_field( $settings['sender_name'] ) : get_bloginfo( 'name' ),
 		'sender_email' => isset( $settings['sender_email'] ) ? sanitize_email( $settings['sender_email'] ) : sanitize_email( get_option( 'admin_email' ) ),
 		'success_message' => isset( $settings['success_message'] ) ? sanitize_text_field( $settings['success_message'] ) : 'Thank you. Your inquiry has been received.',
@@ -630,8 +744,29 @@ require_once get_template_directory() . '/inc/carefirst-admin.php';
 function lakecare_forms_register_admin_pages() {
 	add_options_page( 'LakeCare Forms', 'LakeCare Forms', 'manage_options', 'lakecare-forms', 'lakecare_forms_settings_page' );
 	add_submenu_page( 'options-general.php', 'LakeCare Form Inbox', 'LakeCare Form Inbox', 'manage_options', 'lakecare-forms-inbox', 'lakecare_forms_inbox_page' );
+	add_menu_page( 'LakeCare Admin', 'LakeCare', 'manage_options', 'lakecare-admin', 'lakecare_admin_dashboard', 'dashicons-admin-home', 3 );
 }
-add_action( 'admin_menu', 'lakecare_forms_register_admin_pages' );
+add_action( 'admin_menu', 'lakecare_forms_register_admin_pages', 20 );
+
+/** A single administrator landing page linking to each workflow's native manager. */
+function lakecare_admin_dashboard() {
+	if ( ! current_user_can( 'manage_options' ) ) { return; }
+	$forms_url = admin_url( 'options-general.php?page=lakecare-forms' );
+	$inbox_url = admin_url( 'options-general.php?page=lakecare-forms-inbox' );
+	$academy = lakecare_forms_admin_destination( 'carefirst-academy' );
+	?>
+	<div class="wrap lakecare-admin-dashboard">
+		<h1>LakeCare Admin</h1>
+		<p>Central shortcuts for the site’s forms, bookings, student access, and academy workflows. Each system keeps its submissions in its own secure WordPress manager.</p>
+		<h2>Forms &amp; inquiries</h2>
+		<div class="card"><h2>LakeCare Forms</h2><p>Set form availability, notification and confirmation email, and SMTP options.</p><p><a class="button button-primary" href="<?php echo esc_url( $forms_url ); ?>">Open form settings</a> <a class="button" href="<?php echo esc_url( $inbox_url ); ?>">Open inquiry inbox</a></p></div>
+		<h2>Booking workflow</h2>
+		<div class="card"><h2>Session Booking</h2><p>Manage appointments, session descriptions, availability, and booking notifications.</p><p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=ssb-bookings' ) ); ?>">View bookings</a> <a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=ssb_session' ) ); ?>">Manage sessions</a> <a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=ssb-settings' ) ); ?>">Booking settings</a> <a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=ssb-emails' ) ); ?>">Booking emails</a></p></div>
+		<h2>Academy &amp; student access</h2>
+		<div class="card"><h2>CareFirst Academy</h2><p>Courses, enrollments, students, and learning access stay managed by the installed Academy workflow.</p><p><a class="button button-primary" href="<?php echo esc_url( $academy[0] ); ?>"><?php echo esc_html( $academy[1] ); ?></a> <a class="button" href="<?php echo esc_url( admin_url( 'users.php' ) ); ?>">Manage WordPress users</a></p></div>
+	</div>
+	<?php
+}
 
 function lakecare_forms_register_setting() {
 	register_setting( 'lakecare_forms_group', 'lakecare_forms_settings', array( 'sanitize_callback' => 'lakecare_forms_sanitize_settings' ) );
@@ -708,7 +843,7 @@ function lakecare_forms_sanitize_settings( $input ) {
 	}
 	$current = get_option( 'lakecare_forms_settings', array() );
 	$current = is_array( $current ) ? $current : array();
-	$recipient = isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? sanitize_email( $input['recipient'] ) : '';
+	$recipient = isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? implode( ', ', lakecare_forms_parse_recipients( $input['recipient'] ) ) : '';
 	$sender_email = isset( $input['sender_email'] ) && is_string( $input['sender_email'] ) ? sanitize_email( $input['sender_email'] ) : '';
 	$message = isset( $input['success_message'] ) && is_string( $input['success_message'] ) ? sanitize_text_field( $input['success_message'] ) : '';
 	$confirmation = isset( $input['confirmation_message'] ) && is_string( $input['confirmation_message'] ) ? sanitize_textarea_field( $input['confirmation_message'] ) : '';
@@ -754,7 +889,7 @@ function lakecare_forms_settings_page() {
 	<form method="post" action="options.php">
 		<?php settings_fields( 'lakecare_forms_group' ); ?>
 		<h2>Email and confirmations</h2><table class="form-table" role="presentation">
-			<tr><th scope="row"><label for="lakecare-forms-recipient">Notification email</label></th><td><input id="lakecare-forms-recipient" class="regular-text" type="email" name="lakecare_forms_settings[recipient]" value="<?php echo esc_attr( $settings['recipient'] ); ?>" required><p class="description">New theme-owned inquiries are saved to the inbox and emailed here.</p></td></tr>
+			<tr><th scope="row"><label for="lakecare-forms-recipient">Notification email</label></th><td><input id="lakecare-forms-recipient" class="regular-text" type="text" name="lakecare_forms_settings[recipient]" value="<?php echo esc_attr( $settings['recipient'] ); ?>" placeholder="team@example.com, admin@example.com" autocomplete="off" required><p class="description">Add one or more addresses separated by commas, semicolons, or spaces. New theme-owned inquiries are saved to the inbox and emailed to each valid address.</p></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-sender-name">Sender name</label></th><td><input id="lakecare-forms-sender-name" class="regular-text" type="text" name="lakecare_forms_settings[sender_name]" value="<?php echo esc_attr( $settings['sender_name'] ); ?>"></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-sender-email">Sender email</label></th><td><input id="lakecare-forms-sender-email" class="regular-text" type="email" name="lakecare_forms_settings[sender_email]" value="<?php echo esc_attr( $settings['sender_email'] ); ?>"></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-success">Success message</label></th><td><input id="lakecare-forms-success" class="regular-text" type="text" name="lakecare_forms_settings[success_message]" value="<?php echo esc_attr( $settings['success_message'] ); ?>"></td></tr>
@@ -816,7 +951,7 @@ function lakecare_forms_send_test_email() {
 		wp_safe_redirect( $url );
 		exit;
 	}
-	if ( lakecare_forms_smtp_errors( $settings ) || ! is_email( $settings['recipient'] ) ) {
+	if ( lakecare_forms_smtp_errors( $settings ) || ! lakecare_forms_parse_recipients( $settings['recipient'] ) ) {
 		$url = add_query_arg( 'lakecare_mail_test', 'smtp_config', admin_url( 'options-general.php?page=lakecare-forms' ) );
 		wp_safe_redirect( $url );
 		exit;

@@ -73,7 +73,13 @@ for image, stylesheets in IMAGE_CSS_USAGE.items():
 
 advocacy = (SNAPSHOTS / 'care-advocacy.html').read_text(encoding='utf-8')
 assert re.search(r'href="/matters-of-the-heart/#moh-intro-title"[^>]*>\s*Explore Free Course', advocacy), 'Free course link must lead to the course details'
-assert 'initiative=CARE%20Law%20School#contact-form' in advocacy and 'Ask About This Initiative' in advocacy
+assert 'href="/care-law-school/"' in advocacy and 'Ask About This Initiative' in advocacy, 'CARE Law School card must open its restored page'
+law_page = (SNAPSHOTS / 'care-law-school.html').read_text(encoding='utf-8')
+for marker in ('CARE Law School', 'Currently in development', 'not an application', '/carefirst-academy/'):
+    assert marker in law_page, f'CARE Law School page missing {marker}'
+law_routes_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
+assert "'care-law-school' => array( 'title' => 'CARE Law School'" in law_routes_php, 'CARE Law School needs a registered snapshot route'
+assert "get_page_by_path( 'care-law-school'" in law_routes_php, 'Missing CARE Law School route must be provisioned on active sites'
 assert 'Currently in development with release updates forthcoming' in advocacy
 assert "params.get('initiative')" in (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
 moh = (SNAPSHOTS / 'matters-of-the-heart.html').read_text(encoding='utf-8')
@@ -91,6 +97,13 @@ assert 'lc-login-eyebrow' in login_snapshot and 'STUDENT PORTAL' in login_snapsh
 assert 'olive-koala-859332.hostingersite.com' not in login_snapshot, 'Login and password-reset links must stay on the active WordPress site'
 login_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 assert "~<form\\b" in login_php and "~<a\\b" in login_php, 'Login and reset links must be localized with valid regexes'
+image_cleanup = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
+assert 'body img {' in image_cleanup and 'background-color: transparent !important' in image_cleanup and 'box-shadow: none !important' in image_cleanup, 'Theme image styling should remove colored backgrounds and borders/shadows'
+reset_page = (SNAPSHOTS / 'student-password-reset.html').read_text(encoding='utf-8')
+for marker in ('Reset your password', 'LAKECARE_PASSWORD_RESET_FORM', 'lc-password-reset-mark', 'one-time reset link', 'For your privacy', '/student-login/'):
+    assert marker in reset_page, f'Password reset page missing {marker}'
+for marker in ('Username or email address', 'get_password_reset_key', 'wp_mail(', 'wp_verify_nonce', 'admin_post_nopriv_lakecare_password_reset_request', 'lc_reset_rate_'):
+    assert marker in login_php, f'Password reset flow missing {marker}'
 
 media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
 for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):
@@ -105,6 +118,9 @@ form_js = (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8
 assert "classList.add('lakecare-form-feedback', 'is-visible')" in form_js
 
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
+about_styles = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
+assert 'body.page-id-1669 .elementor-1669 .elementor-invisible { visibility: visible !important' in about_styles, 'About page content must remain visible if entrance-animation scripts fail'
+assert 'content: "WHO WE ARE"' in about_styles and '@media (max-width: 767px)' in about_styles, 'About page refinements need hierarchy and mobile rules'
 assert 'href="/our-team/"' in about, 'About Us team link missing'
 for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
@@ -122,7 +138,9 @@ forms_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 for form_key in ('care-media', 'partnership', 'contact-us', 'booking-now', 'carefirst-academy', 'student-dashboard', 'student-login'):
     assert f"'{form_key}'" in forms_php, f'Form catalog missing {form_key}'
 assert 'function lakecare_forms_admin_destination' in forms_php
-for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'lakecare-academy', 'users.php'):
+assert 'function lakecare_forms_parse_recipients' in forms_php and 'separated by commas' in forms_php, 'Notification email settings should support multiple recipients'
+assert "add_menu_page( 'LakeCare Admin', 'LakeCare'" in forms_php and 'function lakecare_admin_dashboard()' in forms_php
+for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'ssb-settings', 'ssb-emails', 'lakecare-academy', 'users.php'):
     assert destination in forms_php, f'Backend manager destination missing {destination}'
 booking_php = (ROOT / 'plugins/session-booking/session-booking.php').read_text(encoding='utf-8')
 assert 'public static function form_is_enabled()' in booking_php

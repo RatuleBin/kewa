@@ -1717,6 +1717,230 @@ body.page-id-4544 .elementor-4544 :is(a, button, input):focus-visible { outline-
 	body.page-id-4544 .elementor-4544 .elementor-login .elementor-button { transition: none; }
 }
 
+/* Keep image assets clean: no theme/plugin panel, border, or shadow on the image itself. */
+body img {
+	border: 0 !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+body .elementor-widget-image,
+body .elementor-widget-image > .elementor-widget-container {
+	border: 0 !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+/* Branded, mobile-first password recovery experience. */
+body.page-student-password-reset .elementor-password-reset {
+	min-height: 520px;
+	padding: clamp(28px, 6vw, 76px) 18px;
+	background: radial-gradient(ellipse at 50% 0%, #e7f2ef 0, #f4f8f7 48%, #fff 100%);
+}
+body.page-student-password-reset .lc-password-reset-page { box-sizing: border-box; width: 100%; }
+body.page-student-password-reset .lc-password-reset-card {
+	position: relative;
+	box-sizing: border-box;
+	width: min(100%, 540px);
+	margin: 0 auto;
+	padding: clamp(26px, 5vw, 48px);
+	overflow: hidden;
+	border: 1px solid #dce8e5;
+	border-radius: 22px;
+	background: #fff;
+	box-shadow: 0 22px 60px rgba(22, 67, 66, .12);
+}
+body.page-student-password-reset .lc-password-reset-card::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 4px;
+	background: linear-gradient(90deg, #0b535c, #137a87 55%, #83bcb3);
+	content: "";
+}
+body.page-student-password-reset .lc-password-reset-mark {
+	display: grid;
+	place-items: center;
+	width: 54px;
+	height: 54px;
+	margin: 0 auto 16px;
+	border: 1px solid #d8e9e4;
+	border-radius: 17px;
+	background: #eff7f4;
+	color: #137a87;
+}
+body.page-student-password-reset .lc-password-reset-mark svg { display: block; width: 27px; height: 27px; }
+body.page-student-password-reset .lc-password-reset-eyebrow {
+	margin: 0 0 12px;
+	color: #137a87;
+	font-size: .76rem;
+	font-weight: 750;
+	letter-spacing: .13em;
+	text-align: center;
+	text-transform: uppercase;
+}
+body.page-student-password-reset #lc-password-reset-title {
+	margin: 0 0 14px;
+	color: #203236;
+	font-family: var(--lakecare-type-heading-family, Georgia, serif) !important;
+	font-size: clamp(2rem, 5vw, 2.55rem) !important;
+	line-height: 1.12 !important;
+	text-align: center;
+}
+body.page-student-password-reset .lc-password-reset-intro {
+	max-width: 42ch;
+	margin: 0 auto 26px;
+	color: #58696b;
+	line-height: 1.7;
+	text-align: center;
+}
+body.page-student-password-reset .lc-reset-form { display: grid; gap: 12px; }
+body.page-student-password-reset .lc-reset-label { color: #263a3d; font-size: .92rem; font-weight: 650; }
+body.page-student-password-reset .lc-reset-input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 52px;
+	padding: 12px 14px;
+	border: 1px solid #cbdad7;
+	border-radius: 9px;
+	background: #fbfdfc;
+	color: #1f3033;
+	font: inherit;
+}
+body.page-student-password-reset .lc-reset-input:focus-visible {
+	border-color: #137a87;
+	outline: 3px solid rgba(19, 122, 135, .2);
+	outline-offset: 1px;
+}
+body.page-student-password-reset .lc-reset-submit {
+	min-height: 52px;
+	margin-top: 8px;
+	padding: 12px 18px;
+	border: 0;
+	border-radius: 9px;
+	background: #137a87;
+	color: #fff;
+	font: 700 1rem/1.25 Inter, Arial, sans-serif;
+	cursor: pointer;
+	transition: background-color .18s ease, transform .18s ease;
+}
+body.page-student-password-reset .lc-reset-submit:hover { background: #0b535c; transform: translateY(-1px); }
+body.page-student-password-reset .lc-reset-status {
+	margin: 0 0 22px;
+	padding: 14px 16px;
+	border: 1px solid #b9ddd4;
+	border-radius: 10px;
+	background: #eff8f5;
+	color: #214e45;
+	font-size: .94rem;
+	line-height: 1.55;
+}
+body.page-student-password-reset .lc-password-reset-privacy {
+	max-width: 44ch;
+	margin: 18px auto 0;
+	color: #718082;
+	font-size: .8rem;
+	line-height: 1.5;
+	text-align: center;
+}
+body.page-student-password-reset .lc-password-reset-back,
+body.page-student-password-reset .lc-password-reset-help { margin: 20px 0 0; color: #58696b; font-size: .9rem; text-align: center; }
+body.page-student-password-reset .lc-password-reset-back { padding-top: 20px; border-top: 1px solid #e8efed; }
+body.page-student-password-reset :is(.lc-password-reset-back, .lc-password-reset-help) a { color: #0b6874; font-weight: 650; text-underline-offset: 3px; }
+body.page-student-password-reset .lc-reset-trap { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+body.page-student-password-reset :is(a, button, input):focus-visible { outline-offset: 3px; }
+@media (max-width: 520px) {
+	body.page-student-password-reset .elementor-password-reset { min-height: 0; padding: 24px 12px 40px; }
+	body.page-student-password-reset .lc-password-reset-card { padding: 26px 20px; border-radius: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body.page-student-password-reset .lc-reset-submit { transition: none; }
+}
+
+/* About Us refinement: stronger editorial hierarchy, calmer spacing, and visible content if motion scripts are unavailable. */
+body.page-id-1669 .elementor-1669 .elementor-invisible { visibility: visible !important; animation: none !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b {
+	position: relative;
+	isolation: isolate;
+	background: linear-gradient(118deg, #173b3e 0%, #1d4b4d 58%, #276368 100%) !important;
+	padding: clamp(76px, 10vw, 144px) 24px !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b::before {
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	right: 0;
+	width: min(44vw, 570px);
+	height: 100%;
+	background: radial-gradient(ellipse at 100% 45%, rgba(157, 204, 193, .18), transparent 68%);
+	content: "";
+	pointer-events: none;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-6b48f85 > .e-con-inner { max-width: 880px !important; gap: 20px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-c88ea7c::before {
+	display: block;
+	margin-bottom: 16px;
+	color: #b5ded5;
+	font: 700 .76rem/1.2 Inter, Arial, sans-serif;
+	letter-spacing: .16em;
+	text-align: center;
+	text-transform: uppercase;
+	content: "WHO WE ARE";
+}
+body.page-id-1669 .elementor-1669 .elementor-element-c88ea7c .elementor-heading-title { font-size: clamp(3rem, 7vw, 5.4rem) !important; line-height: 1.02 !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-4326e88 .elementor-heading-title { max-width: 680px; margin-inline: auto; font-size: clamp(1.35rem, 2.7vw, 2rem) !important; line-height: 1.3 !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-fbc7e6e { max-width: 740px !important; margin: 6px auto 0 !important; font-size: clamp(1rem, 1.4vw, 1.12rem) !important; line-height: 1.82 !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-fbc7e6e p { margin: 0 0 1em !important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90) { padding-block: clamp(68px, 8vw, 122px) !important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90) > .e-con-inner { gap: clamp(34px, 6vw, 92px) !important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-ad0d63a,.elementor-element-bd6e68e) .elementor-heading-title { max-width: 18ch; font-size: clamp(2.15rem, 4vw, 3.25rem) !important; line-height: 1.12 !important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-2d9c5fa,.elementor-element-98fde69,.elementor-element-1df7f50) .elementor-icon-list-item { padding-block: 3px; line-height: 1.65 !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-6af7ac4 { position: relative; overflow: hidden; }
+body.page-id-1669 .elementor-1669 .elementor-element-6af7ac4::before { width: 56px; height: 3px; margin: 0 auto 24px; background: #137a87; content: ""; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-42d6a30,.elementor-element-1c6c038,.elementor-element-c57fbfb) .elementor-button { min-height: 50px; padding-inline: 26px !important; box-shadow: 0 8px 22px rgba(11,83,92,.16) !important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-42d6a30,.elementor-element-1c6c038,.elementor-element-c57fbfb) .elementor-button:focus-visible { outline: 3px solid rgba(19,122,135,.35); outline-offset: 4px; }
+@media (max-width: 767px) {
+	body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b { padding: 66px 22px !important; }
+	body.page-id-1669 .elementor-1669 .elementor-element-c88ea7c .elementor-heading-title { font-size: clamp(2.7rem, 13vw, 4rem) !important; }
+	body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb,.elementor-element-b2b9d90,.elementor-element-f0895ac) { padding-block: 52px !important; }
+}
+@media (prefers-reduced-motion: reduce) { body.page-id-1669 .elementor-1669 * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* CARE Law School route: restored as a clear, in-development initiative page. */
+body.page-care-law-school .elementor-care-law-school { color: #203236; }
+body.page-care-law-school .lc-law-page { box-sizing: border-box; width: min(100%, 1440px); margin: 0 auto; padding: 36px clamp(20px, 5vw, 72px) 72px; }
+body.page-care-law-school .lc-law-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: center; gap: 38px; min-height: 430px; padding: clamp(32px, 6vw, 76px); overflow: hidden; border-radius: 26px; background: linear-gradient(120deg, #eff7f4, #e3f0ed 62%, #d8e9e5); }
+body.page-care-law-school .lc-law-hero-inner { position: relative; z-index: 1; max-width: 650px; }
+body.page-care-law-school .lc-law-eyebrow, body.page-care-law-school .lc-law-kicker { margin: 0 0 14px; color: #137a87; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+body.page-care-law-school #lc-law-title { margin: 0 0 20px; color: #15383d; font-family: var(--lakecare-type-heading-family, Georgia, serif) !important; font-size: clamp(2.7rem, 6vw, 5.1rem) !important; line-height: 1.04 !important; }
+body.page-care-law-school .lc-law-lead { max-width: 58ch; margin: 0 0 20px; color: #435b5d; font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.7; }
+body.page-care-law-school .lc-law-status { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 26px; color: #5b6260; font-size: .9rem; font-weight: 650; }
+body.page-care-law-school .lc-law-status span { width: 9px; height: 9px; border-radius: 50%; background: #cb9340; box-shadow: 0 0 0 4px rgba(203,147,64,.16); }
+body.page-care-law-school .lc-law-button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 0 22px; border-radius: 999px; background: #137a87; color: #fff !important; font-weight: 700; text-decoration: none !important; transition: background .18s ease, transform .18s ease; }
+body.page-care-law-school .lc-law-button:hover { transform: translateY(-2px); background: #0b535c; }
+body.page-care-law-school .lc-law-hero-art { position: relative; display: grid; place-items: center; width: min(100%, 380px); aspect-ratio: 1; justify-self: center; }
+body.page-care-law-school .lc-law-orbit { position: absolute; inset: 8%; border: 1px solid rgba(19,122,135,.22); border-radius: 50%; transform: rotate(-28deg) scaleY(.76); }
+body.page-care-law-school .lc-law-orbit-two { inset: 18%; transform: rotate(38deg) scaleY(.78); border-color: rgba(11,83,92,.27); }
+body.page-care-law-school .lc-law-art-center { display: grid; place-content: center; width: 48%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.64); box-shadow: 0 18px 44px rgba(22,67,66,.12); text-align: center; }
+body.page-care-law-school .lc-law-art-center span { color: #137a87; font-size: .7rem; font-weight: 800; letter-spacing: .2em; }
+body.page-care-law-school .lc-law-art-center strong { margin-top: 8px; color: #234246; font-family: var(--lakecare-type-heading-family, Georgia, serif); font-size: clamp(1.15rem, 2vw, 1.65rem); line-height: 1.1; }
+body.page-care-law-school .lc-law-intro { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(28px, 7vw, 100px); padding: clamp(62px, 9vw, 110px) clamp(6px, 4vw, 52px); }
+body.page-care-law-school .lc-law-intro h2, body.page-care-law-school .lc-law-cta h2 { margin: 0; color: #203236; font-family: var(--lakecare-type-heading-family, Georgia, serif) !important; font-size: clamp(2rem, 4vw, 3.1rem) !important; line-height: 1.12 !important; }
+body.page-care-law-school .lc-law-intro > div:last-child { max-width: 650px; }
+body.page-care-law-school .lc-law-intro > div:last-child p { margin: 0 0 16px; color: #526366; line-height: 1.8; }
+body.page-care-law-school .lc-law-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+body.page-care-law-school .lc-law-values article { padding: 28px; border: 1px solid #e1ebe8; border-radius: 18px; background: #fff; }
+body.page-care-law-school .lc-law-values article > span { color: #137a87; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+body.page-care-law-school .lc-law-values h3 { margin: 18px 0 10px; color: #203236; font-family: var(--lakecare-type-heading-family, Georgia, serif); font-size: 1.45rem; }
+body.page-care-law-school .lc-law-values p { margin: 0; color: #58696b; line-height: 1.7; }
+body.page-care-law-school .lc-law-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding: clamp(28px, 5vw, 54px); border-radius: 20px; background: #f1f6f5; }
+body.page-care-law-school .lc-law-cta > div { max-width: 620px; }
+body.page-care-law-school .lc-law-cta > div > p:last-child { margin: 14px 0 0; color: #58696b; line-height: 1.65; }
+body.page-care-law-school .lc-law-back { margin: 30px 0 0; color: #58696b; text-align: center; }
+body.page-care-law-school .lc-law-back a { color: #0b6874; font-weight: 650; text-underline-offset: 3px; }
+@media (max-width: 760px) { body.page-care-law-school .lc-law-page { padding: 22px 14px 48px; } body.page-care-law-school .lc-law-hero { grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 34px 24px; } body.page-care-law-school .lc-law-hero-art { width: min(76vw, 290px); } body.page-care-law-school .lc-law-intro { grid-template-columns: 1fr; gap: 20px; padding: 54px 8px; } body.page-care-law-school .lc-law-values { grid-template-columns: 1fr; } body.page-care-law-school .lc-law-values article { padding: 24px; } body.page-care-law-school .lc-law-cta { align-items: flex-start; flex-direction: column; margin-top: 36px; } }
+@media (prefers-reduced-motion: reduce) { body.page-care-law-school .lc-law-button { transition: none; } }
+
 /* About Us photos: no colored image backing, outline, rounded frame or shadow. */
 body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04),
 body.page-id-1669 .elementor-1669 .lc-about-section-image {
