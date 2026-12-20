@@ -1615,3 +1615,8 @@ body.page-id-26 .ssb-app .ssb-svc-side { min-width: 0; }
 	body.page-id-26 .ssb-app .ssb-steps li { font-size: .7rem; }
 	body.page-id-26 .ssb-app .ssb-cal-head strong { font-size: 1rem; }
 }
+
+/* Booking Now hero headings are white over the dark hero background. */
+body.page-id-26 .elementor-26 :is(.elementor-element-72e8aef, .elementor-element-b5ff7e5) .elementor-heading-title {
+	color: #fff !important;
+}
