@@ -1971,3 +1971,54 @@ body.page-care-law-school .lc-law-reference .lc-law-reference-button:focus-visib
  body.page-care-law-school .lc-law-reference-courses { padding:48px 0; }
  body.page-care-law-school .lc-law-reference-learn { padding:28px 24px; }
 }
+
+/* About Us: keep the two audience lists, headings and team link in a clear rhythm. */
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-9f03e23 {
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ gap:0!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-9f03e23 > .elementor-widget {
+ width:100%!important;
+ margin:0!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-ad0d63a,.elementor-element-80e311d) .elementor-heading-title {
+ margin:0!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) {
+ margin-top:14px!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d {
+ margin-top:32px!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-items {
+ display:flex!important;
+ flex-direction:column!important;
+ gap:10px!important;
+ margin:0!important;
+ padding:0!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-item {
+ display:flex!important;
+ align-items:flex-start!important;
+ gap:12px!important;
+ margin:0!important;
+ padding:0!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-icon {
+ display:inline-flex!important;
+ flex:0 0 auto!important;
+ margin-top:.42em!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-text {
+ padding:0!important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 {
+ margin-top:32px!important;
+}
+@media(max-width:767px) {
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d { margin-top:26px!important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top:26px!important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-items { gap:8px!important; }
+}
