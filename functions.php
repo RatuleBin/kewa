@@ -2,6 +2,26 @@
 /** LakeCare theme recreated from the repository's current WordPress-rendered page files. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+/** Use the LakeCare logo as the browser and home-screen icon sitewide. */
+function lakecare_site_icon_tags( $tags = array() ) {
+	$base = get_template_directory_uri() . '/assets/images/site-icon/';
+	return array(
+		'<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( $base . 'lakecare-icon-32.png' ) . '">',
+		'<link rel="icon" type="image/png" sizes="512x512" href="' . esc_url( $base . 'lakecare-icon-512.png' ) . '">',
+		'<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( $base . 'lakecare-icon-180.png' ) . '">',
+	);
+}
+// WordPress invokes this filter when a Site Icon has already been configured.
+add_filter( 'site_icon_meta_tags', 'lakecare_site_icon_tags' );
+
+/** Output the same icons when WordPress has no configured Site Icon. */
+function lakecare_fallback_site_icon() {
+	if ( has_site_icon() ) { return; }
+	foreach ( lakecare_site_icon_tags() as $tag ) { echo $tag . "\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URLs are escaped in lakecare_site_icon_tags().
+}
+add_action( 'wp_head', 'lakecare_fallback_site_icon', 99 );
+add_action( 'login_head', 'lakecare_fallback_site_icon', 99 );
+
 /** Schedule a daily cleanup of expired WordPress transients (not active page/object caches). */
 function lakecare_schedule_cache_cleanup() {
 	if ( ! wp_next_scheduled( 'lakecare_daily_cache_cleanup' ) ) {
@@ -308,6 +328,16 @@ function lakecare_enqueue_home_hero_controller() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_home_hero_controller', 100 );
+
+/** Keep dynamically rendered booking service names consistent with page copy. */
+function lakecare_enqueue_booking_display_names() {
+	if ( 'booking-now' !== lakecare_snapshot_slug() ) { return; }
+	$file = get_template_directory() . '/assets/js/booking-display-names.js';
+	if ( is_readable( $file ) ) {
+		wp_enqueue_script( 'lakecare-booking-display-names', get_template_directory_uri() . '/assets/js/booking-display-names.js', array(), (string) filemtime( $file ), true );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_booking_display_names', 110 );
 
 /** Replace a matching root DIV, including nested DIVs, with fresh shortcode output. */
 function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
