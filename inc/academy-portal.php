@@ -87,3 +87,19 @@ function lakecare_academy_fix_dashboard_links() {
 	wp_localize_script( 'lakecare-dashboard-links', 'LakeCareDashboardLinks', array( 'catalogUrl' => lakecare_academy_catalog_url() ) );
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_academy_fix_dashboard_links', 1000 );
+
+/** Apply the shared brand to the LMS fullscreen template without altering its layout. */
+function lakecare_academy_dashboard_brand() {
+	if ( ! function_exists( 'lakecare_uses_academy_dashboard' ) || ! lakecare_uses_academy_dashboard() ) { return; }
+	$assets = array(
+		'lakecare-dashboard-fonts' => 'assets/css/fonts/lakecare-fonts.css',
+		'lakecare-dashboard-brand' => 'assets/css/academy-dashboard-brand.css',
+	);
+	foreach ( $assets as $handle => $relative ) {
+		$file = get_template_directory() . '/' . $relative;
+		if ( ! is_readable( $file ) ) { continue; }
+		$url = get_template_directory_uri() . '/' . $relative . '?ver=' . rawurlencode( (string) md5_file( $file ) );
+		echo '<link rel="stylesheet" id="' . esc_attr( $handle ) . '-css" href="' . esc_url( $url ) . '" media="all" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URL and ID escaped above.
+	}
+}
+add_action( 'wp_head', 'lakecare_academy_dashboard_brand', 101 );

@@ -5,6 +5,8 @@ define( 'OBJECT', 'OBJECT' );
 set_error_handler( function ( $severity, $message, $file, $line ) { throw new ErrorException( $message, 0, $severity, $file, $line ); } );
 function add_action() {}
 function add_filter() {}
+function apply_filters( $name, $value ) { return $value; }
+function carefirst_is_dashboard_page() { return ! empty( $GLOBALS['test_dashboard'] ); }
 function get_template_directory() { return dirname( __DIR__ ); }
 function get_template_directory_uri() { return 'https://example.test/subsite/wp-content/themes/lakecare'; }
 function has_site_icon() { return ! empty( $GLOBALS['test_site_icon'] ); }
@@ -44,6 +46,12 @@ require dirname( __DIR__ ) . '/functions.php';
 function expect( $condition, $message ) {
 	if ( ! $condition ) { fwrite( STDERR, "FAIL: {$message}\n" ); exit( 1 ); }
 }
+ob_start(); lakecare_academy_dashboard_brand(); $dashboard_brand = ob_get_clean();
+expect( '' === $dashboard_brand, 'dashboard styles are not injected on ordinary pages' );
+$GLOBALS['test_dashboard'] = true;
+ob_start(); lakecare_academy_dashboard_brand(); $dashboard_brand = ob_get_clean();
+expect( strpos( $dashboard_brand, 'academy-dashboard-brand.css' ) !== false && strpos( $dashboard_brand, 'lakecare-fonts.css' ) !== false, 'fullscreen dashboard loads scoped branding and local fonts' );
+unset( $GLOBALS['test_dashboard'] );
 $icons = lakecare_site_icon_tags();
 expect( count( $icons ) === 3 && strpos( implode( '', $icons ), 'lakecare-icon-32.png' ) !== false, 'logo icon tags are generated' );
 ob_start(); lakecare_fallback_site_icon(); $icon_output = ob_get_clean();
