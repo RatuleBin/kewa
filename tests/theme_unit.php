@@ -97,6 +97,8 @@ $_GET['sent'] = '1';
 $reset = lakecare_snapshot_content( 'student-password-reset' );
 expect( strpos( $reset, 'name="user_login"' ) !== false && strpos( $reset, 'lakecare_password_reset_request' ) !== false, 'reset page renders a working POST form' );
 expect( strpos( $reset, 'If an account matches' ) !== false, 'reset responses do not disclose whether an account exists' );
+$recipients = lakecare_forms_parse_recipients( 'one@example.test, two@example.test; one@example.test invalid-address' );
+expect( 2 === count( $recipients ) && 'one@example.test' === $recipients[0] && 'two@example.test' === $recipients[1], 'notification recipients accept separators, validate, and deduplicate addresses' );
 unset( $_GET['academy'], $_GET['sent'] );
 $request = new TestRequest( '/carefirst/v1/checkout' );
 $error = lakecare_academy_guard_checkout( null, null, $request );
