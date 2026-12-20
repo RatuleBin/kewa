@@ -73,7 +73,13 @@ for image, stylesheets in IMAGE_CSS_USAGE.items():
 
 advocacy = (SNAPSHOTS / 'care-advocacy.html').read_text(encoding='utf-8')
 assert re.search(r'href="/matters-of-the-heart/#moh-intro-title"[^>]*>\s*Explore Free Course', advocacy), 'Free course link must lead to the course details'
-assert 'initiative=CARE%20Law%20School#contact-form' in advocacy and 'Ask About This Initiative' in advocacy
+assert 'href="/care-law-school/"' in advocacy and 'Ask About This Initiative' in advocacy, 'CARE Law School card must open its restored page'
+law_page = (SNAPSHOTS / 'care-law-school.html').read_text(encoding='utf-8')
+for marker in ('CARE Law School', 'Currently in development', 'not an application', '/carefirst-academy/'):
+    assert marker in law_page, f'CARE Law School page missing {marker}'
+law_routes_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
+assert "'care-law-school' => array( 'title' => 'CARE Law School'" in law_routes_php, 'CARE Law School needs a registered snapshot route'
+assert "get_page_by_path( 'care-law-school'" in law_routes_php, 'Missing CARE Law School route must be provisioned on active sites'
 assert 'Currently in development with release updates forthcoming' in advocacy
 assert "params.get('initiative')" in (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
 moh = (SNAPSHOTS / 'matters-of-the-heart.html').read_text(encoding='utf-8')
