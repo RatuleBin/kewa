@@ -7,6 +7,7 @@ function add_action() {}
 function add_filter() {}
 function get_template_directory() { return dirname( __DIR__ ); }
 function get_template_directory_uri() { return 'https://example.test/subsite/wp-content/themes/lakecare'; }
+function has_site_icon() { return ! empty( $GLOBALS['test_site_icon'] ); }
 function esc_url_raw( $value ) { return $value; }
 function wp_login_url( $redirect = '' ) { return home_url( '/wp-login.php' ); }
 function wp_lostpassword_url( $redirect = '' ) { return home_url( '/wp-login.php?action=lostpassword' ); }
@@ -42,6 +43,14 @@ require dirname( __DIR__ ) . '/functions.php';
 function expect( $condition, $message ) {
 	if ( ! $condition ) { fwrite( STDERR, "FAIL: {$message}\n" ); exit( 1 ); }
 }
+$icons = lakecare_site_icon_tags();
+expect( count( $icons ) === 3 && strpos( implode( '', $icons ), 'lakecare-icon-32.png' ) !== false, 'logo icon tags are generated' );
+ob_start(); lakecare_fallback_site_icon(); $icon_output = ob_get_clean();
+expect( strpos( $icon_output, 'apple-touch-icon' ) !== false, 'fallback icons appear without a WordPress Site Icon' );
+$GLOBALS['test_site_icon'] = true;
+ob_start(); lakecare_fallback_site_icon(); $icon_output = ob_get_clean();
+expect( '' === $icon_output, 'fallback does not duplicate configured WordPress Site Icon tags' );
+unset( $GLOBALS['test_site_icon'] );
 $links = lakecare_snapshot_localize_page_links( '<a href="/contact-us/?inquiry_type=CareFirst%20Academy#contact-form">Contact</a> <a href="/wp-admin/">Admin</a> <a href="#local">Skip</a>' );
 expect( strpos( $links, 'https://example.test/subsite/?page_id=42&amp;inquiry_type=CareFirst%20Academy#contact-form' ) !== false, 'local links respect subdirectories, plain permalinks and query strings' );
 expect( strpos( $links, 'href="/wp-admin/"' ) !== false && strpos( $links, 'href="#local"' ) !== false, 'non-page links are left intact' );
