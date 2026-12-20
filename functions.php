@@ -390,21 +390,19 @@ function lakecare_snapshot_content( $slug ) {
 		$html = preg_replace_callback( '~<div\b(?=[^>]*id="cfd-app")[^>]*>\s*</div>~i', static function () use ( $dashboard ) { return $dashboard; }, $html, 1 );
 	}
 	if ( 'carefirst-academy' === $slug ) {
-		$courses = '';
-		if ( lakecare_forms_is_enabled( 'carefirst-academy' ) && shortcode_exists( 'carefirst_courses' ) ) {
-			$courses = trim( do_shortcode( '[carefirst_courses]' ) );
-		}
-		// Never display captured enrollment buttons or prices when the LMS is unavailable:
-		// their course IDs and handlers belong to the source site, not this installation.
-		if ( '' === $courses || '[carefirst_courses]' === $courses ) {
-			$courses = '<div class="lakecare-form-disabled" role="status">Course enrollment is temporarily unavailable. Please contact LakeCare for help.</div>';
-		}
-		$html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', $courses );
+		$html = str_replace( 'href="/academy-courses/"', 'href="' . esc_url( lakecare_academy_catalog_url() ) . '"', $html );
 	}
 	// The plugin adds its own live enrollment root via wp_footer.
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
 	$html = lakecare_forms_integrate_snapshot_markup( $html, $slug );
 	if ( 'student-login' === $slug ) {
+		if ( get_option( 'users_can_register' ) && ! is_user_logged_in() ) {
+			$register = '<p class="lc-student-register">New student? <a href="' . esc_url( wp_registration_url() ) . '">Create an account</a>.</p>';
+			$html = str_replace( '</form>', '</form>' . $register, $html );
+		}
+		if ( isset( $_GET['academy'] ) && 'courses' === sanitize_key( wp_unslash( $_GET['academy'] ) ) ) {
+			$html = preg_replace( '~(<input\s+type="hidden"\s+name="redirect_to"\s+value=")[^"]*(")~i', '$1' . esc_url( lakecare_academy_catalog_url() ) . '$2', $html, 1 );
+		}
 		$login_url = esc_url( wp_login_url() );
 		$reset_url = esc_url( wp_lostpassword_url( home_url( '/student-dashboard/' ) ) );
 		$html = preg_replace_callback( '~<form\\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
@@ -541,6 +539,8 @@ function lakecare_forms_register_entry_type() {
 	) );
 }
 add_action( 'init', 'lakecare_forms_register_entry_type' );
+
+require_once get_template_directory() . '/inc/academy-portal.php';
 
 // Keep the optional Academy integration separate from the form handlers.
 require_once get_template_directory() . '/inc/carefirst-admin.php';

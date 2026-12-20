@@ -7,7 +7,7 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS = ROOT / 'snapshots'
 PAGES = sorted(p for p in SNAPSHOTS.glob('*.html') if not p.name.endswith('-head.html'))
-SLUGS = {p.stem for p in PAGES}
+SLUGS = {p.stem for p in PAGES} | {'academy-courses'}
 
 class Snapshot(HTMLParser):
     def __init__(self):
@@ -44,6 +44,13 @@ for path in PAGES:
     for src in page.images:
         if src.startswith('{{LAKECARE_THEME}}/assets/'):
             assert (ROOT / src.replace('{{LAKECARE_THEME}}/', '')).is_file(), f'{path.name}: missing image {src}'
+
+academy = (SNAPSHOTS / 'carefirst-academy.html').read_text(encoding='utf-8')
+visible_academy = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', academy, flags=re.I | re.S)
+for forbidden in ('$39.00', '$49.00', 'No reviews yet', 'data-carefirst-enroll='):
+    assert forbidden not in visible_academy, f'Public Academy still contains {forbidden}'
+assert 'href="/academy-courses/"' in visible_academy and 'Explore Courses' in visible_academy
+assert 'href="/student-login/"' in visible_academy
 
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
 assert 'href="/our-team/"' in about, 'About Us team link missing'
