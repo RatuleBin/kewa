@@ -77,3 +77,13 @@ function lakecare_academy_dashboard_catalog_link() {
 	echo '<style>.lc-dashboard-catalog-link{position:fixed;z-index:999;right:18px;bottom:18px;margin:0}.lc-dashboard-catalog-link a{display:inline-block;background:#0b535c;color:#fff;padding:12px 18px;border-radius:999px;font:600 16px/1.25 Inter,Arial,sans-serif;box-shadow:0 5px 20px rgba(0,0,0,.18)}.lc-dashboard-catalog-link a:focus-visible{outline:3px solid #137a87;outline-offset:3px}</style><p class="lc-dashboard-catalog-link"><a href="' . esc_url( lakecare_academy_catalog_url() ) . '">Explore courses</a></p>';
 }
 add_action( 'wp_footer', 'lakecare_academy_dashboard_catalog_link', 20 );
+
+/** Correct the LMS dashboard's Browse courses links without changing Website or logo links. */
+function lakecare_academy_fix_dashboard_links() {
+	if ( ! function_exists( 'carefirst_is_dashboard_page' ) || ! carefirst_is_dashboard_page() || ! wp_script_is( 'carefirst-dash', 'enqueued' ) ) { return; }
+	$file = get_template_directory() . '/assets/js/academy-dashboard-links.js';
+	if ( ! is_readable( $file ) ) { return; }
+	wp_enqueue_script( 'lakecare-dashboard-links', get_template_directory_uri() . '/assets/js/academy-dashboard-links.js', array( 'carefirst-dash' ), (string) filemtime( $file ), true );
+	wp_localize_script( 'lakecare-dashboard-links', 'LakeCareDashboardLinks', array( 'catalogUrl' => lakecare_academy_catalog_url() ) );
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_academy_fix_dashboard_links', 1000 );
