@@ -2109,6 +2109,18 @@ body.page-id-1669 .elementor-1669 .elementor-element-685e4fd { max-width: 1450px
 	body.page-id-1669 .elementor-1669 .elementor-element-f0895ac > .e-con-inner { gap: 32px !important; }
 	body.page-id-1669 .elementor-1669 .elementor-element-6af7ac4 { padding: 38px 24px !important; }
 }
+/* Give the partner list a little more measure than its companion photo. */
+@media (min-width: 768px) {
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb {
+		padding-right: clamp(32px, 5.2vw, 100px) !important;
+		padding-left: clamp(32px, 5.2vw, 100px) !important;
+	}
+	body.page-id-1669 .elementor-1669 .elementor-element-e379ddb > .e-con-inner {
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important;
+		max-width: 1720px !important;
+		gap: clamp(40px, 4vw, 76px) !important;
+	}
+}
 
 /* Match the other custom pages' shared content width and section rhythm. */
 body.page-care-law-school .lc-law-reference-wrap {
