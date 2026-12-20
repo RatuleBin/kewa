@@ -121,6 +121,7 @@ about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
 about_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 assert 'max-width: 1624px !important' in about_css and 'padding-top: 125px !important' in about_css, 'About Us paired sections should follow the supplied width and vertical spacing reference'
 assert 'grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important' in about_css and 'max-width: 1720px !important' in about_css, 'About Us partner list should have a wider desktop column'
+assert 'content: "OUR PARTNERS"' in about_css and '.elementor-element-9f03e23' in about_css and 'background: #f1f6f4 !important' in about_css, 'About Us partner section should use the refreshed grouped-panel design'
 assert 'href="/our-team/"' in about, 'About Us team link missing'
 for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
