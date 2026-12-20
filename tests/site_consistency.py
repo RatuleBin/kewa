@@ -74,6 +74,10 @@ assert "classList.add('lakecare-form-feedback', 'is-visible')" in form_js
 
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
 assert 'href="/our-team/"' in about, 'About Us team link missing'
+for image in ('about-community.jpg', 'about-students.jpg'):
+    assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
+for href in ('/partnership/', '/booking-now/'):
+    assert f'href="{href}"' in about, f'About Us link missing: {href}'
 typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
