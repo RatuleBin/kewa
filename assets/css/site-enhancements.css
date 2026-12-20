@@ -1289,6 +1289,9 @@ body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d
 }
 body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) p { color:#334155!important; }
 
+/* The CareFirst Academy hero introduction uses white copy over its dark photo backdrop. */
+body.page-id-2555 .elementor-2555 .elementor-element-3ce438d p { color: #fff !important; }
+
 /* CareFirst Academy polish: retain the reference layout while giving cards,
    course details and the student call to action a consistent finish. */
 body.page-id-2555 .elementor-2555 .elementor-element-3ce438d {
