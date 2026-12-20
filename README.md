@@ -12,6 +12,11 @@ When active, use **CareFirst Academy** in the WordPress sidebar for courses, stu
 
 **Payment warning:** the supplied plugin defaults to demo mode when no Stripe secret is configured, allowing free enrollments. Review its settings, configure and test Stripe and its webhook, and select **Stripe only** before selling courses. Do not rely on the included browser-checked quizzes for certification. Review and test the supplied plugin on a staging site before production; it has not been independently security audited.
 
+## Academy learning portal
+The public Academy page presents high-level learning areas and links to a login-gated `/academy-courses/` catalog and Student Login. The catalog uses the companion plugin's live courses and checkout; guests are redirected to the branded sign-in page and the theme rejects guest checkout requests. WordPress registration is linked only when **Settings → General → Anyone can register** is enabled; assess spam controls and the default new-user role before enabling it. Password recovery uses WordPress. The plugin's dashboard controls access to enrolled course data and progress, subject to its own behavior. Exclude the catalog, dashboard, login, and `carefirst/v1` endpoints from page/CDN caches.
+
+Organizational access currently links to the partnership inquiry page. A role-restricted organization portal and licensing workflow are **not** included; they require agreed partner roles, licensing rules, and an appropriate authorization implementation. The plugin may serve lesson files or videos through ordinary public media URLs; login gating the catalog and API does not make those files private. Use access-controlled storage and test permissions before hosting confidential materials. Quizzes are browser-checked. Full registration, payment/webhook, enrollment, file security, and student flows require staging and security verification before launch.
+
 ## Cross-page consistency
 Shared content width, card shape, and keyboard focus styles are maintained in `assets/css/consistency.css`. The reference-based Home, About, Contact, and Academy layouts and the plugin-managed student dashboard retain their own structure. Run `python3 tests/site_consistency.py` for snapshot-level checks; a live WordPress review is still required for plugin-rendered content.
 
