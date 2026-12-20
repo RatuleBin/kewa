@@ -26,6 +26,7 @@ body:not(#lakecare-type-override) :is(h1, h2, .elementor-heading-title, .ekit-he
   line-height: 1.2 !important;
 }
 body:not(#lakecare-type-override) :is(h3, h4, h5, h6,
+  footer h2,
   .elementor-location-footer h2,
   .elementor-element-4326e88 .elementor-heading-title,
   .elementor-element-80e311d .elementor-heading-title,
@@ -66,6 +67,14 @@ body:not(#lakecare-type-override) :is(p, li, label, .elementor-widget-text-edito
   font-size: var(--lakecare-type-description) !important;
   font-weight: 400;
   line-height: 1.65 !important;
+}
+/* Captured inline spans and form controls should not introduce a second body scale. */
+body:not(#lakecare-type-override) :is(p, li, label, .elementor-widget-text-editor, .elementor-icon-list-text) :where(a, span, strong, em) {
+  font-size: inherit !important;
+}
+body:not(#lakecare-type-override) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+  font-family: var(--lakecare-type-description-family) !important;
+  font-size: var(--lakecare-type-description) !important;
 }
 body:not(#lakecare-type-override) :is(
   button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler),
