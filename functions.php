@@ -85,6 +85,7 @@ function lakecare_snapshot_pages() {
 		'privacy-policy' => array( 'title' => 'Privacy Policy', 'classes' => array( 'privacy-policy', 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3' ) ),
 		'student-dashboard' => array( 'title' => 'My learning · LakeCare', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-4398', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'cfd-body-page', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13' ) ),
 		'student-login' => array( 'title' => 'Student Login', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-4544', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-4544' ) ),
+		'student-password-reset' => array( 'title' => 'Reset Your Password', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-student-password-reset' ) ),
 	);
 }
 
@@ -352,6 +353,67 @@ function lakecare_snapshot_ensure_content_target( $html ) {
 	return $html;
 }
 
+function lakecare_password_reset_page_url( $redirect_to = '' ) {
+	$page = get_page_by_path( 'student-password-reset', OBJECT, 'page' );
+	$url = $page ? get_permalink( $page ) : home_url( '/student-password-reset/' );
+	if ( $redirect_to ) { $url = add_query_arg( 'redirect_to', $redirect_to, $url ); }
+	return $url;
+}
+
+/** Build the anonymous password-reset form while keeping personal data out of URLs. */
+function lakecare_password_reset_form_markup() {
+	$redirect_to = home_url( '/student-dashboard/' );
+	if ( isset( $_GET['redirect_to'] ) ) {
+		$candidate = wp_unslash( $_GET['redirect_to'] );
+		if ( function_exists( 'wp_validate_redirect' ) ) { $redirect_to = wp_validate_redirect( $candidate, $redirect_to ); }
+	}
+	$sent = isset( $_GET['sent'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['sent'] ) );
+	$nonce = wp_nonce_field( 'lakecare_password_reset', 'lakecare_reset_nonce', false, false );
+	$status = $sent ? '<p class="lc-reset-status" role="status">If an account matches that username or email address, we’ll send password-reset instructions shortly. Please check your inbox and spam folder.</p>' : '';
+	return $status . '<form class="lc-reset-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . $nonce
+		. '<input type="hidden" name="action" value="lakecare_password_reset_request">'
+		. '<input type="hidden" name="redirect_to" value="' . esc_attr( $redirect_to ) . '">'
+		. '<div class="lc-reset-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>'
+		. '<label class="lc-reset-label" for="lc-reset-identifier">Username or email address</label>'
+		. '<input class="lc-reset-input" id="lc-reset-identifier" name="user_login" type="text" autocomplete="username" required maxlength="190">'
+		. '<button class="lc-reset-submit" type="submit">Email me a reset link</button></form>';
+}
+
+/** Process requests with WordPress's one-time reset keys and generic responses to prevent account enumeration. */
+function lakecare_password_reset_request() {
+	$redirect_to = home_url( '/student-dashboard/' );
+	if ( isset( $_POST['redirect_to'] ) ) {
+		$candidate = wp_unslash( $_POST['redirect_to'] );
+		if ( function_exists( 'wp_validate_redirect' ) ) { $redirect_to = wp_validate_redirect( $candidate, $redirect_to ); }
+	}
+	$return_url = add_query_arg( array( 'sent' => '1', 'redirect_to' => $redirect_to ), lakecare_password_reset_page_url() );
+	$valid_nonce = isset( $_POST['lakecare_reset_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['lakecare_reset_nonce'] ) ), 'lakecare_password_reset' );
+	if ( $valid_nonce && empty( $_POST['company_website'] ) ) {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$rate_key = 'lc_reset_rate_' . substr( wp_hash( $ip ), 0, 24 );
+		$count = (int) get_transient( $rate_key );
+		if ( $count < 5 ) {
+			set_transient( $rate_key, $count + 1, 10 * MINUTE_IN_SECONDS );
+			$identifier = isset( $_POST['user_login'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['user_login'] ) ), 0, 190 ) : '';
+			$user = is_email( $identifier ) ? get_user_by( 'email', $identifier ) : get_user_by( 'login', $identifier );
+			if ( $user && ! is_wp_error( $user ) && is_email( $user->user_email ) ) {
+				$key = get_password_reset_key( $user );
+				if ( ! is_wp_error( $key ) ) {
+					$reset_url = network_site_url( 'wp-login.php', 'login' );
+					$reset_url = add_query_arg( array( 'action' => 'rp', 'key' => $key, 'login' => $user->user_login, 'redirect_to' => $redirect_to ), $reset_url );
+					$subject = sprintf( __( '[%s] Password Reset', 'default' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
+					$message = sprintf( __( 'A password reset was requested for this account: %s\n\nTo choose a new password, use this one-time link:\n\n%s\n\nIf you did not request this, you can safely ignore this email.', 'default' ), $user->user_login, $reset_url );
+					if ( ! wp_mail( $user->user_email, $subject, $message ) ) { error_log( '[LakeCare] Password reset email could not be sent.' ); }
+				}
+			}
+		}
+	}
+	wp_safe_redirect( $return_url );
+	exit;
+}
+add_action( 'admin_post_nopriv_lakecare_password_reset_request', 'lakecare_password_reset_request' );
+add_action( 'admin_post_lakecare_password_reset_request', 'lakecare_password_reset_request' );
+
 function lakecare_snapshot_content( $slug ) {
 	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
 	if ( ! is_readable( $file ) ) { return ''; }
@@ -360,6 +422,9 @@ function lakecare_snapshot_content( $slug ) {
 	$html = lakecare_snapshot_remove_style_blocks( $html );
 	$html = lakecare_snapshot_rewrite_urls( $html );
 	$html = lakecare_snapshot_localize_page_links( $html );
+	if ( 'student-password-reset' === $slug ) {
+		$html = str_replace( '<!-- LAKECARE_PASSWORD_RESET_FORM -->', lakecare_password_reset_form_markup(), $html );
+	}
 	$html = lakecare_snapshot_localize_img_srcset( $html );
 	// Keep the About page readable if Elementor's entrance-animation scripts fail to initialize.
 	if ( 'about-us' === $slug ) { $html = preg_replace( '/\\belementor-invisible\\b/', '', $html ); }
@@ -417,7 +482,7 @@ function lakecare_snapshot_content( $slug ) {
 			return $match[1] . esc_url( $redirect_url ) . $match[2];
 		}, $html, 1 );
 		$login_url = esc_url( wp_login_url() );
-		$reset_url = esc_url( wp_lostpassword_url( $dashboard_url ) );
+		$reset_url = esc_url( lakecare_password_reset_page_url( $dashboard_url ) );
 		$html = preg_replace_callback( '~<form\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
 			$tag = preg_replace( '~\saction="[^"]*"~i', ' action="' . $login_url . '"', $match[0], 1 );
 			return $tag;
@@ -509,6 +574,24 @@ function lakecare_provision_matters_of_the_heart_page_once() {
 }
 add_action( 'init', 'lakecare_provision_matters_of_the_heart_page_once' );
 
+/** Provision the branded password-reset route on existing installations without replacing content. */
+function lakecare_provision_password_reset_page_once() {
+	if ( get_option( 'lakecare_password_reset_page_provisioned' ) ) { return; }
+	$existing = get_page_by_path( 'student-password-reset', OBJECT, 'page' );
+	if ( $existing ) {
+		update_option( 'lakecare_password_reset_page_provisioned', 1, false );
+		return;
+	}
+	$id = wp_insert_post( array(
+		'post_type' => 'page',
+		'post_status' => 'publish',
+		'post_title' => 'Reset Your Password',
+		'post_name' => 'student-password-reset',
+		'post_content' => '',
+	), true );
+	if ( ! is_wp_error( $id ) && $id ) { update_option( 'lakecare_password_reset_page_provisioned', 1, false ); }
+}
+add_action( 'init', 'lakecare_provision_password_reset_page_once' );
 
 function lakecare_snapshot_theme_setup() {
 	add_theme_support( 'title-tag' );
