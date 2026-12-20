@@ -398,3 +398,11 @@ img.wp-smiley, img.emoji {
 
 /* Preserve Elementor sections explicitly hidden at every breakpoint, even without its CSS. */
 .elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile[hidden] { display: none !important; }
+
+/* The ecosystem image complements the four cards and scales across screen sizes. */
+.lakecare-home-wrapper .lc-ecosystem-image {
+  overflow: hidden; border-radius: 16px; margin: 0 0 28px;
+}
+.lakecare-home-wrapper .lc-ecosystem-image img {
+  display: block; width: 100%; height: clamp(220px, 28vw, 360px); object-fit: cover;
+}
