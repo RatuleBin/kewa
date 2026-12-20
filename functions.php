@@ -643,12 +643,24 @@ function lakecare_forms_catalog() {
 	);
 }
 
+/** Parse a comma-, semicolon-, or whitespace-separated notification list. */
+function lakecare_forms_parse_recipients( $value ) {
+	$value = is_string( $value ) ? $value : '';
+	$parts = preg_split( '/[,;\s]+/', $value );
+	$recipients = array();
+	foreach ( $parts as $part ) {
+		$email = sanitize_email( trim( $part ) );
+		if ( $email && is_email( $email ) ) { $recipients[] = $email; }
+	}
+	return array_values( array_unique( $recipients ) );
+}
+
 function lakecare_forms_get_settings() {
 	$settings = get_option( 'lakecare_forms_settings', array() );
 	$settings = is_array( $settings ) ? $settings : array();
 	$enabled = isset( $settings['enabled'] ) && is_array( $settings['enabled'] ) ? $settings['enabled'] : array();
 	return array(
-		'recipient' => isset( $settings['recipient'] ) ? sanitize_email( $settings['recipient'] ) : sanitize_email( get_option( 'admin_email' ) ),
+		'recipient' => implode( ', ', lakecare_forms_parse_recipients( isset( $settings['recipient'] ) ? $settings['recipient'] : sanitize_email( get_option( 'admin_email' ) ) ) ),
 		'sender_name' => isset( $settings['sender_name'] ) ? sanitize_text_field( $settings['sender_name'] ) : get_bloginfo( 'name' ),
 		'sender_email' => isset( $settings['sender_email'] ) ? sanitize_email( $settings['sender_email'] ) : sanitize_email( get_option( 'admin_email' ) ),
 		'success_message' => isset( $settings['success_message'] ) ? sanitize_text_field( $settings['success_message'] ) : 'Thank you. Your inquiry has been received.',
@@ -812,7 +824,7 @@ function lakecare_forms_sanitize_settings( $input ) {
 	}
 	$current = get_option( 'lakecare_forms_settings', array() );
 	$current = is_array( $current ) ? $current : array();
-	$recipient = isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? sanitize_email( $input['recipient'] ) : '';
+	$recipient = isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? implode( ', ', lakecare_forms_parse_recipients( $input['recipient'] ) ) : '';
 	$sender_email = isset( $input['sender_email'] ) && is_string( $input['sender_email'] ) ? sanitize_email( $input['sender_email'] ) : '';
 	$message = isset( $input['success_message'] ) && is_string( $input['success_message'] ) ? sanitize_text_field( $input['success_message'] ) : '';
 	$confirmation = isset( $input['confirmation_message'] ) && is_string( $input['confirmation_message'] ) ? sanitize_textarea_field( $input['confirmation_message'] ) : '';
@@ -858,7 +870,7 @@ function lakecare_forms_settings_page() {
 	<form method="post" action="options.php">
 		<?php settings_fields( 'lakecare_forms_group' ); ?>
 		<h2>Email and confirmations</h2><table class="form-table" role="presentation">
-			<tr><th scope="row"><label for="lakecare-forms-recipient">Notification email</label></th><td><input id="lakecare-forms-recipient" class="regular-text" type="email" name="lakecare_forms_settings[recipient]" value="<?php echo esc_attr( $settings['recipient'] ); ?>" required><p class="description">New theme-owned inquiries are saved to the inbox and emailed here.</p></td></tr>
+			<tr><th scope="row"><label for="lakecare-forms-recipient">Notification email</label></th><td><input id="lakecare-forms-recipient" class="regular-text" type="text" name="lakecare_forms_settings[recipient]" value="<?php echo esc_attr( $settings['recipient'] ); ?>" placeholder="team@example.com, admin@example.com" autocomplete="off" required><p class="description">Add one or more addresses separated by commas, semicolons, or spaces. New theme-owned inquiries are saved to the inbox and emailed to each valid address.</p></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-sender-name">Sender name</label></th><td><input id="lakecare-forms-sender-name" class="regular-text" type="text" name="lakecare_forms_settings[sender_name]" value="<?php echo esc_attr( $settings['sender_name'] ); ?>"></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-sender-email">Sender email</label></th><td><input id="lakecare-forms-sender-email" class="regular-text" type="email" name="lakecare_forms_settings[sender_email]" value="<?php echo esc_attr( $settings['sender_email'] ); ?>"></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-success">Success message</label></th><td><input id="lakecare-forms-success" class="regular-text" type="text" name="lakecare_forms_settings[success_message]" value="<?php echo esc_attr( $settings['success_message'] ); ?>"></td></tr>
@@ -920,7 +932,7 @@ function lakecare_forms_send_test_email() {
 		wp_safe_redirect( $url );
 		exit;
 	}
-	if ( lakecare_forms_smtp_errors( $settings ) || ! is_email( $settings['recipient'] ) ) {
+	if ( lakecare_forms_smtp_errors( $settings ) || ! lakecare_forms_parse_recipients( $settings['recipient'] ) ) {
 		$url = add_query_arg( 'lakecare_mail_test', 'smtp_config', admin_url( 'options-general.php?page=lakecare-forms' ) );
 		wp_safe_redirect( $url );
 		exit;
