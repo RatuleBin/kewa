@@ -118,6 +118,8 @@ form_js = (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8
 assert "classList.add('lakecare-form-feedback', 'is-visible')" in form_js
 
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
+about_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
+assert 'max-width: 1624px !important' in about_css and 'padding-top: 125px !important' in about_css, 'About Us paired sections should follow the supplied width and vertical spacing reference'
 assert 'href="/our-team/"' in about, 'About Us team link missing'
 for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
