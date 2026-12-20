@@ -1725,15 +1725,38 @@ body.page-student-password-reset .elementor-password-reset {
 }
 body.page-student-password-reset .lc-password-reset-page { box-sizing: border-box; width: 100%; }
 body.page-student-password-reset .lc-password-reset-card {
+	position: relative;
 	box-sizing: border-box;
 	width: min(100%, 540px);
 	margin: 0 auto;
 	padding: clamp(26px, 5vw, 48px);
+	overflow: hidden;
 	border: 1px solid #dce8e5;
 	border-radius: 22px;
 	background: #fff;
 	box-shadow: 0 22px 60px rgba(22, 67, 66, .12);
 }
+body.page-student-password-reset .lc-password-reset-card::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 4px;
+	background: linear-gradient(90deg, #0b535c, #137a87 55%, #83bcb3);
+	content: "";
+}
+body.page-student-password-reset .lc-password-reset-mark {
+	display: grid;
+	place-items: center;
+	width: 54px;
+	height: 54px;
+	margin: 0 auto 16px;
+	border: 1px solid #d8e9e4;
+	border-radius: 17px;
+	background: #eff7f4;
+	color: #137a87;
+}
+body.page-student-password-reset .lc-password-reset-mark svg { display: block; width: 27px; height: 27px; }
 body.page-student-password-reset .lc-password-reset-eyebrow {
 	margin: 0 0 12px;
 	color: #137a87;
@@ -1799,8 +1822,17 @@ body.page-student-password-reset .lc-reset-status {
 	font-size: .94rem;
 	line-height: 1.55;
 }
+body.page-student-password-reset .lc-password-reset-privacy {
+	max-width: 44ch;
+	margin: 18px auto 0;
+	color: #718082;
+	font-size: .8rem;
+	line-height: 1.5;
+	text-align: center;
+}
 body.page-student-password-reset .lc-password-reset-back,
-body.page-student-password-reset .lc-password-reset-help { margin: 22px 0 0; color: #58696b; font-size: .9rem; text-align: center; }
+body.page-student-password-reset .lc-password-reset-help { margin: 20px 0 0; color: #58696b; font-size: .9rem; text-align: center; }
+body.page-student-password-reset .lc-password-reset-back { padding-top: 20px; border-top: 1px solid #e8efed; }
 body.page-student-password-reset :is(.lc-password-reset-back, .lc-password-reset-help) a { color: #0b6874; font-weight: 650; text-underline-offset: 3px; }
 body.page-student-password-reset .lc-reset-trap { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 body.page-student-password-reset :is(a, button, input):focus-visible { outline-offset: 3px; }
