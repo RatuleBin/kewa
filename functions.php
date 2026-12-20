@@ -448,12 +448,12 @@ function lakecare_snapshot_content( $slug ) {
 		}, $html, 1 );
 		$login_url = esc_url( wp_login_url() );
 		$reset_url = esc_url( wp_lostpassword_url( $dashboard_url ) );
-		$html = preg_replace_callback( '~<form\\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
-			$tag = preg_replace( '~\\saction="[^"]*"~i', ' action="' . $login_url . '"', $match[0], 1 );
+		$html = preg_replace_callback( '~<form\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
+			$tag = preg_replace( '~\saction="[^"]*"~i', ' action="' . $login_url . '"', $match[0], 1 );
 			return $tag;
 		}, $html, 1 );
-		$html = preg_replace_callback( '~<a\\b[^>]*class="[^"]*elementor-lost-password[^"]*"[^>]*>~i', static function ( $match ) use ( $reset_url ) {
-			return preg_replace( '~\\bhref="[^"]*"~i', ' href="' . $reset_url . '"', $match[0], 1 );
+		$html = preg_replace_callback( '~<a\b[^>]*class="[^"]*elementor-lost-password[^"]*"[^>]*>~i', static function ( $match ) use ( $reset_url ) {
+			return preg_replace( '~\bhref="[^"]*"~i', ' href="' . $reset_url . '"', $match[0], 1 );
 		}, $html, 1 );
 	}
 	$html = lakecare_snapshot_ensure_content_target( $html );

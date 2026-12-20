@@ -86,6 +86,12 @@ for forbidden in ('$39.00', '$49.00', 'No reviews yet', 'data-carefirst-enroll='
 assert 'href="/academy-courses/"' in visible_academy and 'Explore Courses' in visible_academy
 assert 'href="/student-login/"' in visible_academy
 
+login_snapshot = (SNAPSHOTS / 'student-login.html').read_text(encoding='utf-8')
+assert 'lc-login-eyebrow' in login_snapshot and 'STUDENT PORTAL' in login_snapshot
+assert 'olive-koala-859332.hostingersite.com' not in login_snapshot, 'Login and password-reset links must stay on the active WordPress site'
+login_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
+assert "~<form\\b" in login_php and "~<a\\b" in login_php, 'Login and reset links must be localized with valid regexes'
+
 media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
 for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):
     assert marker in media, f'CARE Media missing {marker}'
