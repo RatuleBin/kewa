@@ -64,12 +64,20 @@ media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
 for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):
     assert marker in media, f'CARE Media missing {marker}'
 assert 'Cinematic editorial direction' not in media, 'CARE Media reference layout has been overridden'
+media_css = (ROOT / 'assets/css/snapshots/care-media.css').read_text(encoding='utf-8')
+assert 'Cinematic editorial direction' not in media_css, 'Enqueued CARE Media CSS must not override the reference layout'
+assert "--cm-font-display: 'Judson', Georgia, serif;" in media_css
+assert 'clamp(3.1rem, 5.8vw, 4.5rem)' in (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 assert 'cmSubmitInquiry(event)' not in media, 'CARE Media must use the server-backed inquiry form'
 form_js = (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
 assert "classList.add('lakecare-form-feedback', 'is-visible')" in form_js
 
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
 assert 'href="/our-team/"' in about, 'About Us team link missing'
+for image in ('about-community.jpg', 'about-students.jpg'):
+    assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
+for href in ('/partnership/', '/booking-now/'):
+    assert f'href="{href}"' in about, f'About Us link missing: {href}'
 typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
