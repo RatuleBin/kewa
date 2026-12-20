@@ -53,6 +53,14 @@ for path in PAGES:
         if src.startswith('{{LAKECARE_THEME}}/assets/'):
             assert (ROOT / src.replace('{{LAKECARE_THEME}}/', '')).is_file(), f'{path.name}: missing image {src}'
 
+advocacy = (SNAPSHOTS / 'care-advocacy.html').read_text(encoding='utf-8')
+assert re.search(r'href="/matters-of-the-heart/#moh-intro-title"[^>]*>\s*Explore Free Course', advocacy), 'Free course link must lead to the course details'
+assert 'initiative=CARE%20Law%20School#contact-form' in advocacy and 'Ask About This Initiative' in advocacy
+assert 'Currently in development with release updates forthcoming' in advocacy
+assert "params.get('initiative')" in (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
+moh = (SNAPSHOTS / 'matters-of-the-heart.html').read_text(encoding='utf-8')
+assert 'id="moh-intro-title"' in moh and 'Request Free Access' in moh, 'Free course destination or access request missing'
+
 academy = (SNAPSHOTS / 'carefirst-academy.html').read_text(encoding='utf-8')
 visible_academy = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', academy, flags=re.I | re.S)
 for forbidden in ('$39.00', '$49.00', 'No reviews yet', 'data-carefirst-enroll='):

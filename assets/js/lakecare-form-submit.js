@@ -55,12 +55,16 @@
 		}
 		var workshop = params.get('workshop');
 		var program = params.get('program');
+		var initiative = params.get('initiative');
 		var messageField = form.querySelector('#message');
 		if (workshop && messageField && !messageField.value) {
 			messageField.value = 'I am interested in ' + workshop + '. Please contact me with more information.';
 		}
 		if (program && messageField && !messageField.value) {
 			messageField.value = 'I am interested in enrolling in ' + program + '. Please contact me with enrollment information.';
+		}
+		if (initiative && messageField && !messageField.value) {
+			messageField.value = 'I would like an update about ' + initiative + '. Please contact me with more information.';
 		}
 		topic.addEventListener('change', syncTopics);
 		form.addEventListener('reset', function () { window.setTimeout(syncTopics, 0); });
