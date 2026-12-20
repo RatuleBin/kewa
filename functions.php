@@ -558,6 +558,26 @@ function lakecare_forms_is_enabled( $key ) {
 	return ! empty( $settings['enabled'][ $key ] );
 }
 
+/** Link administrators from the central forms screen to each workflow's native manager. */
+function lakecare_forms_admin_destination( $key ) {
+	if ( in_array( $key, array( 'care-media', 'partnership', 'contact-us' ), true ) ) {
+		return array( admin_url( 'options-general.php?page=lakecare-forms-inbox' ), 'Open LakeCare inbox' );
+	}
+	if ( 'booking-now' === $key ) {
+		return array( admin_url( 'admin.php?page=ssb-bookings' ), 'Manage bookings' );
+	}
+	if ( 'carefirst-academy' === $key || 'student-dashboard' === $key ) {
+		$url = function_exists( 'post_type_exists' ) && post_type_exists( 'carefirst_course' )
+			? admin_url( 'edit.php?post_type=carefirst_course' )
+			: admin_url( 'admin.php?page=lakecare-academy' );
+		return array( $url, 'Manage in CareFirst Academy' );
+	}
+	if ( 'student-login' === $key ) {
+		return array( admin_url( 'users.php' ), 'Manage WordPress users' );
+	}
+	return array( admin_url( 'options-general.php?page=lakecare-forms' ), 'Open form settings' );
+}
+
 function lakecare_forms_register_entry_type() {
 	register_post_type( 'lakecare_form_entry', array(
 		'labels' => array( 'name' => 'Form submissions', 'singular_name' => 'Form submission' ),
@@ -680,8 +700,8 @@ function lakecare_forms_settings_page() {
 				<p><input class="regular-text" type="text" autocomplete="username" name="lakecare_forms_settings[smtp_username]" value="<?php echo esc_attr( $settings['smtp_username'] ); ?>" placeholder="SMTP username" aria-label="SMTP username"> <input class="regular-text" type="password" autocomplete="new-password" name="lakecare_forms_settings[smtp_password]" value="" placeholder="Leave blank to keep saved password" aria-label="SMTP password"></p>
 				<p class="description">Use your authorized mailbox SMTP host (TLS on 587 or SSL on 465) and a sender address on a domain that host permits. SMTP passwords are stored in WordPress options; use a restricted mail account and protect database backups.</p><p class="description"><strong>Spam prevention:</strong> publish the SPF and DKIM records supplied by your mail host in your domain DNS, and add a DMARC policy. A successful test only confirms the server accepted the message; it cannot guarantee inbox placement.</p></td></tr>
 		</table>
-		<h2>Form availability by page</h2><p class="description">Use these controls to show or pause each public form workflow. Student sign in remains a protected WordPress authentication flow.</p><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Availability and handling</th></tr></thead><tbody>
-		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'student-login' === $key ) : ?>WordPress authentication only; never stored in the inbox.<?php else : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> Available</label><p class="description"><?php echo 'theme' === $form['owner'] ? 'Submission saved to the LakeCare inbox with notification and confirmation settings.' : ( ! empty( $form['theme_fallback'] ) ? 'Fallback submissions go to the LakeCare inbox; a complete local form keeps its native handler.' : 'Availability managed here; submission follows the installed local WordPress workflow.' ); ?></p><?php endif; ?></td></tr><?php endforeach; ?>
+		<h2>Form availability by page</h2><p class="description">Use these controls to show or pause each public form workflow. Submission records remain in the workflow’s native manager, linked in the last column. Student sign in remains a protected WordPress authentication flow and is never copied into the LakeCare inbox.</p><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Availability and handling</th><th>Manage submissions</th></tr></thead><tbody>
+		<?php foreach ( $catalog as $key => $form ) : $destination = lakecare_forms_admin_destination( $key ); ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'student-login' === $key ) : ?>WordPress authentication only; never stored in the inbox.<?php else : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> Available</label><p class="description"><?php echo 'theme' === $form['owner'] ? 'Submission saved to the LakeCare inbox with notification and confirmation settings.' : ( ! empty( $form['theme_fallback'] ) ? 'Fallback submissions go to the LakeCare inbox; a complete local form keeps its native handler.' : 'Availability managed here; submission follows the installed local WordPress workflow.' ); ?></p><?php endif; ?></td><td><a href="<?php echo esc_url( $destination[0] ); ?>"><?php echo esc_html( $destination[1] ); ?></a></td></tr><?php endforeach; ?>
 		</tbody></table>
 		<?php submit_button( 'Save form settings' ); ?>
 	</form><p><a class="button button-secondary" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_forms_test_mail' ), 'lakecare_forms_test_mail' ) ); ?>">Send test email</a> <a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=lakecare-forms-inbox' ) ); ?>">Open submission inbox</a></p></div>
