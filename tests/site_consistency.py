@@ -77,6 +77,24 @@ assert 'href="/care-law-school/"' in advocacy and 'Ask About This Initiative' in
 law_page = (SNAPSHOTS / 'care-law-school.html').read_text(encoding='utf-8')
 for marker in ('CARE Law School', 'Currently in development', 'Program Pathway', 'CARE Law 101', 'CARE Law 102', 'Request a Workshop'):
     assert marker in law_page, f'CARE Law School page missing {marker}'
+# Footer must sit outside the main content, and use the same shared markup as About Us.
+class FooterPlacement(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.main_depth = 0
+        self.footer_in_main = False
+    def handle_starttag(self, tag, attrs):
+        if tag == 'main': self.main_depth += 1
+        if tag == 'footer' and self.main_depth: self.footer_in_main = True
+    def handle_endtag(self, tag):
+        if tag == 'main': self.main_depth -= 1
+law_placement = FooterPlacement()
+law_placement.feed(law_page)
+assert not law_placement.footer_in_main and law_placement.main_depth == 0, 'CARE Law School footer must be outside the closed main element'
+about_footer = re.search(r'<footer\b.*?</footer>', (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8'), re.S)
+law_footer = re.search(r'<footer\b.*?</footer>', law_page, re.S)
+assert about_footer and law_footer and about_footer.group() == law_footer.group(), 'CARE Law School must use the shared footer markup'
+
 law_routes_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 assert "'care-law-school' => array( 'title' => 'CARE Law School'" in law_routes_php, 'CARE Law School needs a registered snapshot route'
 assert "get_page_by_path( 'care-law-school'" in law_routes_php, 'Missing CARE Law School route must be provisioned on active sites'
