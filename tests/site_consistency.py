@@ -86,6 +86,13 @@ for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
 for href in ('/partnership/', '/booking-now/'):
     assert f'href="{href}"' in about, f'About Us link missing: {href}'
+brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
+for token in ('--lakecare-font-heading:', '--lakecare-font-body:', '--lakecare-color-primary:', '--lakecare-color-primary-dark:', '--lakecare-color-text:'):
+    assert token in brand_css, f'Missing shared design token {token}'
+assert '.care-privacy-2026, .moh-modern)' in brand_css, 'Matters of the Heart wrapper must inherit shared brand aliases'
+assert 'background-color: var(--lakecare-color-primary-dark) !important;' in brand_css, 'Primary button hover must use the shared dark-teal token'
+assert 'color: var(--lakecare-color-primary-dark);' in brand_css, 'Link hover must use the shared dark-teal token'
+
 typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
