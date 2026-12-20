@@ -1910,3 +1910,48 @@ body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-elem
  border:0!important;
  box-shadow:none!important;
 }
+
+/* CARE Law School: restore the original photo-led program layout. */
+body.page-care-law-school .lc-law-reference { color:#263647; background:#e8e8e8; }
+body.page-care-law-school .lc-law-reference * { box-sizing:border-box; }
+body.page-care-law-school .lc-law-reference-wrap { width:min(100% - 48px, 1624px); margin:0 auto; }
+body.page-care-law-school .lc-law-reference-hero {
+ min-height:clamp(360px,29.5vw,565px); display:flex; align-items:center; justify-content:center;
+ padding:60px 24px; text-align:center;
+ background:linear-gradient(rgba(0,0,0,.64),rgba(0,0,0,.64)),url('../images/care-law-hero.jpg') center/cover no-repeat #171b20;
+}
+body.page-care-law-school .lc-law-reference-hero :is(h1,p) { color:#fff!important; }
+body.page-care-law-school .lc-law-reference-hero h1 { margin:0 0 12px!important; }
+body.page-care-law-school .lc-law-reference-hero p { margin:0!important; }
+body.page-care-law-school .lc-law-reference-intro { background:#dedede; padding:clamp(68px,6.5vw,125px) 0; }
+body.page-care-law-school .lc-law-reference-columns { display:grid; grid-template-columns:1fr 1fr; gap:clamp(38px,5vw,90px); align-items:center; }
+body.page-care-law-school .lc-law-reference :is(h2,h3) { color:#253544!important; margin:0 0 22px; }
+body.page-care-law-school .lc-law-reference p { margin:0 0 1em; }
+body.page-care-law-school .lc-law-reference-columns img { display:block; width:100%; height:auto; border-radius:9px; object-fit:cover; }
+body.page-care-law-school .lc-law-reference-pathway { padding:clamp(60px,6vw,115px) 0 64px; }
+body.page-care-law-school .lc-law-reference-center { max-width:1450px; margin:0 auto clamp(46px,4vw,80px); text-align:center; }
+body.page-care-law-school .lc-law-reference-center h2 { color:#137a87!important; }
+body.page-care-law-school .lc-law-reference-status { font-weight:600; }
+body.page-care-law-school .lc-law-reference-learn { padding:clamp(34px,4vw,64px); background:#dce4ed; border-radius:10px; }
+body.page-care-law-school .lc-law-reference-learn ul { margin:0 0 28px; padding-left:26px; }
+body.page-care-law-school .lc-law-reference-learn li { margin:0 0 4px; }
+body.page-care-law-school .lc-law-reference-learn img { aspect-ratio:1/1; object-fit:cover; }
+body.page-care-law-school .lc-law-reference-courses { background:#dedede; padding:64px 0; }
+body.page-care-law-school .lc-law-reference-course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+body.page-care-law-school .lc-law-reference-course { background:#050505; color:#fff; border-radius:10px; padding:clamp(30px,2.8vw,44px); }
+body.page-care-law-school .lc-law-reference .lc-law-reference-course :is(h2,p,strong) { color:#fff!important; }
+body.page-care-law-school .lc-law-reference-course h2 { margin-bottom:28px; }
+body.page-care-law-school .lc-law-reference-journey { padding:clamp(70px,7vw,126px) 0; }
+body.page-care-law-school .lc-law-reference-cta { border-radius:10px; background:#dce4ed; padding:clamp(40px,5vw,90px) clamp(24px,5vw,80px); text-align:center; }
+body.page-care-law-school .lc-law-reference-cta > p { max-width:1100px; margin:0 auto 24px; }
+body.page-care-law-school .lc-law-reference .lc-law-reference-button { display:inline-flex; justify-content:center; align-items:center; margin-top:12px; padding:14px 28px; border-radius:999px; background:#137a87!important; color:#fff!important; text-decoration:none; }
+body.page-care-law-school .lc-law-reference .lc-law-reference-button:hover { background:#0b535c!important; }
+body.page-care-law-school .lc-law-reference .lc-law-reference-button:focus-visible { outline:3px solid #0b535c; outline-offset:4px; }
+@media(max-width:767px) {
+ body.page-care-law-school .lc-law-reference-wrap { width:calc(100% - 40px); }
+ body.page-care-law-school .lc-law-reference-hero { min-height:300px; }
+ body.page-care-law-school .lc-law-reference-columns, body.page-care-law-school .lc-law-reference-course-grid { grid-template-columns:1fr; gap:28px; }
+ body.page-care-law-school .lc-law-reference-intro, body.page-care-law-school .lc-law-reference-pathway, body.page-care-law-school .lc-law-reference-journey { padding:56px 0; }
+ body.page-care-law-school .lc-law-reference-courses { padding:48px 0; }
+ body.page-care-law-school .lc-law-reference-learn { padding:28px 24px; }
+}
