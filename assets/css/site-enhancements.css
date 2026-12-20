@@ -2006,3 +2006,27 @@ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-
  body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top:26px!important; }
  body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-items { gap:8px!important; }
 }
+
+/* Match the other custom pages' shared content width and section rhythm. */
+body.page-care-law-school .lc-law-reference-wrap {
+ width:min(calc(100% - 48px), var(--lakecare-content-width, 1200px));
+}
+body.page-care-law-school .lc-law-reference-intro,
+body.page-care-law-school .lc-law-reference-pathway,
+body.page-care-law-school .lc-law-reference-journey {
+ padding-block:clamp(64px, 6vw, 96px);
+}
+body.page-care-law-school .lc-law-reference-courses { padding-block:clamp(56px, 5vw, 80px); }
+body.page-care-law-school .lc-law-reference-columns { gap:clamp(32px, 5vw, 72px); }
+body.page-care-law-school .lc-law-reference-center { max-width:800px; margin-bottom:48px; }
+body.page-care-law-school .lc-law-reference-learn { padding:clamp(28px, 4vw, 48px); }
+body.page-care-law-school .lc-law-reference-cta { padding:clamp(40px, 5vw, 72px) clamp(24px, 4vw, 56px); }
+@media (max-width:767px) {
+ body.page-care-law-school .lc-law-reference-wrap { width:calc(100% - 40px); }
+ body.page-care-law-school .lc-law-reference-intro,
+ body.page-care-law-school .lc-law-reference-pathway,
+ body.page-care-law-school .lc-law-reference-journey { padding-block:56px; }
+ body.page-care-law-school .lc-law-reference-courses { padding-block:48px; }
+ body.page-care-law-school .lc-law-reference-columns { gap:28px; }
+ body.page-care-law-school .lc-law-reference-center { margin-bottom:32px; }
+}
