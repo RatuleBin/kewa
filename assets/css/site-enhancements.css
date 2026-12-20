@@ -2022,3 +2022,11 @@ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-
  body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top:26px!important; }
  body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-items { gap:8px!important; }
 }
+/* Tighten the transition from the partner lists to the team link without crowding either list. */
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d { margin-top:24px!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top:20px!important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-items { gap:8px!important; }
+@media(max-width:767px) {
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d { margin-top:20px!important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top:16px!important; }
+}
