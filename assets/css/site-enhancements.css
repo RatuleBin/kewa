@@ -2145,3 +2145,66 @@ body.page-care-law-school .lc-law-reference-cta { padding:clamp(40px, 5vw, 72px)
  body.page-care-law-school .lc-law-reference-columns { gap:28px; }
  body.page-care-law-school .lc-law-reference-center { margin-bottom:32px; }
 }
+
+/* Student password recovery: a self-contained layout that does not rely on Elementor's page CSS. */
+body.page-student-password-reset .elementor-password-reset {
+ display: block !important;
+ width: 100% !important;
+ max-width: none !important;
+ min-height: 0;
+ padding: clamp(48px, 7vw, 96px) 20px !important;
+ background: linear-gradient(145deg, #eef7f6 0%, #f8fbfa 58%, #e5f2f1 100%) !important;
+}
+body.page-student-password-reset .lc-password-reset-page { display: block; max-width: none; margin: 0 auto; padding: 0; }
+body.page-student-password-reset .lc-password-reset-card {
+ width: min(100%, 560px) !important;
+ margin: 0 auto !important;
+ padding: clamp(28px, 5vw, 48px) !important;
+ background: #fff !important;
+ border: 1px solid #d5e8e5;
+ border-radius: 20px;
+ box-shadow: 0 18px 55px rgba(15, 70, 72, .12);
+}
+body.page-student-password-reset .lc-password-reset-eyebrow { color: #0b6874 !important; letter-spacing: .05em; }
+body.page-student-password-reset .lc-password-reset-intro { color: #475569 !important; }
+body.page-student-password-reset .lc-password-reset-form-slot { margin-top: 28px; }
+body.page-student-password-reset .lc-reset-form { display: flex !important; flex-direction: column; align-items: stretch; gap: 10px; }
+body.page-student-password-reset .lc-reset-label { display: block; font-weight: 600; }
+body.page-student-password-reset .lc-reset-input { display: block; width: 100% !important; min-height: 54px; }
+body.page-student-password-reset .lc-reset-submit {
+ display: block; width: 100% !important; min-height: 54px;
+ margin: 8px 0 0 !important; background: #0b6874 !important; color: #fff !important;
+}
+body.page-student-password-reset .lc-reset-submit:hover { background: #084f58 !important; }
+body.page-student-password-reset .lc-reset-status-error { background: #fff7ed; border-color: #f2c995; color: #773e12; }
+body.page-student-password-reset .lc-password-reset-privacy { color: #475569 !important; }
+@media (max-width: 520px) {
+ body.page-student-password-reset .elementor-password-reset { padding: 32px 16px 48px !important; }
+ body.page-student-password-reset .lc-password-reset-card { padding: 28px 22px !important; }
+}
+
+/* About Us: group each audience and focus area into readable, consistent rows. */
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb { background: #f1f7f6 !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb > .e-con-inner { align-items: start !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-ad0d63a,.elementor-element-80e311d) .elementor-heading-title {
+ color: #163b40 !important; line-height: 1.25 !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-items { gap: 8px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-item {
+ align-items: center !important; gap: 12px !important; padding: 10px 14px !important;
+ background: #fff !important; border: 1px solid #dceae8; border-radius: 10px;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-icon {
+ width: 24px; height: 24px; margin: 0 !important; align-items: center; justify-content: center;
+ border-radius: 50%; background: #e7f4f2; color: #137a87;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-icon svg { width: 8px !important; height: 8px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-text { color: #304851 !important; line-height: 1.5 !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d { margin-top: 32px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top: 26px !important; }
+body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 .elementor-button { padding: 14px 26px !important; }
+@media (max-width: 767px) {
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-80e311d { margin-top: 26px !important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-1c6c038 { margin-top: 22px !important; }
+ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb :is(.elementor-element-2d9c5fa,.elementor-element-98fde69) .elementor-icon-list-item { padding: 10px 12px !important; }
+}
