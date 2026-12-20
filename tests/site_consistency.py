@@ -122,7 +122,8 @@ forms_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 for form_key in ('care-media', 'partnership', 'contact-us', 'booking-now', 'carefirst-academy', 'student-dashboard', 'student-login'):
     assert f"'{form_key}'" in forms_php, f'Form catalog missing {form_key}'
 assert 'function lakecare_forms_admin_destination' in forms_php
-for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'lakecare-academy', 'users.php'):
+assert "add_menu_page( 'LakeCare Admin', 'LakeCare'" in forms_php and 'function lakecare_admin_dashboard()' in forms_php
+for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'ssb-settings', 'ssb-emails', 'lakecare-academy', 'users.php'):
     assert destination in forms_php, f'Backend manager destination missing {destination}'
 booking_php = (ROOT / 'plugins/session-booking/session-booking.php').read_text(encoding='utf-8')
 assert 'public static function form_is_enabled()' in booking_php

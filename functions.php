@@ -600,8 +600,29 @@ require_once get_template_directory() . '/inc/carefirst-admin.php';
 function lakecare_forms_register_admin_pages() {
 	add_options_page( 'LakeCare Forms', 'LakeCare Forms', 'manage_options', 'lakecare-forms', 'lakecare_forms_settings_page' );
 	add_submenu_page( 'options-general.php', 'LakeCare Form Inbox', 'LakeCare Form Inbox', 'manage_options', 'lakecare-forms-inbox', 'lakecare_forms_inbox_page' );
+	add_menu_page( 'LakeCare Admin', 'LakeCare', 'manage_options', 'lakecare-admin', 'lakecare_admin_dashboard', 'dashicons-admin-home', 3 );
 }
-add_action( 'admin_menu', 'lakecare_forms_register_admin_pages' );
+add_action( 'admin_menu', 'lakecare_forms_register_admin_pages', 20 );
+
+/** A single administrator landing page linking to each workflow's native manager. */
+function lakecare_admin_dashboard() {
+	if ( ! current_user_can( 'manage_options' ) ) { return; }
+	$forms_url = admin_url( 'options-general.php?page=lakecare-forms' );
+	$inbox_url = admin_url( 'options-general.php?page=lakecare-forms-inbox' );
+	$academy = lakecare_forms_admin_destination( 'carefirst-academy' );
+	?>
+	<div class="wrap lakecare-admin-dashboard">
+		<h1>LakeCare Admin</h1>
+		<p>Central shortcuts for the site’s forms, bookings, student access, and academy workflows. Each system keeps its submissions in its own secure WordPress manager.</p>
+		<h2>Forms &amp; inquiries</h2>
+		<div class="card"><h2>LakeCare Forms</h2><p>Set form availability, notification and confirmation email, and SMTP options.</p><p><a class="button button-primary" href="<?php echo esc_url( $forms_url ); ?>">Open form settings</a> <a class="button" href="<?php echo esc_url( $inbox_url ); ?>">Open inquiry inbox</a></p></div>
+		<h2>Booking workflow</h2>
+		<div class="card"><h2>Session Booking</h2><p>Manage appointments, session descriptions, availability, and booking notifications.</p><p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=ssb-bookings' ) ); ?>">View bookings</a> <a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=ssb_session' ) ); ?>">Manage sessions</a> <a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=ssb-settings' ) ); ?>">Booking settings</a> <a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=ssb-emails' ) ); ?>">Booking emails</a></p></div>
+		<h2>Academy &amp; student access</h2>
+		<div class="card"><h2>CareFirst Academy</h2><p>Courses, enrollments, students, and learning access stay managed by the installed Academy workflow.</p><p><a class="button button-primary" href="<?php echo esc_url( $academy[0] ); ?>"><?php echo esc_html( $academy[1] ); ?></a> <a class="button" href="<?php echo esc_url( admin_url( 'users.php' ) ); ?>">Manage WordPress users</a></p></div>
+	</div>
+	<?php
+}
 
 function lakecare_forms_register_setting() {
 	register_setting( 'lakecare_forms_group', 'lakecare_forms_settings', array( 'sanitize_callback' => 'lakecare_forms_sanitize_settings' ) );
