@@ -92,7 +92,7 @@ assert 'olive-koala-859332.hostingersite.com' not in login_snapshot, 'Login and 
 login_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 assert "~<form\\b" in login_php and "~<a\\b" in login_php, 'Login and reset links must be localized with valid regexes'
 reset_page = (SNAPSHOTS / 'student-password-reset.html').read_text(encoding='utf-8')
-for marker in ('Reset your password', 'LAKECARE_PASSWORD_RESET_FORM', '/student-login/'):
+for marker in ('Reset your password', 'LAKECARE_PASSWORD_RESET_FORM', 'lc-password-reset-mark', 'one-time reset link', 'For your privacy', '/student-login/'):
     assert marker in reset_page, f'Password reset page missing {marker}'
 for marker in ('Username or email address', 'get_password_reset_key', 'wp_mail(', 'wp_verify_nonce', 'admin_post_nopriv_lakecare_password_reset_request', 'lc_reset_rate_'):
     assert marker in login_php, f'Password reset flow missing {marker}'
