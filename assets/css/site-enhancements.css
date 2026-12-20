@@ -1555,3 +1555,68 @@ body.page-id-1669 .elementor-1669 :is(.elementor-element-42d6a30,.elementor-elem
 @media(prefers-reduced-motion:reduce) {
  body.page-id-1669 .elementor-1669 .elementor-button { transition:none!important; }
 }
+
+/* Booking Now: calmer editorial framing with a brighter, more legible picker. */
+body.page-id-26 .ssb-app {
+	--ssb-accent: #137a87;
+	--ssb-ink: #203236;
+	--ssb-muted: #58696b;
+	--ssb-line: #dce6e3;
+	--ssb-soft: #f0f6f4;
+	--ssb-surface: #fff;
+	--ssb-bg: #fff;
+	--ssb-tag-bg: #f6edda;
+	--ssb-tag-text: #72531a;
+	width: min(100% - 40px, 920px);
+	max-width: 920px;
+	padding: clamp(24px, 4vw, 44px);
+	border: 1px solid #dfe8e5;
+	border-radius: 18px;
+	box-shadow: 0 18px 48px rgba(25, 55, 54, .09);
+	font-size: 1rem;
+	line-height: 1.65;
+}
+body.page-id-26 .ssb-app .ssb-title { margin-bottom: 22px; font-size: clamp(1.55rem, 3vw, 2rem); }
+body.page-id-26 .ssb-app .ssb-steps { gap: 12px; margin-bottom: 30px; }
+body.page-id-26 .ssb-app .ssb-steps li { padding-top: 12px; border-top-width: 3px; font-size: .875rem; }
+body.page-id-26 .ssb-app .ssb-svc { grid-template-columns: minmax(0, 1fr) 180px; gap: 18px 32px; padding: 28px 0; }
+body.page-id-26 .ssb-app .ssb-svc h3 { font-size: 1.35rem; }
+body.page-id-26 .ssb-app .ssb-prereq { padding: 14px 16px; }
+body.page-id-26 .ssb-app .ssb-btn { min-height: 48px; border-radius: 8px; font-weight: 700; }
+body.page-id-26 .ssb-app .ssb-cal { border-color: var(--ssb-line); box-shadow: 0 4px 16px rgba(25,55,54,.04); }
+body.page-id-26 .ssb-app .ssb-chosen { border: 1px solid var(--ssb-line); }
+body.page-id-26 .ssb-app :is(button, a, input, textarea):focus-visible { outline: 3px solid rgba(19,122,135,.38); outline-offset: 3px; }
+@media (max-width: 760px) {
+	body.page-id-26 .ssb-app { width: min(100% - 28px, 920px); padding: 22px 18px; }
+	body.page-id-26 .ssb-app .ssb-svc { grid-template-columns: 1fr; gap: 14px; }
+	body.page-id-26 .ssb-app .ssb-svc-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
+	body.page-id-26 .ssb-app .ssb-svc-side .ssb-btn { flex: 1 1 100%; }
+	body.page-id-26 .ssb-app .ssb-steps { gap: 8px; }
+	body.page-id-26 .ssb-app .ssb-steps li { font-size: .76rem; }
+}
+
+/* Prevent the calendar and step labels from overflowing narrow phones. */
+body.page-id-26 .ssb-app,
+body.page-id-26 .ssb-app * { min-width: 0; }
+body.page-id-26 .ssb-app .ssb-dt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+body.page-id-26 .ssb-app .ssb-cal { width: 100%; padding: clamp(12px, 2vw, 18px); }
+body.page-id-26 .ssb-app .ssb-steps li { overflow-wrap: anywhere; }
+body.page-id-26 .ssb-app .ssb-slot { min-width: 0; }
+body.page-id-26 .ssb-app .ssb-svc-side { min-width: 0; }
+@media (max-width: 760px) {
+	body.page-id-26 .ssb-app .ssb-dt { grid-template-columns: minmax(0, 1fr); }
+	body.page-id-26 .ssb-app .ssb-steps li { line-height: 1.35; }
+	body.page-id-26 .ssb-app .ssb-slots { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+	body.page-id-26 .ssb-app .ssb-chosen { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 390px) {
+	body.page-id-26 .ssb-app { width: calc(100% - 20px); padding: 18px 14px; }
+	body.page-id-26 .ssb-app .ssb-steps { gap: 6px; }
+	body.page-id-26 .ssb-app .ssb-steps li { font-size: .7rem; }
+	body.page-id-26 .ssb-app .ssb-cal-head strong { font-size: 1rem; }
+}
+
+/* Booking Now hero headings are white over the dark hero background. */
+body.page-id-26 .elementor-26 :is(.elementor-element-72e8aef, .elementor-element-b5ff7e5) .elementor-heading-title {
+	color: #fff !important;
+}

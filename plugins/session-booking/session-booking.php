@@ -509,7 +509,15 @@ final class SSB {
 	 * Front end
 	 * ------------------------------------------------------------------ */
 
+	/** Respect the central LakeCare Forms availability switch when the theme is active. */
+	public static function form_is_enabled() {
+		return ! function_exists( 'lakecare_forms_is_enabled' ) || lakecare_forms_is_enabled( 'booking-now' );
+	}
+
 	public static function shortcode( $atts ) {
+		if ( ! self::form_is_enabled() ) {
+			return '<div class="ssb-app ssb-unavailable" role="status">Session booking is temporarily unavailable. Please contact LakeCare for assistance.</div>';
+		}
 		$a = shortcode_atts( [ 'service' => '' ], $atts );
 		if ( apply_filters( 'ssb_load_google_fonts', true ) ) {
 			wp_enqueue_style( 'ssb-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Judson:wght@400;700&display=swap', [], null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
@@ -555,6 +563,7 @@ final class SSB {
 
 	public static function ajax_slots() {
 		check_ajax_referer( 'ssb_nonce', 'nonce' );
+		if ( ! self::form_is_enabled() ) { wp_send_json_error( [ 'message' => 'Session booking is temporarily unavailable.' ], 403 ); }
 		$service = sanitize_key( $_POST['service'] ?? '' );
 		$date    = sanitize_text_field( wp_unslash( $_POST['date'] ?? '' ) );
 		wp_send_json_success( [ 'slots' => self::get_slots( $service, $date ) ] );
@@ -568,6 +577,7 @@ final class SSB {
 	public static function ajax_book() {
 		global $wpdb;
 		check_ajax_referer( 'ssb_nonce', 'nonce' );
+		if ( ! self::form_is_enabled() ) { wp_send_json_error( [ 'message' => 'Session booking is temporarily unavailable.' ], 403 ); }
 
 		// Honeypot: bots fill this in, people never see it.
 		if ( ! empty( $_POST['website'] ) ) {
