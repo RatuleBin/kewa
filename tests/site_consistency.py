@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Check shared snapshot structure without needing a WordPress installation."""
 from html.parser import HTMLParser
+from collections import Counter
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS = ROOT / 'snapshots'
 PAGES = sorted(p for p in SNAPSHOTS.glob('*.html') if not p.name.endswith('-head.html'))
-SLUGS = {p.stem for p in PAGES}
+SLUGS = {p.stem for p in PAGES} | {'academy-courses'}
 
 class Snapshot(HTMLParser):
     def __init__(self):
@@ -16,9 +17,14 @@ class Snapshot(HTMLParser):
         self.footer = 0
         self.links = []
         self.images = []
+        self.ids = Counter()
+        self.unsafe_blank_links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get('id'): self.ids[attrs['id']] += 1
+        if tag == 'a' and attrs.get('target') == '_blank' and not set(attrs.get('rel', '').split()) & {'noopener', 'noreferrer'}:
+            self.unsafe_blank_links.append(attrs.get('href', ''))
         if tag == 'h1': self.h1 += 1
         if tag == 'footer': self.footer += 1
         if tag == 'a' and 'href' in attrs: self.links.append(attrs['href'])
@@ -29,6 +35,8 @@ for path in PAGES:
     cleaned = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', source, flags=re.I | re.S)
     page = Snapshot()
     page.feed(cleaned)
+    assert not [id for id, count in page.ids.items() if count > 1], f'{path.name}: duplicate element IDs'
+    assert not page.unsafe_blank_links, f'{path.name}: unsafe target=_blank links'
     assert (SNAPSHOTS / (path.stem + '-head.html')).exists(), f'{path.name}: missing head'
     assert (ROOT / 'assets/css/snapshots' / (path.stem + '.css')).exists(), f'{path.name}: missing CSS'
     if path.stem == 'student-dashboard':
@@ -44,6 +52,13 @@ for path in PAGES:
     for src in page.images:
         if src.startswith('{{LAKECARE_THEME}}/assets/'):
             assert (ROOT / src.replace('{{LAKECARE_THEME}}/', '')).is_file(), f'{path.name}: missing image {src}'
+
+academy = (SNAPSHOTS / 'carefirst-academy.html').read_text(encoding='utf-8')
+visible_academy = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', academy, flags=re.I | re.S)
+for forbidden in ('$39.00', '$49.00', 'No reviews yet', 'data-carefirst-enroll='):
+    assert forbidden not in visible_academy, f'Public Academy still contains {forbidden}'
+assert 'href="/academy-courses/"' in visible_academy and 'Explore Courses' in visible_academy
+assert 'href="/student-login/"' in visible_academy
 
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
 assert 'href="/our-team/"' in about, 'About Us team link missing'

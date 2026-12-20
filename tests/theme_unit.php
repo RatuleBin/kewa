@@ -1,0 +1,98 @@
+<?php
+/** Run with PHP CLI: php tests/theme_unit.php. WordPress APIs are stubbed for isolated theme tests. */
+define( 'ABSPATH', __DIR__ . '/' );
+define( 'OBJECT', 'OBJECT' );
+set_error_handler( function ( $severity, $message, $file, $line ) { throw new ErrorException( $message, 0, $severity, $file, $line ); } );
+function add_action() {}
+function add_filter() {}
+function get_template_directory() { return dirname( __DIR__ ); }
+function get_template_directory_uri() { return 'https://example.test/subsite/wp-content/themes/lakecare'; }
+function esc_url_raw( $value ) { return $value; }
+function wp_login_url( $redirect = '' ) { return home_url( '/wp-login.php' ); }
+function wp_lostpassword_url( $redirect = '' ) { return home_url( '/wp-login.php?action=lostpassword' ); }
+function wp_unslash( $value ) { return $value; }
+function sanitize_key( $value ) { return strtolower( preg_replace( '/[^a-z0-9_\-]/i', '', $value ) ); }
+function get_option( $name, $default = false ) { return isset( $GLOBALS['test_options'][ $name ] ) ? $GLOBALS['test_options'][ $name ] : $default; }
+function get_bloginfo( $key ) { return 'LakeCare'; }
+function sanitize_email( $email ) { return $email; }
+function check_ajax_referer() { return true; }
+function sanitize_text_field( $value ) { return trim( strip_tags( $value ) ); }
+function sanitize_textarea_field( $value ) { return trim( strip_tags( $value ) ); }
+function wp_hash( $value ) { return hash( 'sha256', $value ); }
+function get_transient( $key ) { return false; }
+function is_email( $value ) { return filter_var( $value, FILTER_VALIDATE_EMAIL ); }
+class TestJson extends Exception { public $status; function __construct( $message, $status ) { parent::__construct( $message ); $this->status = $status; } }
+function wp_send_json_error( $data, $status = 0 ) { throw new TestJson( $data['message'], $status ); }
+
+function is_user_logged_in() { return ! empty( $GLOBALS['test_logged_in'] ); }
+function shortcode_exists( $tag ) { return false; }
+function untrailingslashit( $value ) { return rtrim( $value, '/' ); }
+function home_url( $path = '/' ) { return 'https://example.test/subsite' . $path; }
+function get_page_by_path( $slug ) { return (object) array( 'post_name' => $slug ); }
+function get_permalink( $page ) { return 'https://example.test/subsite/?page_id=' . ( 'contact-us' === $page->post_name ? '42' : '99' ); }
+function add_query_arg( $key, $value, $url ) { return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . $key . '=' . $value; }
+function esc_url( $value ) { return htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' ); }
+class WP_Error { public $code; public $data; function __construct( $code, $message, $data ) { $this->code = $code; $this->data = $data; } }
+class TestRequest { private $route; function __construct( $route ) { $this->route = $route; } function get_route() { return $this->route; } }
+function esc_attr( $value ) { return htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' ); }
+require dirname( __DIR__ ) . '/functions.php';
+
+function expect( $condition, $message ) {
+	if ( ! $condition ) { fwrite( STDERR, "FAIL: {$message}\n" ); exit( 1 ); }
+}
+$links = lakecare_snapshot_localize_page_links( '<a href="/contact-us/?inquiry_type=CareFirst%20Academy#contact-form">Contact</a> <a href="/wp-admin/">Admin</a> <a href="#local">Skip</a>' );
+expect( strpos( $links, 'https://example.test/subsite/?page_id=42&amp;inquiry_type=CareFirst%20Academy#contact-form' ) !== false, 'local links respect subdirectories, plain permalinks and query strings' );
+expect( strpos( $links, 'href="/wp-admin/"' ) !== false && strpos( $links, 'href="#local"' ) !== false, 'non-page links are left intact' );
+$source = '<div class="outer"><div class="target"><div>Inner</div></div><p>After</p></div>';
+expect( lakecare_snapshot_replace_div( $source, 'target', '<section>New</section>' ) === '<div class="outer"><section>New</section><p>After</p></div>', 'nested div replacement' );
+expect( lakecare_snapshot_replace_div( $source, 'missing', 'x' ) === $source, 'missing replacement leaves markup intact' );
+$target = lakecare_snapshot_ensure_content_target( '<main id="content"><h1>Title</h1></main>' );
+expect( strpos( $target, 'id="content" tabindex="-1"' ) !== false, 'existing skip target gains tabindex' );
+$target = lakecare_snapshot_ensure_content_target( '<div data-elementor-type="wp-page">Body</div>' );
+expect( strpos( $target, 'id="content" tabindex="-1"' ) !== false, 'Elementor skip target created' );
+foreach ( array( 'contact-us' => 'careCustomContactForm', 'care-media' => 'cmInquiryForm', 'partnership' => 'lcPartnerForm' ) as $slug => $id ) {
+	$source = '<form id="' . $id . '" method="get" onsubmit="old(event)"><input name="message"></form>';
+	$out = lakecare_forms_integrate_snapshot_markup( $source, $slug );
+	expect( strpos( $out, 'method="post"' ) !== false && strpos( $out, 'method="get"' ) === false, "{$slug} uses POST" );
+	expect( strpos( $out, 'data-lakecare-form="' . $slug . '"' ) !== false, "{$slug} connects to submit handler" );
+	expect( strpos( $out, 'onsubmit=' ) === false && strpos( $out, 'website_hp' ) !== false, "{$slug} removes stale handler and adds honeypot" );
+}
+foreach ( array_keys( lakecare_snapshot_pages() ) as $slug ) {
+	$html = lakecare_snapshot_content( $slug );
+	expect( '' !== $html, "{$slug} renders a snapshot" );
+	expect( strpos( $html, 'id="content"' ) !== false, "{$slug} has a skip-link target" );
+	if ( 'student-dashboard' !== $slug ) {
+		expect( 1 === preg_match_all( '~<h1\b~i', $html ), "{$slug} has one H1" );
+		expect( 1 === preg_match_all( '~<footer\b~i', $html ), "{$slug} has one footer" );
+	}
+}
+$academy = lakecare_snapshot_content( 'carefirst-academy' );
+expect( strpos( $academy, 'self-paced' ) !== false, 'hyphenated Academy copy remains intact' );
+expect( strpos( $academy, '$39.00' ) === false && strpos( $academy, 'No reviews yet' ) === false, 'public Academy is not a storefront' );
+$_POST = array( 'form_key' => 'partnership', 'organization_name' => 'Org', 'contact_name' => 'Name', 'contact_email' => 'user@example.test', 'program_interest' => 'Learning', 'partnership_goals' => 'Goals' );
+try { lakecare_forms_ajax_submit(); expect( false, 'incomplete partnership rejected' ); }
+catch ( TestJson $error ) { expect( 400 === $error->status && 'Please complete all required fields.' === $error->getMessage(), 'partnership required fields are checked server-side' ); }
+$_POST += array( 'partnership_track' => 'Forged choice', 'participant_count' => '1–25 participants', 'implementation_timeline' => 'Immediate (Within 30 days)' );
+try { lakecare_forms_ajax_submit(); expect( false, 'forged partnership option rejected' ); }
+catch ( TestJson $error ) { expect( 400 === $error->status && 'Please choose valid partnership options.' === $error->getMessage(), 'partnership choices are checked server-side' ); }
+$_POST = array();
+$_GET['academy'] = 'courses';
+$login = lakecare_snapshot_content( 'student-login' );
+expect( strpos( $login, 'name="redirect_to" value="https://example.test/subsite/?page_id=99"' ) !== false, 'login redirects to the catalog permalink' );
+expect( strpos( $login, 'action="https://example.test/subsite/wp-login.php"' ) !== false, 'login form posts to local WordPress' );
+expect( strpos( $login, 'Lost your password?' ) !== false, 'password recovery remains available' );
+unset( $_GET['academy'] );
+$request = new TestRequest( '/carefirst/v1/checkout' );
+$error = lakecare_academy_guard_checkout( null, null, $request );
+expect( $error instanceof WP_Error && $error->data['status'] === 401, 'guests cannot start Academy checkout' );
+expect( lakecare_academy_guard_checkout( null, null, new TestRequest( '/carefirst/v1/stripe-webhook' ) ) === null, 'Stripe webhook remains accessible' );
+expect( strpos( lakecare_academy_guard_store_shortcodes( false, 'carefirst_courses' ), 'academy=courses' ) !== false, 'guest course shortcode directs to sign in' );
+$GLOBALS['test_logged_in'] = true;
+expect( lakecare_academy_guard_checkout( null, null, $request ) === null, 'signed in student may start checkout' );
+expect( lakecare_academy_guard_store_shortcodes( false, 'carefirst_courses' ) === false, 'signed in course shortcode is not intercepted' );
+$GLOBALS['test_options']['lakecare_forms_settings'] = array( 'enabled' => array( 'carefirst-academy' => 0 ) );
+$error = lakecare_academy_guard_checkout( null, null, $request );
+expect( $error instanceof WP_Error && 503 === $error->data['status'], 'disabled Academy rejects checkout even for signed in users' );
+expect( strpos( lakecare_academy_guard_store_shortcodes( false, 'carefirst_courses' ), 'temporarily unavailable' ) !== false, 'disabled Academy hides the storefront' );
+
+echo "Theme helper tests passed.\n";

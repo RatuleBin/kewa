@@ -1357,6 +1357,28 @@ body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button:f
  body.page-id-2555 .elementor-2555 .cfl-card-foot { gap:12px; }
 }
 
+/* Academy informational landing and student-only catalog. */
+.lc-academy-hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:24px auto 0; }
+.lc-academy-action { display:inline-flex; justify-content:center; align-items:center; min-height:48px; padding:12px 22px; border:1px solid #137a87; border-radius:999px; background:#137a87; color:#fff!important; text-decoration:none; }
+.lc-academy-action:hover, .lc-academy-action:focus-visible { background:#0b535c; color:#fff!important; }
+.lc-academy-action-secondary { border-color:#fff; background:transparent; }
+.lc-academy-action-secondary:hover, .lc-academy-action-secondary:focus-visible { background:#fff; color:#0b535c!important; }
+.lc-academy-overview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.lc-academy-overview-grid article { min-width:0; padding:28px; border:1px solid #dce8e8; border-radius:16px; background:#fff; box-shadow:0 8px 24px rgba(15,45,48,.07); }
+.lc-academy-overview-grid h3 { margin:0 0 12px; }
+.lc-academy-overview-grid p { margin:0; }
+.lc-academy-catalog-link { margin:26px 0 0; }
+.lc-academy-private { box-sizing:border-box; width:min(1200px,100%); margin:0 auto; padding:64px 24px 96px; }
+.lc-academy-private nav { display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:32px; }
+.lc-academy-private nav a { color:#0b535c; text-decoration:underline; text-underline-offset:3px; }
+.lc-academy-private h1 { margin:0 0 16px; }
+.lc-academy-private > p { margin:0 0 32px; }
+.lc-academy-private .cfl-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.lc-academy-private .cfl-card { min-width:0; }
+.lc-academy-private :is(a,button):focus-visible,.lc-academy-action:focus-visible { outline:3px solid #137a87; outline-offset:3px; }
+@media(max-width:900px) { .lc-academy-overview-grid, .lc-academy-private .cfl-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { .lc-academy-overview-grid, .lc-academy-private .cfl-grid { grid-template-columns:1fr; } .lc-academy-private { padding:40px 24px 64px; } }
+
 /* Booking flow: match the original compact, centered session-picker panel. */
 body.page-id-26 .ssb-app {
 	--ssb-ink: #17282b;

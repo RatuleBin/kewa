@@ -145,6 +145,26 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	return str_replace( '{{LAKECARE_HOME}}', $home, $content );
 }
 
+/** Resolve captured local page links through WordPress, including subdirectory/plain-permalink installs. */
+function lakecare_snapshot_localize_page_links( $html ) {
+	$pages = lakecare_snapshot_pages();
+	$pages['academy-courses'] = array();
+	$urls = array();
+	return preg_replace_callback( '~(<a\b[^>]*?\bhref=)(["\x27])([^"\x27]*)(\2)~i', static function ( $match ) use ( $pages, &$urls ) {
+		if ( ! preg_match( '~^/([a-z0-9-]*)/?(?:\?([^#]*))?(?:\#(.*))?$~i', $match[3], $parts ) ) { return $match[0]; }
+		$slug = $parts[1];
+		if ( '' !== $slug && ! isset( $pages[ $slug ] ) ) { return $match[0]; }
+		if ( ! isset( $urls[ $slug ] ) ) {
+			$page = '' === $slug ? null : get_page_by_path( $slug, OBJECT, 'page' );
+			$urls[ $slug ] = $page ? get_permalink( $page ) : home_url( '' === $slug ? '/' : '/' . $slug . '/' );
+		}
+		$url = $urls[ $slug ];
+		if ( ! empty( $parts[2] ) ) { $url .= ( false === strpos( $url, '?' ) ? '?' : '&' ) . $parts[2]; }
+		if ( isset( $parts[3] ) && '' !== $parts[3] ) { $url .= '#' . $parts[3]; }
+		return $match[1] . $match[2] . esc_url( $url ) . $match[4];
+	}, $html );
+}
+
 /** Use the bundled full-size image for responsive markup if only that captured variant is packaged. */
 function lakecare_snapshot_localize_img_srcset( $html ) {
 	return preg_replace_callback( '~<img\b[^>]*>~i', static function ( $match ) {
@@ -313,21 +333,6 @@ function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
 	return $html;
 }
 
-/** Remove underscore/hyphen separators from displayed snapshot copy without touching markup, attributes, CSS, or scripts. */
-function lakecare_snapshot_clean_visible_content( $html ) {
-	$protected = array();
-	$html = preg_replace_callback( '~<(script|style|pre|code)\b[^>]*>.*?</\1\s*>~is', static function ( $match ) use ( &$protected ) {
-		$token = 'LCPROTECTEDTOKEN' . count( $protected ) . 'X';
-		$protected[ $token ] = $match[0];
-		return $token;
-	}, $html );
-	$html = preg_replace_callback( '~>([^<>]+)<~s', static function ( $match ) {
-		return '>' . preg_replace( '/\s*—\s*/u', ', ', str_replace( array( '_', '-' ), ' ', $match[1] ) ) . '<';
-	}, $html );
-	foreach ( $protected as $token => $content ) { $html = str_replace( $token, $content, $html ); }
-	return $html;
-}
-
 /** Ensure the captured header's skip link always lands on a real, focusable content target. */
 function lakecare_snapshot_ensure_content_target( $html ) {
 	$html = preg_replace_callback( '~<[a-z][a-z0-9]*\\b(?=[^>]*\\bid=["\\x27]content["\\x27])[^>]*>~i', static function ( $match ) {
@@ -341,6 +346,9 @@ function lakecare_snapshot_ensure_content_target( $html ) {
 	if ( ! preg_match( '~\\bid=["\\x27]content["\\x27]~i', $html ) ) {
 		$html = preg_replace( '~(?=<div\\b(?=[^>]*id=["\\x27]cfd-app["\\x27]))~i', '<span id="content" tabindex="-1"></span>', $html, 1 );
 	}
+	if ( ! preg_match( '~\\bid=["\\x27]content["\\x27]~i', $html ) ) {
+		$html = '<span id="content" tabindex="-1"></span>' . $html;
+	}
 	return $html;
 }
 
@@ -351,6 +359,7 @@ function lakecare_snapshot_content( $slug ) {
 	if ( false === $html ) { return ''; }
 	$html = lakecare_snapshot_remove_style_blocks( $html );
 	$html = lakecare_snapshot_rewrite_urls( $html );
+	$html = lakecare_snapshot_localize_page_links( $html );
 	$html = lakecare_snapshot_localize_img_srcset( $html );
 	// Keep the About page readable if Elementor's entrance-animation scripts fail to initialize.
 	if ( 'about-us' === $slug ) { $html = preg_replace( '/\\belementor-invisible\\b/', '', $html ); }
@@ -391,23 +400,24 @@ function lakecare_snapshot_content( $slug ) {
 		$html = preg_replace_callback( '~<div\b(?=[^>]*id="cfd-app")[^>]*>\s*</div>~i', static function () use ( $dashboard ) { return $dashboard; }, $html, 1 );
 	}
 	if ( 'carefirst-academy' === $slug ) {
-		$courses = '';
-		if ( lakecare_forms_is_enabled( 'carefirst-academy' ) && shortcode_exists( 'carefirst_courses' ) ) {
-			$courses = trim( do_shortcode( '[carefirst_courses]' ) );
-		}
-		// Never display captured enrollment buttons or prices when the LMS is unavailable:
-		// their course IDs and handlers belong to the source site, not this installation.
-		if ( '' === $courses || '[carefirst_courses]' === $courses ) {
-			$courses = '<div class="lakecare-form-disabled" role="status">Course enrollment is temporarily unavailable. Please contact LakeCare for help.</div>';
-		}
-		$html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', $courses );
+		$html = str_replace( 'href="/academy-courses/"', 'href="' . esc_url( lakecare_academy_catalog_url() ) . '"', $html );
 	}
 	// The plugin adds its own live enrollment root via wp_footer.
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
 	$html = lakecare_forms_integrate_snapshot_markup( $html, $slug );
 	if ( 'student-login' === $slug ) {
+		if ( get_option( 'users_can_register' ) && ! is_user_logged_in() ) {
+			$register = '<p class="lc-student-register">New student? <a href="' . esc_url( wp_registration_url() ) . '">Create an account</a>.</p>';
+			$html = str_replace( '</form>', '</form>' . $register, $html );
+		}
+		$dashboard_page = get_page_by_path( 'student-dashboard', OBJECT, 'page' );
+		$dashboard_url = function_exists( 'carefirst_lms_dashboard_url' ) ? carefirst_lms_dashboard_url() : ( $dashboard_page ? get_permalink( $dashboard_page ) : home_url( '/student-dashboard/' ) );
+		$redirect_url = isset( $_GET['academy'] ) && 'courses' === sanitize_key( wp_unslash( $_GET['academy'] ) ) ? lakecare_academy_catalog_url() : $dashboard_url;
+		$html = preg_replace_callback( '~(<input\s+type="hidden"\s+name="redirect_to"\s+value=")[^"]*(")~i', static function ( $match ) use ( $redirect_url ) {
+			return $match[1] . esc_url( $redirect_url ) . $match[2];
+		}, $html, 1 );
 		$login_url = esc_url( wp_login_url() );
-		$reset_url = esc_url( wp_lostpassword_url( home_url( '/student-dashboard/' ) ) );
+		$reset_url = esc_url( wp_lostpassword_url( $dashboard_url ) );
 		$html = preg_replace_callback( '~<form\\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
 			$tag = preg_replace( '~\\saction="[^"]*"~i', ' action="' . $login_url . '"', $match[0], 1 );
 			return $tag;
@@ -417,7 +427,6 @@ function lakecare_snapshot_content( $slug ) {
 		}, $html, 1 );
 	}
 	$html = lakecare_snapshot_ensure_content_target( $html );
-	$html = lakecare_snapshot_clean_visible_content( $html );
 	return $html;
 }
 
@@ -561,6 +570,8 @@ function lakecare_forms_register_entry_type() {
 	) );
 }
 add_action( 'init', 'lakecare_forms_register_entry_type' );
+
+require_once get_template_directory() . '/inc/academy-portal.php';
 
 // Keep the optional Academy integration separate from the form handlers.
 require_once get_template_directory() . '/inc/carefirst-admin.php';
@@ -742,10 +753,20 @@ function lakecare_forms_ajax_submit() {
 		$data[ $field ] = in_array( $field, array( 'message', 'partnership_goals' ), true ) ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
 	}
 	$email_key = 'care-media' === $key ? 'email' : ( 'contact-us' === $key ? 'email_address' : 'contact_email' );
-	$required = 'care-media' === $key ? array( 'name', 'email', 'message' ) : ( 'contact-us' === $key ? array( 'full_name', 'email_address', 'inquiry_type', 'message' ) : array( 'organization_name', 'contact_name', 'contact_email', 'program_interest', 'partnership_goals' ) );
+	$required = 'care-media' === $key ? array( 'name', 'email', 'message' ) : ( 'contact-us' === $key ? array( 'full_name', 'email_address', 'inquiry_type', 'message' ) : array( 'organization_name', 'contact_name', 'contact_email', 'partnership_track', 'program_interest', 'participant_count', 'implementation_timeline', 'partnership_goals' ) );
 	foreach ( $required as $field ) { if ( '' === trim( $data[ $field ] ) ) { wp_send_json_error( array( 'message' => 'Please complete all required fields.' ), 400 ); } }
 	if ( ! is_email( $data[ $email_key ] ) ) { wp_send_json_error( array( 'message' => 'Please enter a valid email address.' ), 400 ); }
 	if ( 'care-media' === $key && ! in_array( $data['category'], array( 'Media & Press Inquiries', 'Creative Collaborations', 'Production Partnerships', 'Story Submissions', 'General Inquiries' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid inquiry category.' ), 400 ); }
+	if ( 'partnership' === $key ) {
+		$choices = array(
+			'partnership_track' => array( 'Church & Ministry', 'Schools & Colleges', 'Nonprofits & Community Organizations', 'Correctional & Reentry', 'Community Programs', 'Corporate & Business', 'Existing Partner Access Request' ),
+			'participant_count' => array( '1–25 participants', '26–75 participants', '76–150 participants', '151–300 participants', '300+ participants' ),
+			'implementation_timeline' => array( 'Immediate (Within 30 days)', 'Near-term (1–3 months)', 'Mid-term (3–6 months)', 'Exploratory / Planning ahead (6+ months)' ),
+		);
+		foreach ( $choices as $field => $allowed_values ) {
+			if ( ! in_array( $data[ $field ], $allowed_values, true ) ) { wp_send_json_error( array( 'message' => 'Please choose valid partnership options.' ), 400 ); }
+		}
+	}
 	if ( 'contact-us' === $key && ! in_array( $data['inquiry_type'], array( 'Youth Program Enrollment', 'Program Partnership', 'Curriculum and Course Inquiry', 'Request a Workshop', 'Speaking Engagement', 'CareFirst Academy', 'CARE Next Program Inquiry', 'General Inquiry' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid contact topic.' ), 400 ); }
 	set_transient( $rate_key, 1, MINUTE_IN_SECONDS );
 	$data['_form_label'] = $catalog[ $key ]['label'];
@@ -794,8 +815,12 @@ function lakecare_forms_integrate_snapshot_markup( $html, $slug ) {
 	}
 	return preg_replace_callback( $form_pattern, static function ( $match ) use ( $key ) {
 		$form = preg_replace( '/\s+onsubmit="[^"]*"/i', '', $match[0] );
-		$form = preg_replace( '/<form\b/i', '<form data-lakecare-form="' . esc_attr( $key ) . '"', $form, 1 );
+		// Without JavaScript, never fall back to a GET request containing personal data.
+		$form = preg_replace_callback( '/<form\b[^>]*>/i', static function ( $tag ) use ( $key ) {
+			$opening = preg_replace( '/\s+method\s*=\s*(?:"[^"]*"|\x27[^\x27]*\x27|[^\s>]+)/i', '', $tag[0] );
+			return preg_replace( '/<form\b/i', '<form method="post" data-lakecare-form="' . esc_attr( $key ) . '"', $opening, 1 );
+		}, $form, 1 );
 		$trap = '<div class="lakecare-hp" aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave this field empty<input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>';
-		return preg_replace( '~</form>~i', $trap . '</form>', $form, 1 );
+		return preg_replace( '~</form>~i', $trap . '<noscript><p>JavaScript is required to submit this form. Please contact LakeCare for assistance.</p></noscript></form>', $form, 1 );
 	}, $html, 1 );
 }
