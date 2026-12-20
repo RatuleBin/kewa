@@ -1,4 +1,4 @@
-# Session Booking 1.6.1
+# Session Booking 1.6.2
 
 This is the Session Booking plugin shared for the LakeCare site, updated to provide a date-and-time selection workflow and the approved individual-service catalog.
 
@@ -10,7 +10,7 @@ This is the Session Booking plugin shared for the LakeCare site, updated to prov
 - Enforces weekdays server-side, so weekends cannot be booked even if a client alters the calendar UI.
 - Discards stale overlapping slot-load responses and locks each booking date during final availability checks to prevent duplicate/overlapping concurrent reservations.
 - Adds a booking-specific timezone setting and keeps slot lookup, booking records, emails, and reminders in that timezone.
-- Auto-confirms explicitly complimentary bookings only. Paid and unpriced services stay pending because this plugin contains no payment-gateway integration.
+- Auto-confirms explicitly complimentary bookings only; unpriced sessions stay pending. Paid and unpriced services stay pending because this plugin contains no payment-gateway integration.
 - Retains the plugin’s booking database, confirmation email templates, Google Calendar links, and reminder workflow.
 
 The catalog and availability are migrated once when the updated plugin first runs. Back up the site database and current plugin directory before replacing the installed plugin, then confirm the six sessions under **Bookings → Sessions** and the schedule under **Bookings → Settings**.
@@ -21,4 +21,4 @@ This plugin source does not contain Stripe, PayPal, WooCommerce, or another paym
 
 ## Package
 
-Installable archive: `session-booking-1.6.1.zip`. The archive keeps the installed plugin folder name `session-booking-1-FJQCW9NF2vYM29c4` for a replacement install.
+Installable archive: `session-booking-1.6.2.zip`. The archive keeps the installed plugin folder name `session-booking-1-FJQCW9NF2vYM29c4` for a replacement install.

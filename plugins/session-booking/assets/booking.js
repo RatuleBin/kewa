@@ -136,7 +136,7 @@
 			}
 			h += '<div class="ssb-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>';
 			h += '<div class="ssb-msg" role="alert"></div>';
-			h += '<div class="ssb-actions"><button type="submit" class="ssb-btn">Confirm booking</button><button type="button" class="ssb-btn ssb-btn-ghost" data-act="back">Back</button></div></form></div>';
+			h += '<div class="ssb-actions"><button type="submit" class="ssb-btn">Request booking</button><button type="button" class="ssb-btn ssb-btn-ghost" data-act="back">Back</button></div></form></div>';
 			return h;
 		}
 
@@ -190,6 +190,7 @@
 				if (st.step === 3) { st.step = 2; } else if (st.step === 2 && !locked) { st.step = 1; }
 				render({ enter: true }); top();
 			} else if (a === 'again') {
+				bookingPending = false;
 				st.step = locked ? 2 : 1; if (!locked) { st.svc = null; }
 				st.date = st.time = st.slots = null; st.name = st.result = '';
 				render({ enter: true }); top();
@@ -218,8 +219,8 @@
 
 			send('ssb_book', fd).then(function (r) {
 				if (r.success) { st.name = name; st.result = r.data.message; st.step = 4; render({ enter: true }); top(); }
-				else { msg.textContent = (r.data && r.data.message) || 'Something went wrong. Try again.'; bookingPending = false; btn.disabled = false; btn.textContent = 'Confirm booking'; }
-			}).catch(function () { msg.textContent = 'Network error. Check your connection and try again.'; bookingPending = false; btn.disabled = false; btn.textContent = 'Confirm booking'; });
+				else { msg.textContent = (r.data && r.data.message) || 'Something went wrong. Try again.'; bookingPending = false; btn.disabled = false; btn.textContent = 'Request booking'; }
+			}).catch(function () { msg.textContent = 'Network error. Check your connection and try again.'; bookingPending = false; btn.disabled = false; btn.textContent = 'Request booking'; });
 		});
 
 		render();
