@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check shared snapshot structure without needing a WordPress installation."""
 from html.parser import HTMLParser
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import re
 
@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS = ROOT / 'snapshots'
 PAGES = sorted(p for p in SNAPSHOTS.glob('*.html') if not p.name.endswith('-head.html'))
 SLUGS = {p.stem for p in PAGES} | {'academy-courses'}
+IMAGE_PAGE_USAGE = defaultdict(set)
+IMAGE_CSS_USAGE = defaultdict(set)
 
 class Snapshot(HTMLParser):
     def __init__(self):
@@ -35,6 +37,8 @@ for path in PAGES:
     cleaned = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', source, flags=re.I | re.S)
     page = Snapshot()
     page.feed(cleaned)
+    for image in page.images:
+        IMAGE_PAGE_USAGE[image].add(path.stem)
     assert not [id for id, count in page.ids.items() if count > 1], f'{path.name}: duplicate element IDs'
     assert not page.unsafe_blank_links, f'{path.name}: unsafe target=_blank links'
     assert (SNAPSHOTS / (path.stem + '-head.html')).exists(), f'{path.name}: missing head'
@@ -52,6 +56,20 @@ for path in PAGES:
     for src in page.images:
         if src.startswith('{{LAKECARE_THEME}}/assets/'):
             assert (ROOT / src.replace('{{LAKECARE_THEME}}/', '')).is_file(), f'{path.name}: missing image {src}'
+
+# Content imagery must remain page-specific; the shared LakeCare logo is the sole exception.
+for image, pages in IMAGE_PAGE_USAGE.items():
+    if len(pages) > 1:
+        assert '737047E3-C762-437D-8686-34965F934A9F' in image, f'Reused page image {image}: {sorted(pages)}'
+for stylesheet in (ROOT / 'assets/css/snapshots').glob('*.css'):
+    css = stylesheet.read_text(encoding='utf-8')
+    for raw_image in re.findall(r'url\((.*?)\)', css, flags=re.I):
+        image = raw_image.strip().strip(chr(34) + chr(39))
+        if re.search(r'\.(?:jpe?g|png|webp|gif|avif)(?:[?#]|$)', image, flags=re.I):
+            IMAGE_CSS_USAGE[image].add(stylesheet.stem)
+for image, stylesheets in IMAGE_CSS_USAGE.items():
+    if len(stylesheets) > 1:
+        assert '737047E3-C762-437D-8686-34965F934A9F' in image, f'Reused CSS page image {image}: {sorted(stylesheets)}'
 
 advocacy = (SNAPSHOTS / 'care-advocacy.html').read_text(encoding='utf-8')
 assert re.search(r'href="/matters-of-the-heart/#moh-intro-title"[^>]*>\s*Explore Free Course', advocacy), 'Free course link must lead to the course details'
