@@ -103,6 +103,7 @@ for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'lakecare-academy', 
 booking_php = (ROOT / 'plugins/session-booking/session-booking.php').read_text(encoding='utf-8')
 assert 'public static function form_is_enabled()' in booking_php
 assert booking_php.count('if ( ! self::form_is_enabled() )') >= 3, 'Booking frontend and AJAX handlers must honor the backend availability switch'
+assert 'color: #fff !important;' in (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8').split('Booking Now hero headings are white over the dark hero background.')[-1], 'Booking Now hero title and subtitle must be white'
 assert 'function lakecare_forms_smtp_errors' in forms_php and "add_filter( 'pre_wp_mail', 'lakecare_forms_block_mail_if_smtp_invalid'" in forms_php
 assert '$mailer->isSMTP();' in forms_php and '$mailer->SMTPAutoTLS' in forms_php, 'Configured mail must use the selected SMTP transport and encryption mode'
 assert r'str_replace( "\0",' in forms_php and 'smtp_clear_password' in forms_php, 'SMTP password handling must preserve special characters and support clearing'
