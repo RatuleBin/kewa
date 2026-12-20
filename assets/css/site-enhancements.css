@@ -1716,3 +1716,22 @@ body.page-id-4544 .elementor-4544 :is(a, button, input):focus-visible { outline-
 @media (prefers-reduced-motion: reduce) {
 	body.page-id-4544 .elementor-4544 .elementor-login .elementor-button { transition: none; }
 }
+
+/* About Us photos: no colored image backing, outline, rounded frame or shadow. */
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04),
+body.page-id-1669 .elementor-1669 .lc-about-section-image {
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ outline:0!important;
+}
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04) {
+ padding:0!important;
+}
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04)::before,
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04)::after {
+ background:none!important;
+ border:0!important;
+ box-shadow:none!important;
+}
