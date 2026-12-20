@@ -1940,3 +1940,22 @@ body.page-care-law-school .lc-law-back { margin: 30px 0 0; color: #58696b; text-
 body.page-care-law-school .lc-law-back a { color: #0b6874; font-weight: 650; text-underline-offset: 3px; }
 @media (max-width: 760px) { body.page-care-law-school .lc-law-page { padding: 22px 14px 48px; } body.page-care-law-school .lc-law-hero { grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 34px 24px; } body.page-care-law-school .lc-law-hero-art { width: min(76vw, 290px); } body.page-care-law-school .lc-law-intro { grid-template-columns: 1fr; gap: 20px; padding: 54px 8px; } body.page-care-law-school .lc-law-values { grid-template-columns: 1fr; } body.page-care-law-school .lc-law-values article { padding: 24px; } body.page-care-law-school .lc-law-cta { align-items: flex-start; flex-direction: column; margin-top: 36px; } }
 @media (prefers-reduced-motion: reduce) { body.page-care-law-school .lc-law-button { transition: none; } }
+
+/* About Us photos: no colored image backing, outline, rounded frame or shadow. */
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04),
+body.page-id-1669 .elementor-1669 .lc-about-section-image {
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ outline:0!important;
+}
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04) {
+ padding:0!important;
+}
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04)::before,
+body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04)::after {
+ background:none!important;
+ border:0!important;
+ box-shadow:none!important;
+}
