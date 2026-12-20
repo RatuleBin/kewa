@@ -1620,3 +1620,99 @@ body.page-id-26 .ssb-app .ssb-svc-side { min-width: 0; }
 body.page-id-26 .elementor-26 :is(.elementor-element-72e8aef, .elementor-element-b5ff7e5) .elementor-heading-title {
 	color: #fff !important;
 }
+
+/* Student login: clear, responsive portal card with accessible control states. */
+body.page-id-4544 .elementor-4544 {
+	min-height: 500px;
+	padding: clamp(28px, 6vw, 72px) 18px;
+	background: radial-gradient(ellipse at 50% 0%, #e7f2ef 0, #f4f8f7 48%, #fff 100%);
+}
+body.page-id-4544 .elementor-4544 .elementor-element-93fd173 {
+	box-sizing: border-box;
+	width: min(100%, 500px);
+	max-width: 500px;
+	margin: 0 auto;
+	padding: clamp(26px, 5vw, 46px);
+	border: 1px solid #dce8e5;
+	border-radius: 22px;
+	background: #fff;
+	box-shadow: 0 22px 60px rgba(22, 67, 66, .12);
+	text-align: left;
+}
+body.page-id-4544 .elementor-4544 .lc-login-eyebrow {
+	margin: 0 0 10px;
+	color: #137a87;
+	font-size: .76rem;
+	font-weight: 750;
+	letter-spacing: .14em;
+	text-align: center;
+}
+body.page-id-4544 .elementor-4544 .elementor-element-b220117 .elementor-heading-title {
+	margin: 0 0 10px;
+	color: #203236;
+	font-family: var(--lakecare-type-heading-family, Georgia, serif) !important;
+	font-size: clamp(1.8rem, 4vw, 2.2rem) !important;
+	line-height: 1.15 !important;
+	text-align: center;
+}
+body.page-id-4544 .elementor-4544 .elementor-element-651e43f p {
+	max-width: 36ch;
+	margin: 0 auto 28px;
+	color: #5a6a6c;
+	line-height: 1.65;
+	text-align: center;
+}
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-form-fields-wrapper { display: grid; gap: 16px; }
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-field-label {
+	display: block;
+	margin: 0 0 7px;
+	color: #263a3d;
+	font-size: .91rem;
+	font-weight: 650;
+}
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-field-textual {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 50px;
+	padding: 12px 14px;
+	border: 1px solid #cbdad7;
+	border-radius: 9px;
+	background: #fbfdfc;
+	color: #1f3033;
+	font: inherit;
+}
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-field-textual:focus-visible {
+	border-color: #137a87;
+	outline: 3px solid rgba(19, 122, 135, .2);
+	outline-offset: 1px;
+}
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-remember-me label {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	color: #526265;
+	font-size: .9rem;
+}
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-remember-me input { width: 17px; height: 17px; margin: 0; accent-color: #137a87; }
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-button {
+	min-height: 50px;
+	border: 0;
+	border-radius: 9px;
+	background: #137a87;
+	color: #fff;
+	font-weight: 700;
+	transition: background-color .18s ease, transform .18s ease;
+}
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-button:hover { background: #0b535c; transform: translateY(-1px); }
+body.page-id-4544 .elementor-4544 .elementor-login a,
+body.page-id-4544 .elementor-4544 .elementor-element-9be6c89 a { color: #0b6874; text-underline-offset: 3px; }
+body.page-id-4544 .elementor-4544 .elementor-login .elementor-lost-password { display: inline-block; margin-top: 3px; font-weight: 650; }
+body.page-id-4544 .elementor-4544 .elementor-element-9be6c89 p { margin: 22px 0 0; color: #5a6a6c; font-size: .9rem; text-align: center; }
+body.page-id-4544 .elementor-4544 :is(a, button, input):focus-visible { outline-offset: 3px; }
+@media (max-width: 520px) {
+	body.page-id-4544 .elementor-4544 { min-height: 0; padding: 24px 12px 40px; }
+	body.page-id-4544 .elementor-4544 .elementor-element-93fd173 { width: 100%; padding: 26px 20px; border-radius: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body.page-id-4544 .elementor-4544 .elementor-login .elementor-button { transition: none; }
+}
