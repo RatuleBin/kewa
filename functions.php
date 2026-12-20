@@ -572,6 +572,7 @@ function lakecare_forms_register_entry_type() {
 add_action( 'init', 'lakecare_forms_register_entry_type' );
 
 require_once get_template_directory() . '/inc/academy-portal.php';
+require_once get_template_directory() . '/inc/session-booking-setup.php';
 
 // Keep the optional Academy integration separate from the form handlers.
 require_once get_template_directory() . '/inc/carefirst-admin.php';

@@ -1412,3 +1412,48 @@ body.page-id-26 .ssb-app .ssb-btn { min-height: 44px; padding: 10px 14px; font-s
 	body.page-id-26 .ssb-app { width: min(100% - 28px, 628px); padding: 22px 18px; }
 	body.page-id-26 .ssb-app .ssb-svc { gap: 12px; }
 }
+
+/* CARE Media: retain the supplied warm editorial palette and controls while
+   keeping the site's shared typography scale and font families. */
+body .care-media-wrapper {
+	--cm-bg: #FAF7F2;
+	--cm-surface: #FFFFFF;
+	--cm-surface-warm: #F2ECE2;
+	--cm-charcoal: #1C2124;
+	--cm-ink: #333B40;
+	--cm-muted: #636D73;
+	--cm-earth: #7A6855;
+	--cm-border: #E3DDD2;
+	--cm-accent: #137A87;
+	--cm-accent-dark: #0B535C;
+	--cm-accent-soft: rgba(19, 122, 135, .09);
+}
+body .care-media-wrapper :is(.cm-tagline, .cm-prod-logline) {
+	font-family: var(--lakecare-font-heading) !important;
+	color: var(--cm-earth) !important;
+}
+body .care-media-wrapper :is(.cm-intro-copy p, .cm-production-body p) { color: var(--cm-ink) !important; }
+body .care-media-wrapper :is(.cm-section-head p, .cm-future-card p, .cm-inquiry-box > p) { color: var(--cm-muted) !important; }
+body .care-media-wrapper .cm-production-body .cm-prod-logline { color: var(--cm-earth) !important; }
+body .care-media-wrapper :is(.cm-btn-primary, .cm-btn-secondary) {
+	min-height: 0 !important;
+	border-radius: 8px !important;
+	box-shadow: none !important;
+}
+body .care-media-wrapper .cm-btn-primary {
+	padding: 12px 22px !important;
+	border: 1px solid var(--cm-accent) !important;
+	background: var(--cm-accent) !important;
+	color: #fff !important;
+}
+body .care-media-wrapper .cm-btn-secondary {
+	padding: 11px 18px !important;
+	border: 1px solid rgba(19, 122, 135, .28) !important;
+	background: var(--cm-accent-soft) !important;
+	color: var(--cm-accent-dark) !important;
+}
+body .care-media-wrapper .cm-btn-primary:is(:hover, :focus-visible) { background: var(--cm-accent-dark) !important; border-color: var(--cm-accent-dark) !important; }
+body .care-media-wrapper .cm-btn-secondary:is(:hover, :focus-visible) { background: rgba(19, 122, 135, .16) !important; border-color: var(--cm-accent) !important; }
+body .care-media-wrapper .cm-form-control { border: 1px solid #CFC8BC !important; border-radius: 8px !important; }
+body .care-media-wrapper .cm-form-control:focus { border-color: var(--cm-accent) !important; outline: 2px solid var(--cm-accent) !important; outline-offset: 2px; }
+body .care-media-wrapper .cm-form-status.is-visible { display: block !important; }
