@@ -2293,3 +2293,33 @@ body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-
  body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-9f03e23 > .elementor-element-80e311d { margin-top: 26px !important; }
  body.page-id-1669 .elementor-1669 .elementor-element-e379ddb .elementor-element-9f03e23 > .elementor-element-1c6c038 { margin-top: 24px !important; }
 }
+
+/* About Us: remove stacked Elementor minimum heights and excess section gutters. */
+body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b {
+ min-height: 0 !important;
+ padding: clamp(56px, 5vw, 76px) 24px !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-6b48f85 {
+ min-height: 0 !important;
+ --min-height: 0px;
+ padding: 0 !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-6b48f85 > .e-con-inner { min-height: 0 !important; }
+body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb, .elementor-element-f0895ac, .elementor-element-b2b9d90) {
+ padding-top: clamp(56px, 5vw, 76px) !important;
+ padding-bottom: clamp(56px, 5vw, 76px) !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-f0895ac .elementor-element-6af7ac4 {
+ padding: clamp(32px, 4vw, 52px) !important;
+}
+body.page-id-1669 .elementor-1669 .elementor-element-f0895ac .elementor-element-428c20a p:last-child,
+body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b .elementor-element-fbc7e6e p:last-child {
+ margin-bottom: 0 !important;
+}
+@media (max-width: 767px) {
+ body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b { padding: 48px 24px !important; }
+ body.page-id-1669 .elementor-1669 :is(.elementor-element-e379ddb, .elementor-element-f0895ac, .elementor-element-b2b9d90) {
+  padding-top: 44px !important; padding-bottom: 44px !important;
+ }
+ body.page-id-1669 .elementor-1669 .elementor-element-f0895ac .elementor-element-6af7ac4 { padding: 30px 24px !important; }
+}
