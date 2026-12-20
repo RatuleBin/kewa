@@ -146,6 +146,9 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	$assets = lakecare_snapshot_asset_origin();
 	$theme_uri = get_template_directory_uri();
 	$content = str_replace( '{{LAKECARE_THEME}}', $theme_uri, $content );
+	// The theme bundles its brand fonts; avoid duplicate Google Fonts requests from snapshots.
+	$content = preg_replace( '~<link\b[^>]*\bhref=["\x27]https://fonts\.(?:googleapis|gstatic)\.com/[^"\x27]*["\x27][^>]*>~i', '', $content );
+	$content = preg_replace( '~<link\b[^>]*\bhref=["\x27]https://fonts\.(?:googleapis|gstatic)\.com["\x27][^>]*>~i', '', $content );
 	// Keep the Elementskit glyph font available locally with the theme's bundled CSS.
 	$content = str_replace(
 		'{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=4.1.0',
@@ -205,12 +208,26 @@ function lakecare_snapshot_remove_style_blocks( $html ) {
 
 function lakecare_snapshot_enqueue_inline_css() {
 	$slug = lakecare_snapshot_slug();
+	$fonts = get_template_directory() . '/assets/css/fonts/lakecare-fonts.css';
+	if ( is_readable( $fonts ) ) { wp_enqueue_style( 'lakecare-local-fonts', get_template_directory_uri() . '/assets/css/fonts/lakecare-fonts.css', array(), md5_file( $fonts ) ); }
 	$css = get_template_directory() . '/assets/css/snapshots/' . $slug . '.css';
 	if ( isset( lakecare_snapshot_pages()[ $slug ] ) && is_readable( $css ) ) {
 		wp_enqueue_style( 'lakecare-snapshot-inline-' . $slug, get_template_directory_uri() . '/assets/css/snapshots/' . $slug . '.css', array(), md5_file( $css ) );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_inline_css', 5 );
+
+/** Progressive scroll animation for snapshot pages; never hide content if JavaScript fails. */
+function lakecare_enqueue_scroll_reveal() {
+	if ( lakecare_uses_academy_dashboard() || ! isset( lakecare_snapshot_pages()[ lakecare_snapshot_slug() ] ) ) { return; }
+	$dir = get_template_directory();
+	$uri = get_template_directory_uri();
+	$css = $dir . '/assets/css/scroll-reveal.css';
+	$js = $dir . '/assets/js/scroll-reveal.js';
+	if ( is_readable( $css ) ) { wp_enqueue_style( 'lakecare-scroll-reveal', $uri . '/assets/css/scroll-reveal.css', array(), md5_file( $css ) ); }
+	if ( is_readable( $js ) ) { wp_enqueue_script( 'lakecare-scroll-reveal', $uri . '/assets/js/scroll-reveal.js', array(), md5_file( $js ), true ); }
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_scroll_reveal', 20 );
 
 /** Let the companion LMS own its full-screen dashboard and styles. */
 function lakecare_uses_academy_dashboard() {
@@ -391,6 +408,14 @@ function lakecare_password_reset_page_url( $redirect_to = '' ) {
 	return $url;
 }
 
+/** Do not cache pages containing the reset nonce or status message. */
+function lakecare_password_reset_nocache() {
+	if ( 'student-password-reset' !== lakecare_snapshot_slug() ) { return; }
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
+	nocache_headers();
+}
+add_action( 'template_redirect', 'lakecare_password_reset_nocache', 1 );
+
 /** Build the anonymous password-reset form while keeping personal data out of URLs. */
 function lakecare_password_reset_form_markup() {
 	$redirect_to = home_url( '/student-dashboard/' );
@@ -399,14 +424,15 @@ function lakecare_password_reset_form_markup() {
 		if ( function_exists( 'wp_validate_redirect' ) ) { $redirect_to = wp_validate_redirect( $candidate, $redirect_to ); }
 	}
 	$sent = isset( $_GET['sent'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['sent'] ) );
+	$expired = isset( $_GET['reset_error'] ) && 'expired' === sanitize_key( wp_unslash( $_GET['reset_error'] ) );
 	$nonce = wp_nonce_field( 'lakecare_password_reset', 'lakecare_reset_nonce', false, false );
-	$status = $sent ? '<p class="lc-reset-status" role="status">If an account matches that username or email address, we’ll send password-reset instructions shortly. Please check your inbox and spam folder.</p>' : '';
+	$status = $expired ? '<p class="lc-reset-status lc-reset-status-error" role="alert">Your session expired. Please enter your details and try again.</p>' : ( $sent ? '<p class="lc-reset-status" role="status">If an account matches that username or email address, we’ll send password-reset instructions shortly. Please check your inbox and spam folder.</p>' : '' );
 	return $status . '<form class="lc-reset-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . $nonce
 		. '<input type="hidden" name="action" value="lakecare_password_reset_request">'
 		. '<input type="hidden" name="redirect_to" value="' . esc_attr( $redirect_to ) . '">'
 		. '<div class="lc-reset-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>'
 		. '<label class="lc-reset-label" for="lc-reset-identifier">Username or email address</label>'
-		. '<input class="lc-reset-input" id="lc-reset-identifier" name="user_login" type="text" autocomplete="username" required maxlength="190">'
+		. '<input class="lc-reset-input" id="lc-reset-identifier" name="user_login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="lc-reset-intro" required maxlength="190">'
 		. '<button class="lc-reset-submit" type="submit">Email me a reset link</button></form>';
 }
 
@@ -419,6 +445,10 @@ function lakecare_password_reset_request() {
 	}
 	$return_url = add_query_arg( array( 'sent' => '1', 'redirect_to' => $redirect_to ), lakecare_password_reset_page_url() );
 	$valid_nonce = isset( $_POST['lakecare_reset_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['lakecare_reset_nonce'] ) ), 'lakecare_password_reset' );
+	if ( ! $valid_nonce ) {
+		wp_safe_redirect( add_query_arg( array( 'reset_error' => 'expired', 'redirect_to' => $redirect_to ), lakecare_password_reset_page_url() ) );
+		exit;
+	}
 	if ( $valid_nonce && empty( $_POST['company_website'] ) ) {
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
 		$rate_key = 'lc_reset_rate_' . substr( wp_hash( $ip ), 0, 24 );
@@ -433,7 +463,7 @@ function lakecare_password_reset_request() {
 					$reset_url = network_site_url( 'wp-login.php', 'login' );
 					$reset_url = add_query_arg( array( 'action' => 'rp', 'key' => $key, 'login' => $user->user_login, 'redirect_to' => $redirect_to ), $reset_url );
 					$subject = sprintf( __( '[%s] Password Reset', 'default' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
-					$message = sprintf( __( 'A password reset was requested for this account: %s\n\nTo choose a new password, use this one-time link:\n\n%s\n\nIf you did not request this, you can safely ignore this email.', 'default' ), $user->user_login, $reset_url );
+					$message = sprintf( __( "A password reset was requested for this account: %s\n\nTo choose a new password, use this one-time link:\n\n%s\n\nIf you did not request this, you can safely ignore this email.", 'default' ), $user->user_login, $reset_url );
 					if ( ! wp_mail( $user->user_email, $subject, $message ) ) { error_log( '[LakeCare] Password reset email could not be sent.' ); }
 				}
 			}

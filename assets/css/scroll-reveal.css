@@ -1,0 +1,10 @@
+/* No content is hidden while waiting for the observer or JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .lakecare-scroll-reveal {
+    animation: lakecare-scroll-arrive 480ms ease-out;
+  }
+  @keyframes lakecare-scroll-arrive {
+    from { opacity: .97; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
