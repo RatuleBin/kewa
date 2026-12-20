@@ -1856,3 +1856,38 @@ body.page-student-password-reset :is(a, button, input):focus-visible { outline-o
 @media (prefers-reduced-motion: reduce) {
 	body.page-student-password-reset .lc-reset-submit { transition: none; }
 }
+
+/* CARE Law School route: restored as a clear, in-development initiative page. */
+body.page-care-law-school .elementor-care-law-school { color: #203236; }
+body.page-care-law-school .lc-law-page { box-sizing: border-box; width: min(100%, 1440px); margin: 0 auto; padding: 36px clamp(20px, 5vw, 72px) 72px; }
+body.page-care-law-school .lc-law-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: center; gap: 38px; min-height: 430px; padding: clamp(32px, 6vw, 76px); overflow: hidden; border-radius: 26px; background: linear-gradient(120deg, #eff7f4, #e3f0ed 62%, #d8e9e5); }
+body.page-care-law-school .lc-law-hero-inner { position: relative; z-index: 1; max-width: 650px; }
+body.page-care-law-school .lc-law-eyebrow, body.page-care-law-school .lc-law-kicker { margin: 0 0 14px; color: #137a87; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+body.page-care-law-school #lc-law-title { margin: 0 0 20px; color: #15383d; font-family: var(--lakecare-type-heading-family, Georgia, serif) !important; font-size: clamp(2.7rem, 6vw, 5.1rem) !important; line-height: 1.04 !important; }
+body.page-care-law-school .lc-law-lead { max-width: 58ch; margin: 0 0 20px; color: #435b5d; font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.7; }
+body.page-care-law-school .lc-law-status { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 26px; color: #5b6260; font-size: .9rem; font-weight: 650; }
+body.page-care-law-school .lc-law-status span { width: 9px; height: 9px; border-radius: 50%; background: #cb9340; box-shadow: 0 0 0 4px rgba(203,147,64,.16); }
+body.page-care-law-school .lc-law-button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 0 22px; border-radius: 999px; background: #137a87; color: #fff !important; font-weight: 700; text-decoration: none !important; transition: background .18s ease, transform .18s ease; }
+body.page-care-law-school .lc-law-button:hover { transform: translateY(-2px); background: #0b535c; }
+body.page-care-law-school .lc-law-hero-art { position: relative; display: grid; place-items: center; width: min(100%, 380px); aspect-ratio: 1; justify-self: center; }
+body.page-care-law-school .lc-law-orbit { position: absolute; inset: 8%; border: 1px solid rgba(19,122,135,.22); border-radius: 50%; transform: rotate(-28deg) scaleY(.76); }
+body.page-care-law-school .lc-law-orbit-two { inset: 18%; transform: rotate(38deg) scaleY(.78); border-color: rgba(11,83,92,.27); }
+body.page-care-law-school .lc-law-art-center { display: grid; place-content: center; width: 48%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.64); box-shadow: 0 18px 44px rgba(22,67,66,.12); text-align: center; }
+body.page-care-law-school .lc-law-art-center span { color: #137a87; font-size: .7rem; font-weight: 800; letter-spacing: .2em; }
+body.page-care-law-school .lc-law-art-center strong { margin-top: 8px; color: #234246; font-family: var(--lakecare-type-heading-family, Georgia, serif); font-size: clamp(1.15rem, 2vw, 1.65rem); line-height: 1.1; }
+body.page-care-law-school .lc-law-intro { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(28px, 7vw, 100px); padding: clamp(62px, 9vw, 110px) clamp(6px, 4vw, 52px); }
+body.page-care-law-school .lc-law-intro h2, body.page-care-law-school .lc-law-cta h2 { margin: 0; color: #203236; font-family: var(--lakecare-type-heading-family, Georgia, serif) !important; font-size: clamp(2rem, 4vw, 3.1rem) !important; line-height: 1.12 !important; }
+body.page-care-law-school .lc-law-intro > div:last-child { max-width: 650px; }
+body.page-care-law-school .lc-law-intro > div:last-child p { margin: 0 0 16px; color: #526366; line-height: 1.8; }
+body.page-care-law-school .lc-law-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+body.page-care-law-school .lc-law-values article { padding: 28px; border: 1px solid #e1ebe8; border-radius: 18px; background: #fff; }
+body.page-care-law-school .lc-law-values article > span { color: #137a87; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+body.page-care-law-school .lc-law-values h3 { margin: 18px 0 10px; color: #203236; font-family: var(--lakecare-type-heading-family, Georgia, serif); font-size: 1.45rem; }
+body.page-care-law-school .lc-law-values p { margin: 0; color: #58696b; line-height: 1.7; }
+body.page-care-law-school .lc-law-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding: clamp(28px, 5vw, 54px); border-radius: 20px; background: #f1f6f5; }
+body.page-care-law-school .lc-law-cta > div { max-width: 620px; }
+body.page-care-law-school .lc-law-cta > div > p:last-child { margin: 14px 0 0; color: #58696b; line-height: 1.65; }
+body.page-care-law-school .lc-law-back { margin: 30px 0 0; color: #58696b; text-align: center; }
+body.page-care-law-school .lc-law-back a { color: #0b6874; font-weight: 650; text-underline-offset: 3px; }
+@media (max-width: 760px) { body.page-care-law-school .lc-law-page { padding: 22px 14px 48px; } body.page-care-law-school .lc-law-hero { grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 34px 24px; } body.page-care-law-school .lc-law-hero-art { width: min(76vw, 290px); } body.page-care-law-school .lc-law-intro { grid-template-columns: 1fr; gap: 20px; padding: 54px 8px; } body.page-care-law-school .lc-law-values { grid-template-columns: 1fr; } body.page-care-law-school .lc-law-values article { padding: 24px; } body.page-care-law-school .lc-law-cta { align-items: flex-start; flex-direction: column; margin-top: 36px; } }
+@media (prefers-reduced-motion: reduce) { body.page-care-law-school .lc-law-button { transition: none; } }
