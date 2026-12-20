@@ -118,6 +118,9 @@ form_js = (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8
 assert "classList.add('lakecare-form-feedback', 'is-visible')" in form_js
 
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
+about_styles = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
+assert 'body.page-id-1669 .elementor-1669 .elementor-invisible { visibility: visible !important' in about_styles, 'About page content must remain visible if entrance-animation scripts fail'
+assert 'content: "WHO WE ARE"' in about_styles and '@media (max-width: 767px)' in about_styles, 'About page refinements need hierarchy and mobile rules'
 assert 'href="/our-team/"' in about, 'About Us team link missing'
 for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
