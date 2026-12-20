@@ -91,6 +91,11 @@ assert 'lc-login-eyebrow' in login_snapshot and 'STUDENT PORTAL' in login_snapsh
 assert 'olive-koala-859332.hostingersite.com' not in login_snapshot, 'Login and password-reset links must stay on the active WordPress site'
 login_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 assert "~<form\\b" in login_php and "~<a\\b" in login_php, 'Login and reset links must be localized with valid regexes'
+reset_page = (SNAPSHOTS / 'student-password-reset.html').read_text(encoding='utf-8')
+for marker in ('Reset your password', 'LAKECARE_PASSWORD_RESET_FORM', '/student-login/'):
+    assert marker in reset_page, f'Password reset page missing {marker}'
+for marker in ('Username or email address', 'get_password_reset_key', 'wp_mail(', 'wp_verify_nonce', 'admin_post_nopriv_lakecare_password_reset_request', 'lc_reset_rate_'):
+    assert marker in login_php, f'Password reset flow missing {marker}'
 
 media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
 for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):
@@ -122,7 +127,8 @@ forms_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 for form_key in ('care-media', 'partnership', 'contact-us', 'booking-now', 'carefirst-academy', 'student-dashboard', 'student-login'):
     assert f"'{form_key}'" in forms_php, f'Form catalog missing {form_key}'
 assert 'function lakecare_forms_admin_destination' in forms_php
-for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'lakecare-academy', 'users.php'):
+assert "add_menu_page( 'LakeCare Admin', 'LakeCare'" in forms_php and 'function lakecare_admin_dashboard()' in forms_php
+for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'ssb-settings', 'ssb-emails', 'lakecare-academy', 'users.php'):
     assert destination in forms_php, f'Backend manager destination missing {destination}'
 booking_php = (ROOT / 'plugins/session-booking/session-booking.php').read_text(encoding='utf-8')
 assert 'public static function form_is_enabled()' in booking_php

@@ -1716,3 +1716,98 @@ body.page-id-4544 .elementor-4544 :is(a, button, input):focus-visible { outline-
 @media (prefers-reduced-motion: reduce) {
 	body.page-id-4544 .elementor-4544 .elementor-login .elementor-button { transition: none; }
 }
+
+/* Branded, mobile-first password recovery experience. */
+body.page-student-password-reset .elementor-password-reset {
+	min-height: 520px;
+	padding: clamp(28px, 6vw, 76px) 18px;
+	background: radial-gradient(ellipse at 50% 0%, #e7f2ef 0, #f4f8f7 48%, #fff 100%);
+}
+body.page-student-password-reset .lc-password-reset-page { box-sizing: border-box; width: 100%; }
+body.page-student-password-reset .lc-password-reset-card {
+	box-sizing: border-box;
+	width: min(100%, 540px);
+	margin: 0 auto;
+	padding: clamp(26px, 5vw, 48px);
+	border: 1px solid #dce8e5;
+	border-radius: 22px;
+	background: #fff;
+	box-shadow: 0 22px 60px rgba(22, 67, 66, .12);
+}
+body.page-student-password-reset .lc-password-reset-eyebrow {
+	margin: 0 0 12px;
+	color: #137a87;
+	font-size: .76rem;
+	font-weight: 750;
+	letter-spacing: .13em;
+	text-align: center;
+	text-transform: uppercase;
+}
+body.page-student-password-reset #lc-password-reset-title {
+	margin: 0 0 14px;
+	color: #203236;
+	font-family: var(--lakecare-type-heading-family, Georgia, serif) !important;
+	font-size: clamp(2rem, 5vw, 2.55rem) !important;
+	line-height: 1.12 !important;
+	text-align: center;
+}
+body.page-student-password-reset .lc-password-reset-intro {
+	max-width: 42ch;
+	margin: 0 auto 26px;
+	color: #58696b;
+	line-height: 1.7;
+	text-align: center;
+}
+body.page-student-password-reset .lc-reset-form { display: grid; gap: 12px; }
+body.page-student-password-reset .lc-reset-label { color: #263a3d; font-size: .92rem; font-weight: 650; }
+body.page-student-password-reset .lc-reset-input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 52px;
+	padding: 12px 14px;
+	border: 1px solid #cbdad7;
+	border-radius: 9px;
+	background: #fbfdfc;
+	color: #1f3033;
+	font: inherit;
+}
+body.page-student-password-reset .lc-reset-input:focus-visible {
+	border-color: #137a87;
+	outline: 3px solid rgba(19, 122, 135, .2);
+	outline-offset: 1px;
+}
+body.page-student-password-reset .lc-reset-submit {
+	min-height: 52px;
+	margin-top: 8px;
+	padding: 12px 18px;
+	border: 0;
+	border-radius: 9px;
+	background: #137a87;
+	color: #fff;
+	font: 700 1rem/1.25 Inter, Arial, sans-serif;
+	cursor: pointer;
+	transition: background-color .18s ease, transform .18s ease;
+}
+body.page-student-password-reset .lc-reset-submit:hover { background: #0b535c; transform: translateY(-1px); }
+body.page-student-password-reset .lc-reset-status {
+	margin: 0 0 22px;
+	padding: 14px 16px;
+	border: 1px solid #b9ddd4;
+	border-radius: 10px;
+	background: #eff8f5;
+	color: #214e45;
+	font-size: .94rem;
+	line-height: 1.55;
+}
+body.page-student-password-reset .lc-password-reset-back,
+body.page-student-password-reset .lc-password-reset-help { margin: 22px 0 0; color: #58696b; font-size: .9rem; text-align: center; }
+body.page-student-password-reset :is(.lc-password-reset-back, .lc-password-reset-help) a { color: #0b6874; font-weight: 650; text-underline-offset: 3px; }
+body.page-student-password-reset .lc-reset-trap { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+body.page-student-password-reset :is(a, button, input):focus-visible { outline-offset: 3px; }
+@media (max-width: 520px) {
+	body.page-student-password-reset .elementor-password-reset { min-height: 0; padding: 24px 12px 40px; }
+	body.page-student-password-reset .lc-password-reset-card { padding: 26px 20px; border-radius: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body.page-student-password-reset .lc-reset-submit { transition: none; }
+}
