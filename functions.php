@@ -609,13 +609,39 @@ function lakecare_forms_register_setting() {
 add_action( 'admin_init', 'lakecare_forms_register_setting' );
 
 /** Configure the WordPress mailer using the site-owned SMTP settings, when enabled. */
+function lakecare_forms_smtp_errors( $settings = null ) {
+	$settings = is_array( $settings ) ? $settings : lakecare_forms_get_settings();
+	$errors = array();
+	if ( empty( $settings['smtp_enabled'] ) ) { return $errors; }
+	if ( '' === trim( $settings['smtp_host'] ) ) { $errors[] = 'SMTP host is required.'; }
+	if ( (int) $settings['smtp_port'] < 1 || (int) $settings['smtp_port'] > 65535 ) { $errors[] = 'SMTP port must be between 1 and 65535.'; }
+	if ( ! in_array( $settings['smtp_encryption'], array( 'tls', 'ssl', 'none' ), true ) ) { $errors[] = 'Choose TLS, SSL, or no encryption.'; }
+	if ( ! is_email( $settings['sender_email'] ) ) { $errors[] = 'A valid sender email address is required.'; }
+	if ( ! empty( $settings['smtp_auth'] ) && ( '' === $settings['smtp_username'] || '' === $settings['smtp_password'] ) ) { $errors[] = 'SMTP authentication requires both a username and password.'; }
+	return $errors;
+}
+
+/** Do not silently fall back to unauthenticated PHP mail when SMTP was explicitly enabled. */
+function lakecare_forms_block_mail_if_smtp_invalid( $pre, $atts ) {
+	$settings = lakecare_forms_get_settings();
+	$errors = lakecare_forms_smtp_errors( $settings );
+	if ( $errors ) {
+		error_log( '[LakeCare Forms] SMTP is enabled but not configured: ' . implode( ' ', $errors ) );
+		return false;
+	}
+	return $pre;
+}
+add_filter( 'pre_wp_mail', 'lakecare_forms_block_mail_if_smtp_invalid', 10, 2 );
+
+/** Configure WordPress's PHPMailer instance for the site-owned SMTP transport. */
 function lakecare_forms_configure_smtp( $mailer ) {
 	$settings = lakecare_forms_get_settings();
-	if ( empty( $settings['smtp_enabled'] ) || '' === $settings['smtp_host'] ) { return; }
+	if ( empty( $settings['smtp_enabled'] ) || lakecare_forms_smtp_errors( $settings ) ) { return; }
 	$mailer->isSMTP();
 	$mailer->Host = $settings['smtp_host'];
-	$mailer->Port = $settings['smtp_port'] ? $settings['smtp_port'] : 587;
+	$mailer->Port = (int) $settings['smtp_port'];
 	$mailer->SMTPAuth = ! empty( $settings['smtp_auth'] );
+	$mailer->SMTPAutoTLS = 'tls' === $settings['smtp_encryption'];
 	if ( $mailer->SMTPAuth ) {
 		$mailer->Username = $settings['smtp_username'];
 		$mailer->Password = $settings['smtp_password'];
@@ -657,7 +683,9 @@ function lakecare_forms_sanitize_settings( $input ) {
 	$message = isset( $input['success_message'] ) && is_string( $input['success_message'] ) ? sanitize_text_field( $input['success_message'] ) : '';
 	$confirmation = isset( $input['confirmation_message'] ) && is_string( $input['confirmation_message'] ) ? sanitize_textarea_field( $input['confirmation_message'] ) : '';
 	$encryption = isset( $input['smtp_encryption'] ) && in_array( $input['smtp_encryption'], array( 'tls', 'ssl', 'none' ), true ) ? $input['smtp_encryption'] : 'tls';
-	$password = isset( $input['smtp_password'] ) && is_string( $input['smtp_password'] ) && '' !== $input['smtp_password'] ? sanitize_text_field( $input['smtp_password'] ) : ( isset( $current['smtp_password'] ) ? $current['smtp_password'] : '' );
+	// SMTP passwords are credentials, not display text: preserve punctuation exactly.
+	// A blank password field keeps the saved secret unless the explicit clear box is checked.
+	$password = ! empty( $input['smtp_clear_password'] ) ? '' : ( isset( $input['smtp_password'] ) && is_string( $input['smtp_password'] ) && '' !== $input['smtp_password'] ? str_replace( "\0", '', $input['smtp_password'] ) : ( isset( $current['smtp_password'] ) ? (string) $current['smtp_password'] : '' ) );
 	return array(
 		'recipient' => $recipient ? $recipient : sanitize_email( get_option( 'admin_email' ) ),
 		'sender_name' => isset( $input['sender_name'] ) ? sanitize_text_field( $input['sender_name'] ) : get_bloginfo( 'name' ),
@@ -683,7 +711,14 @@ function lakecare_forms_settings_page() {
 	$catalog = lakecare_forms_catalog();
 	?>
 	<div class="wrap"><h1>LakeCare Forms</h1>
-	<?php if ( isset( $_GET['lakecare_mail_test'] ) ) : ?><div class="notice <?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'Test email sent to the configured notification inbox. Check inbox and spam folders.' : ( 'smtp_missing' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'SMTP is enabled but the SMTP host is blank. Add the authorized mail host before testing.' : 'Test email could not be sent. Check the SMTP host, port, encryption, credentials, and WordPress mail log.' ); ?></p></div><?php endif; ?>
+	<?php if ( isset( $_GET['lakecare_mail_test'] ) ) : $mail_test = sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ); ?>
+		<div class="notice <?php echo 'sent' === $mail_test ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php
+		if ( 'sent' === $mail_test ) { echo 'WordPress accepted the test email for sending. Check the destination inbox and spam folder; this does not guarantee inbox delivery.'; }
+		elseif ( 'smtp_config' === $mail_test ) { echo 'SMTP is enabled but its configuration is incomplete or invalid. Check host, port, sender email, and authentication credentials.'; }
+		elseif ( 'smtp_missing' === $mail_test ) { echo 'SMTP is enabled but the SMTP host is blank. Add the authorized mail host before testing.'; }
+		else { echo 'The test email could not be sent. Check the SMTP host, port, encryption, credentials, recipient, and WordPress mail log.'; }
+		?></p></div>
+	<?php endif; ?>
 	<p>Manage page availability, the LakeCare inbox, notification email, confirmation messages, and SMTP delivery here. Both administrator notifications and submitter receipts use the configured sender and mail transport. All configured inbox submissions are stored in WordPress even if an email is filtered as spam or cannot be delivered. Booking and course workflows remain local WordPress features until their internal submission hooks are available; no external service is called. Student login and reset credentials remain exclusively with WordPress authentication.</p>
 	<?php if ( empty( $settings['smtp_enabled'] ) ) : ?><div class="notice notice-warning"><p><strong>Mail delivery is not authenticated:</strong> SMTP is currently disabled, so WordPress uses the web host’s default mail transport. Configure an authenticated SMTP mailbox below, set the sender address to an address authorized by that provider, and publish the provider’s SPF and DKIM DNS records plus a DMARC policy. This is required for reliable delivery; the theme cannot override recipient spam filtering.</p></div><?php endif; ?>
 	<form method="post" action="options.php">
@@ -698,7 +733,8 @@ function lakecare_forms_settings_page() {
 				<p><input class="regular-text" type="text" name="lakecare_forms_settings[smtp_host]" value="<?php echo esc_attr( $settings['smtp_host'] ); ?>" placeholder="SMTP host" aria-label="SMTP host"> <input type="number" min="1" max="65535" name="lakecare_forms_settings[smtp_port]" value="<?php echo esc_attr( $settings['smtp_port'] ); ?>" aria-label="SMTP port" style="width:100px"></p>
 				<p><select name="lakecare_forms_settings[smtp_encryption]" aria-label="SMTP encryption"><option value="tls" <?php selected( $settings['smtp_encryption'], 'tls' ); ?>>TLS</option><option value="ssl" <?php selected( $settings['smtp_encryption'], 'ssl' ); ?>>SSL</option><option value="none" <?php selected( $settings['smtp_encryption'], 'none' ); ?>>None</option></select> <label><input type="checkbox" name="lakecare_forms_settings[smtp_auth]" value="1" <?php checked( $settings['smtp_auth'] ); ?>> Authentication</label></p>
 				<p><input class="regular-text" type="text" autocomplete="username" name="lakecare_forms_settings[smtp_username]" value="<?php echo esc_attr( $settings['smtp_username'] ); ?>" placeholder="SMTP username" aria-label="SMTP username"> <input class="regular-text" type="password" autocomplete="new-password" name="lakecare_forms_settings[smtp_password]" value="" placeholder="Leave blank to keep saved password" aria-label="SMTP password"></p>
-				<p class="description">Use your authorized mailbox SMTP host (TLS on 587 or SSL on 465) and a sender address on a domain that host permits. SMTP passwords are stored in WordPress options; use a restricted mail account and protect database backups.</p><p class="description"><strong>Spam prevention:</strong> publish the SPF and DKIM records supplied by your mail host in your domain DNS, and add a DMARC policy. A successful test only confirms the server accepted the message; it cannot guarantee inbox placement.</p></td></tr>
+				<p><label><input type="checkbox" name="lakecare_forms_settings[smtp_clear_password]" value="1"> Clear the saved SMTP password</label></p>
+				<p class="description">Use the exact host, port, and security mode supplied by your mail provider (commonly TLS/587 or SSL/465). Use a sender address authorized by that provider. SMTP passwords are stored in WordPress options; use a restricted mail account and protect database backups. Saving a blank password keeps the existing one unless “Clear” is checked.</p><p class="description"><strong>Spam prevention:</strong> publish the SPF and DKIM records supplied by your mail host in your domain DNS, and add a DMARC policy. A successful test only confirms the server accepted the message; it cannot guarantee inbox placement.</p></td></tr>
 		</table>
 		<h2>Form availability by page</h2><p class="description">Use these controls to show or pause each public form workflow. Submission records remain in the workflow’s native manager, linked in the last column. Student sign in remains a protected WordPress authentication flow and is never copied into the LakeCare inbox.</p><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Availability and handling</th><th>Manage submissions</th></tr></thead><tbody>
 		<?php foreach ( $catalog as $key => $form ) : $destination = lakecare_forms_admin_destination( $key ); ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'student-login' === $key ) : ?>WordPress authentication only; never stored in the inbox.<?php else : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> Available</label><p class="description"><?php echo 'theme' === $form['owner'] ? 'Submission saved to the LakeCare inbox with notification and confirmation settings.' : ( ! empty( $form['theme_fallback'] ) ? 'Fallback submissions go to the LakeCare inbox; a complete local form keeps its native handler.' : 'Availability managed here; submission follows the installed local WordPress workflow.' ); ?></p><?php endif; ?></td><td><a href="<?php echo esc_url( $destination[0] ); ?>"><?php echo esc_html( $destination[1] ); ?></a></td></tr><?php endforeach; ?>
@@ -745,8 +781,13 @@ function lakecare_forms_send_test_email() {
 	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Access denied.' ); }
 	check_admin_referer( 'lakecare_forms_test_mail' );
 	$settings = lakecare_forms_get_settings();
-	if ( ! empty( $settings['smtp_enabled'] ) && '' === $settings['smtp_host'] ) {
+	if ( ! empty( $settings['smtp_enabled'] ) && '' === trim( $settings['smtp_host'] ) ) {
 		$url = add_query_arg( 'lakecare_mail_test', 'smtp_missing', admin_url( 'options-general.php?page=lakecare-forms' ) );
+		wp_safe_redirect( $url );
+		exit;
+	}
+	if ( lakecare_forms_smtp_errors( $settings ) || ! is_email( $settings['recipient'] ) ) {
+		$url = add_query_arg( 'lakecare_mail_test', 'smtp_config', admin_url( 'options-general.php?page=lakecare-forms' ) );
 		wp_safe_redirect( $url );
 		exit;
 	}
