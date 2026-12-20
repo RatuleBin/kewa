@@ -144,3 +144,9 @@ button,
 		scroll-behavior: auto !important;
 	}
 }
+
+/* Long titles and user-entered URLs should wrap rather than be clipped on small screens. */
+@media (max-width: 767px) {
+  main :is(h1, h2, h3, h4, h5, h6, p, li) { overflow-wrap: anywhere; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+}
