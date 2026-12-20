@@ -1892,6 +1892,22 @@ body.page-care-law-school .lc-law-back a { color: #0b6874; font-weight: 650; tex
 @media (max-width: 760px) { body.page-care-law-school .lc-law-page { padding: 22px 14px 48px; } body.page-care-law-school .lc-law-hero { grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 34px 24px; } body.page-care-law-school .lc-law-hero-art { width: min(76vw, 290px); } body.page-care-law-school .lc-law-intro { grid-template-columns: 1fr; gap: 20px; padding: 54px 8px; } body.page-care-law-school .lc-law-values { grid-template-columns: 1fr; } body.page-care-law-school .lc-law-values article { padding: 24px; } body.page-care-law-school .lc-law-cta { align-items: flex-start; flex-direction: column; margin-top: 36px; } }
 @media (prefers-reduced-motion: reduce) { body.page-care-law-school .lc-law-button { transition: none; } }
 
+/* Balance whitespace on the CARE Law School page across desktop and mobile. */
+body.page-care-law-school .lc-law-page { padding-top: 24px; padding-bottom: 56px; }
+body.page-care-law-school .lc-law-hero { min-height: 370px; gap: clamp(24px, 4vw, 54px); padding: clamp(36px, 5vw, 64px); }
+body.page-care-law-school .lc-law-hero-art { width: min(100%, 330px); }
+body.page-care-law-school .lc-law-intro { gap: clamp(30px, 5vw, 72px); padding: 68px clamp(4px, 3vw, 36px); }
+body.page-care-law-school .lc-law-values { gap: 16px; }
+body.page-care-law-school .lc-law-values article { padding: clamp(22px, 2.5vw, 30px); }
+body.page-care-law-school .lc-law-cta { gap: 28px; margin-top: 44px; padding: clamp(30px, 4vw, 48px); }
+@media (max-width: 760px) {
+	body.page-care-law-school .lc-law-page { padding: 16px 14px 40px; }
+	body.page-care-law-school .lc-law-hero { gap: 8px; padding: 30px 22px 24px; }
+	body.page-care-law-school .lc-law-hero-art { width: min(70vw, 260px); }
+	body.page-care-law-school .lc-law-intro { gap: 16px; padding: 44px 6px; }
+	body.page-care-law-school .lc-law-cta { gap: 20px; margin-top: 30px; padding: 26px 22px; }
+}
+
 /* About Us photos: no colored image backing, outline, rounded frame or shadow. */
 body.page-id-1669 .elementor-1669 :is(.elementor-element-40dd395,.elementor-element-ae91d04),
 body.page-id-1669 .elementor-1669 .lc-about-section-image {
