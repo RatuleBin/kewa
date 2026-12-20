@@ -60,6 +60,14 @@ for forbidden in ('$39.00', '$49.00', 'No reviews yet', 'data-carefirst-enroll='
 assert 'href="/academy-courses/"' in visible_academy and 'Explore Courses' in visible_academy
 assert 'href="/student-login/"' in visible_academy
 
+media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
+for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):
+    assert marker in media, f'CARE Media missing {marker}'
+assert 'Cinematic editorial direction' not in media, 'CARE Media reference layout has been overridden'
+assert 'cmSubmitInquiry(event)' not in media, 'CARE Media must use the server-backed inquiry form'
+form_js = (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
+assert "classList.add('lakecare-form-feedback', 'is-visible')" in form_js
+
 about = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
 assert 'href="/our-team/"' in about, 'About Us team link missing'
 typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')

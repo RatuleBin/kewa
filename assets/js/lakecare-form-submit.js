@@ -11,8 +11,6 @@
 		function syncButtons() {
 			buttons.forEach(function (button) {
 				var selected = button.getAttribute('data-cm-category') === category.value;
-				button.classList.toggle('cm-btn-primary', selected);
-				button.classList.toggle('cm-btn-secondary', !selected);
 				button.setAttribute('aria-pressed', selected ? 'true' : 'false');
 			});
 		}
@@ -21,6 +19,7 @@
 				category.value = button.getAttribute('data-cm-category');
 				category.dispatchEvent(new Event('change', { bubbles: true }));
 				category.focus({ preventScroll: true });
+				form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 			});
 		});
 		category.addEventListener('change', syncButtons);
@@ -78,7 +77,7 @@
 				status = document.createElement('p');
 				form.appendChild(status);
 			}
-			status.classList.add('lakecare-form-feedback');
+			status.classList.add('lakecare-form-feedback', 'is-visible');
 			status.setAttribute('role', 'status');
 			status.setAttribute('aria-live', 'polite');
 			status.setAttribute('aria-atomic', 'true');

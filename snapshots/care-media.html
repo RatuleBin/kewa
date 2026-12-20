@@ -80,7 +80,7 @@
       --cm-accent: #137A87;
       --cm-accent-dark: #0B535C;
       --cm-accent-soft: rgba(19, 122, 135, 0.09);
-      --cm-font-display: 'Inter', Arial, sans-serif;
+      --cm-font-display: 'Judson', Georgia, serif;
       --cm-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
       font-family: var(--cm-font-sans) !important;
@@ -645,28 +645,6 @@
       }
     }
 
-    /* Cinematic editorial direction: restrained, tactile, and intentionally image-honest. */
-    .care-media-wrapper { background: var(--cm-bg) !important; }
-    .cm-hero {
-      max-width: 1080px !important; text-align: left !important;
-      padding: clamp(52px, 8vw, 104px) clamp(28px, 6vw, 76px) !important;
-      margin: 0 auto 76px !important; border: 0 !important;
-      background: var(--cm-charcoal) !important; color: var(--cm-bg) !important;
-      position: relative; overflow: hidden;
-    }
-    .cm-hero:after { content: ''; position: absolute; width: 280px; height: 280px; right: -90px; bottom: -150px; border: 1px solid rgba(250,247,242,.16); border-radius: 50%; box-shadow: 0 0 0 34px rgba(250,247,242,.035), 0 0 0 68px rgba(250,247,242,.025); pointer-events:none; }
-    .cm-hero h1, .cm-hero p { color: var(--cm-bg) !important; }
-    .cm-hero h1 { max-width: 760px; font-size: clamp(3rem, 7vw, 6rem) !important; line-height: .98 !important; letter-spacing: -.055em !important; }
-    .cm-hero p { max-width: 620px !important; color: rgba(250,247,242,.76) !important; }
-    .cm-eyebrow { color: #9CC8C6 !important; }
-    .cm-production-feature { border-radius: 2px !important; border: 0 !important; border-top: 1px solid var(--cm-border) !important; border-bottom: 1px solid var(--cm-border) !important; box-shadow: none !important; background: transparent !important; }
-    .cm-editorial-frame { min-height: 330px; background-color: #e9e1d5 !important; }
-    .cm-editorial-frame:not(.has-photo) { background-image: linear-gradient(145deg, rgba(28,33,36,.08), transparent 52%), repeating-linear-gradient(0deg, transparent 0 39px, rgba(28,33,36,.035) 40px 41px) !important; }
-    .cm-production-body { padding: clamp(30px, 5vw, 64px) !important; }
-    .cm-future-section { border-radius: 2px !important; background: #eee8de !important; }
-    .cm-future-card { border-radius: 2px !important; box-shadow: none !important; }
-    .cm-inquiry-box { border-radius: 2px !important; box-shadow: none !important; border-top-width: 1px !important; text-align: left !important; }
-    @media (max-width: 767px) { .cm-hero { margin-left: -20px !important; margin-right: -20px !important; } .cm-editorial-frame { min-height: 230px; } }
   </style>
 
   <div class="care-media-container">
@@ -685,7 +663,7 @@
           CARE Media creates authentic stories and meaningful conversations that explore the experiences, decisions and circumstances that shape people’s lives. Our original productions invite audiences to reflect on the stories behind outcomes and consider the impact of personal growth, awareness and intentional choices.
         </p>
         <p>
-          As the documentary and storytelling division of LakeCare, we create space for individuals and communities to share their journeys in their own voices, deepening understanding, amplifying perspectives, and bringing visibility to stories that deserve to be heard.
+          As the documentary and storytelling division of LakeCare, we create space for individuals and communities to share their journeys in their own voices—deepening understanding, amplifying perspectives, and bringing visibility to stories that deserve to be heard.
         </p>
       </div>
     </header>
@@ -729,7 +707,7 @@
           <h3>HOW I GOT HERE</h3>
           <p class="cm-prod-logline">Every outcome has a story.</p>
           <p>
-            Our first production priority, How I Got Here explores the real stories behind life outcomes through individual storytelling, examining the circumstances, relationships, decisions, and life experiences that shape people’s journeys.
+            Our first production priority, How I Got Here explores the real stories behind life outcomes through individual storytelling—examining the circumstances, relationships, decisions, and life experiences that shape people’s journeys.
           </p>
           <p>
             The series invites audiences to reflect on how personal growth, awareness, and intentional choices intersect with lived experience, deepening understanding for individuals and communities whose journeys are often misunderstood or overlooked.
@@ -833,7 +811,7 @@
       </div>
 
       <!-- Direct Website Inquiry Form -->
-      <form id="cmInquiryForm" class="cm-inline-form" onsubmit="cmSubmitInquiry(event)" data-endpoint="">
+      <form id="cmInquiryForm" class="cm-inline-form">
         <div class="cm-form-row">
           <div class="cm-form-group">
             <label for="cmName">Your Name</label>
