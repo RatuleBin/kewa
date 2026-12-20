@@ -1717,6 +1717,19 @@ body.page-id-4544 .elementor-4544 :is(a, button, input):focus-visible { outline-
 	body.page-id-4544 .elementor-4544 .elementor-login .elementor-button { transition: none; }
 }
 
+/* Keep image assets clean: no theme/plugin panel, border, or shadow on the image itself. */
+body img {
+	border: 0 !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+body .elementor-widget-image,
+body .elementor-widget-image > .elementor-widget-container {
+	border: 0 !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
 /* Branded, mobile-first password recovery experience. */
 body.page-student-password-reset .elementor-password-reset {
 	min-height: 520px;
