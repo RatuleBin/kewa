@@ -329,6 +329,16 @@ function lakecare_enqueue_home_hero_controller() {
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_home_hero_controller', 100 );
 
+/** Keep dynamically rendered booking service names consistent with page copy. */
+function lakecare_enqueue_booking_display_names() {
+	if ( 'booking-now' !== lakecare_snapshot_slug() ) { return; }
+	$file = get_template_directory() . '/assets/js/booking-display-names.js';
+	if ( is_readable( $file ) ) {
+		wp_enqueue_script( 'lakecare-booking-display-names', get_template_directory_uri() . '/assets/js/booking-display-names.js', array(), (string) filemtime( $file ), true );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_booking_display_names', 110 );
+
 /** Replace a matching root DIV, including nested DIVs, with fresh shortcode output. */
 function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
 	$tags = array();
