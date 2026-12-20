@@ -1457,3 +1457,33 @@ body .care-media-wrapper .cm-btn-secondary:is(:hover, :focus-visible) { backgrou
 body .care-media-wrapper .cm-form-control { border: 1px solid #CFC8BC !important; border-radius: 8px !important; }
 body .care-media-wrapper .cm-form-control:focus { border-color: var(--cm-accent) !important; outline: 2px solid var(--cm-accent) !important; outline-offset: 2px; }
 body .care-media-wrapper .cm-form-status.is-visible { display: block !important; }
+
+/* This page's supplied editorial widget has its own typography, rather than
+   the shared site scale. Scope the exception to its content, not the header. */
+body:not(#lakecare-type-override) .care-media-wrapper .cm-hero h1 {
+	font-size: clamp(3.1rem, 5.8vw, 4.5rem) !important;
+	line-height: 1.08 !important;
+	letter-spacing: -.02em !important;
+}
+body:not(#lakecare-type-override) .care-media-wrapper .cm-section-head h2 {
+	font-size: clamp(2rem, 3.5vw, 2.6rem) !important;
+	line-height: 1.18 !important;
+}
+body:not(#lakecare-type-override) .care-media-wrapper .cm-production-body h3 {
+	font-size: clamp(1.85rem, 3vw, 2.3rem) !important;
+	line-height: 1.15 !important;
+}
+body:not(#lakecare-type-override) .care-media-wrapper .cm-future-card h3 { font-size: 1.25rem !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-inquiry-box h2 { font-size: clamp(1.9rem, 3.2vw, 2.35rem) !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-tagline,
+body:not(#lakecare-type-override) .care-media-wrapper .cm-prod-logline { font-family: var(--cm-font-display) !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-intro-copy p { font-size: 1.04rem !important; line-height: 1.82 !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-section-head p { font-size: 1rem !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-production-body p { font-size: .98rem !important; line-height: 1.76 !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-future-card p { font-size: .92rem !important; line-height: 1.65 !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-inquiry-box > p { font-size: 1rem !important; line-height: 1.75 !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-form-group label { font-size: .84rem !important; font-weight: 500 !important; color: var(--cm-charcoal) !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-btn-primary { font-size: .92rem !important; font-weight: 500 !important; }
+body:not(#lakecare-type-override) .care-media-wrapper .cm-btn-secondary { font-size: .9rem !important; font-weight: 500 !important; }
+body .care-media-wrapper .cm-btn-primary:is(:hover, :focus-visible) { transform: translateY(-1px); }
+body .care-media-wrapper .cm-btn-secondary:is(:hover, :focus-visible) { transform: none; }
