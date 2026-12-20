@@ -91,6 +91,8 @@ assert 'lc-login-eyebrow' in login_snapshot and 'STUDENT PORTAL' in login_snapsh
 assert 'olive-koala-859332.hostingersite.com' not in login_snapshot, 'Login and password-reset links must stay on the active WordPress site'
 login_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 assert "~<form\\b" in login_php and "~<a\\b" in login_php, 'Login and reset links must be localized with valid regexes'
+image_cleanup = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
+assert 'body img {' in image_cleanup and 'background-color: transparent !important' in image_cleanup and 'box-shadow: none !important' in image_cleanup, 'Theme image styling should remove colored backgrounds and borders/shadows'
 reset_page = (SNAPSHOTS / 'student-password-reset.html').read_text(encoding='utf-8')
 for marker in ('Reset your password', 'LAKECARE_PASSWORD_RESET_FORM', 'lc-password-reset-mark', 'one-time reset link', 'For your privacy', '/student-login/'):
     assert marker in reset_page, f'Password reset page missing {marker}'
