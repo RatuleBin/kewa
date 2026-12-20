@@ -146,6 +146,9 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	$assets = lakecare_snapshot_asset_origin();
 	$theme_uri = get_template_directory_uri();
 	$content = str_replace( '{{LAKECARE_THEME}}', $theme_uri, $content );
+	// The theme bundles its brand fonts; avoid duplicate Google Fonts requests from snapshots.
+	$content = preg_replace( '~<link\b[^>]*\bhref=["\x27]https://fonts\.(?:googleapis|gstatic)\.com/[^"\x27]*["\x27][^>]*>~i', '', $content );
+	$content = preg_replace( '~<link\b[^>]*\bhref=["\x27]https://fonts\.(?:googleapis|gstatic)\.com["\x27][^>]*>~i', '', $content );
 	// Keep the Elementskit glyph font available locally with the theme's bundled CSS.
 	$content = str_replace(
 		'{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=4.1.0',
@@ -205,12 +208,26 @@ function lakecare_snapshot_remove_style_blocks( $html ) {
 
 function lakecare_snapshot_enqueue_inline_css() {
 	$slug = lakecare_snapshot_slug();
+	$fonts = get_template_directory() . '/assets/css/fonts/lakecare-fonts.css';
+	if ( is_readable( $fonts ) ) { wp_enqueue_style( 'lakecare-local-fonts', get_template_directory_uri() . '/assets/css/fonts/lakecare-fonts.css', array(), md5_file( $fonts ) ); }
 	$css = get_template_directory() . '/assets/css/snapshots/' . $slug . '.css';
 	if ( isset( lakecare_snapshot_pages()[ $slug ] ) && is_readable( $css ) ) {
 		wp_enqueue_style( 'lakecare-snapshot-inline-' . $slug, get_template_directory_uri() . '/assets/css/snapshots/' . $slug . '.css', array(), md5_file( $css ) );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_inline_css', 5 );
+
+/** Progressive scroll animation for snapshot pages; never hide content if JavaScript fails. */
+function lakecare_enqueue_scroll_reveal() {
+	if ( lakecare_uses_academy_dashboard() || ! isset( lakecare_snapshot_pages()[ lakecare_snapshot_slug() ] ) ) { return; }
+	$dir = get_template_directory();
+	$uri = get_template_directory_uri();
+	$css = $dir . '/assets/css/scroll-reveal.css';
+	$js = $dir . '/assets/js/scroll-reveal.js';
+	if ( is_readable( $css ) ) { wp_enqueue_style( 'lakecare-scroll-reveal', $uri . '/assets/css/scroll-reveal.css', array(), md5_file( $css ) ); }
+	if ( is_readable( $js ) ) { wp_enqueue_script( 'lakecare-scroll-reveal', $uri . '/assets/js/scroll-reveal.js', array(), md5_file( $js ), true ); }
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_scroll_reveal', 20 );
 
 /** Let the companion LMS own its full-screen dashboard and styles. */
 function lakecare_uses_academy_dashboard() {

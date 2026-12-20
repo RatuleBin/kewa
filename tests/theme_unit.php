@@ -51,6 +51,8 @@ $GLOBALS['test_site_icon'] = true;
 ob_start(); lakecare_fallback_site_icon(); $icon_output = ob_get_clean();
 expect( '' === $icon_output, 'fallback does not duplicate configured WordPress Site Icon tags' );
 unset( $GLOBALS['test_site_icon'] );
+$font_links = lakecare_snapshot_rewrite_urls( '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter"><link rel="stylesheet" href="https://example.test/other.css">' );
+expect( strpos( $font_links, 'fonts.googleapis.com' ) === false && strpos( $font_links, 'fonts.gstatic.com' ) === false && strpos( $font_links, 'other.css' ) !== false, 'snapshot Google Fonts links are replaced without affecting other stylesheets' );
 $links = lakecare_snapshot_localize_page_links( '<a href="/contact-us/?inquiry_type=CareFirst%20Academy#contact-form">Contact</a> <a href="/wp-admin/">Admin</a> <a href="#local">Skip</a>' );
 expect( strpos( $links, 'https://example.test/subsite/?page_id=42&amp;inquiry_type=CareFirst%20Academy#contact-form' ) !== false, 'local links respect subdirectories, plain permalinks and query strings' );
 expect( strpos( $links, 'href="/wp-admin/"' ) !== false && strpos( $links, 'href="#local"' ) !== false, 'non-page links are left intact' );
