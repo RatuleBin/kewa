@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-$logo = home_url( '/wp-content/uploads/2026/04/737047E3-C762-437D-8686-34965F934A9F-1.png' );
+$logo = get_template_directory_uri() . '/assets/images/uploads/2026/04/737047E3-C762-437D-8686-34965F934A9F-1.png';
 ?>
 <footer class="lc-site-footer">
 	<div class="lc-site-footer__inner">

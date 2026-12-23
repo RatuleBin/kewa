@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_FILES = ('style.css', 'functions.php', 'index.php', 'header.php', 'footer.php',
               '404.php', 'page-snapshot.php', 'README.md')
-DIRECTORIES = ('assets', 'snapshots', 'inc', 'templates', 'bundled-plugins')
+DIRECTORIES = ('assets', 'snapshots', 'inc', 'templates', 'template-parts', 'bundled-plugins')
 
 
 def theme_files():
