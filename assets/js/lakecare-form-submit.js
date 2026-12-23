@@ -79,9 +79,11 @@
 			var status = form.querySelector('[role="status"]');
 			if (!status) {
 				status = document.createElement('p');
-				form.appendChild(status);
+				status.className = 'lakecare-form-feedback';
+				form.insertAdjacentElement('afterend', status);
 			}
 			status.classList.add('lakecare-form-feedback', 'is-visible');
+			status.setAttribute('tabindex', '-1');
 			status.setAttribute('role', 'status');
 			status.setAttribute('aria-live', 'polite');
 			status.setAttribute('aria-atomic', 'true');
@@ -104,6 +106,7 @@
 					form.reset();
 					status.textContent = message || LakeCareFormConfig.successMessage || 'Thank you. Your inquiry has been received.';
 					status.classList.add('is-success');
+					status.focus({ preventScroll: false });
 				})
 				.catch(function (error) {
 					status.setAttribute('role', 'alert');
