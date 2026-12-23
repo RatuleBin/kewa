@@ -5,9 +5,9 @@ $catalog = shortcode_exists( 'carefirst_courses' ) ? trim( do_shortcode( '[caref
 get_header();
 ?>
 <main id="content" class="lc-academy-private">
-	<nav aria-label="Academy navigation"><a href="<?php echo esc_url( home_url( '/carefirst-academy/' ) ); ?>">About the Academy</a><a href="<?php echo esc_url( function_exists( 'carefirst_lms_dashboard_url' ) ? carefirst_lms_dashboard_url() : home_url( '/student-dashboard/' ) ); ?>">My dashboard</a><a href="<?php echo esc_url( wp_logout_url( home_url( '/carefirst-academy/' ) ) ); ?>">Sign out</a></nav>
-	<h1>Explore courses</h1>
-	<p>Choose a course and learn at your own pace. Your enrolled courses are available in your dashboard.</p>
+	<nav aria-label="Academy navigation"><a href="<?php echo esc_url( home_url( '/carefirst-academy/' ) ); ?>">About the Academy</a><?php if ( is_user_logged_in() ) : ?><a href="<?php echo esc_url( function_exists( 'carefirst_lms_dashboard_url' ) ? carefirst_lms_dashboard_url() : home_url( '/student-dashboard/' ) ); ?>">My dashboard</a><a href="<?php echo esc_url( wp_logout_url( home_url( '/carefirst-academy/' ) ) ); ?>">Sign out</a><?php else : ?><a href="<?php echo esc_url( home_url( '/student-login/' ) ); ?>">Student Login</a><?php endif; ?></nav>
+	<h1>Explore Courses</h1>
+	<p>Review public course descriptions and enrollment availability. Course instruction is available only to authorized learners in their private dashboard.</p>
 	<?php if ( $catalog ) : ?>
 		<?php echo $catalog; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- LMS shortcode output. ?>
 	<?php else : ?>

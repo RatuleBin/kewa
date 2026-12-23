@@ -75,8 +75,9 @@ advocacy = (SNAPSHOTS / 'care-advocacy.html').read_text(encoding='utf-8')
 assert re.search(r'href="/matters-of-the-heart/#moh-intro-title"[^>]*>\s*Explore Free Course', advocacy), 'Free course link must lead to the course details'
 assert 'href="/care-law-school/"' in advocacy and 'Ask About This Initiative' in advocacy, 'CARE Law School card must open its restored page'
 law_page = (SNAPSHOTS / 'care-law-school.html').read_text(encoding='utf-8')
-for marker in ('CARE Law School', 'Currently in development', 'Program Pathway', 'CARE Law 101', 'CARE Law 102', 'Request a Workshop'):
+for marker in ('CARE Law School', 'Currently in development', 'Program Pathway', 'public overview describes the program purpose', 'Request Program Updates'):
     assert marker in law_page, f'CARE Law School page missing {marker}'
+assert 'CARE Law 101' not in law_page and 'CARE Law 102' not in law_page, 'Internal curriculum breakdowns must not appear on public CARE Law School page'
 # Footer must sit outside the main content, and use the same shared markup as About Us.
 class FooterPlacement(HTMLParser):
     def __init__(self):
@@ -173,4 +174,11 @@ typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
     assert f'--lakecare-type-{role}:' in typography
+home_copy = (SNAPSHOTS / 'home.html').read_text(encoding='utf-8')
+for required in ('>LakeCare\n</h1>', 'Rooted in Healing. Built for Growth.', 'LakeCare develops intentional programs, resources and partnerships that support spiritual formation, character development, personal growth and life readiness.', 'We believe meaningful, sustainable growth begins with addressing the internal foundations'):
+    assert required in home_copy, f'Missing approved homepage messaging: {required}'
+assert 'Care first, grow well.' not in home_copy and 'Equipping identity. Strengthening character.' not in home_copy, 'Competing homepage taglines must be removed'
+for public_snapshot in SNAPSHOTS.glob('*.html'):
+    assert 'CARE Project Program Implementation' not in public_snapshot.read_text(encoding='utf-8'), f'Retired CARE Project still appears in {public_snapshot.name}'
+assert 'LinkedIn</span>' not in ''.join(path.read_text(encoding='utf-8') for path in SNAPSHOTS.glob('*.html')), 'Unverified LinkedIn item must not be shown'
 print(f'Checked {len(PAGES)} page snapshots, shared routes, and typography roles.')

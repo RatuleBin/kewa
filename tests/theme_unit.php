@@ -115,9 +115,9 @@ expect( 2 === count( $recipients ) && 'one@example.test' === $recipients[0] && '
 unset( $_GET['academy'], $_GET['sent'], $_GET['redirect_to'] );
 $request = new TestRequest( '/carefirst/v1/checkout' );
 $error = lakecare_academy_guard_checkout( null, null, $request );
-expect( $error instanceof WP_Error && $error->data['status'] === 401, 'guests cannot start Academy checkout' );
+expect( null === $error, 'prospective students can start the configured LMS guest-enrollment flow' );
 expect( lakecare_academy_guard_checkout( null, null, new TestRequest( '/carefirst/v1/stripe-webhook' ) ) === null, 'Stripe webhook remains accessible' );
-expect( strpos( lakecare_academy_guard_store_shortcodes( false, 'carefirst_courses' ), 'academy=courses' ) !== false, 'guest course shortcode directs to sign in' );
+expect( lakecare_academy_guard_store_shortcodes( false, 'carefirst_courses' ) === false, 'prospective students can view public course descriptions' );
 $GLOBALS['test_logged_in'] = true;
 expect( lakecare_academy_guard_checkout( null, null, $request ) === null, 'signed in student may start checkout' );
 expect( lakecare_academy_guard_store_shortcodes( false, 'carefirst_courses' ) === false, 'signed in course shortcode is not intercepted' );

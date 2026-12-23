@@ -9,8 +9,9 @@ for text in ('Schools and Educational Institutions', 'Nonprofits and Community O
              'Workforce Development Programs', 'Youth and Young Adult Programs',
              'Corporate Teams and Leadership Groups', 'Personal and Professional Development Programs',
              'Character and Leadership Development', 'Emotional Intelligence and Life Skills Training',
-             'CARE Project Program Implementation', 'Workshops, Courses and Long-Term Programming'):
+             'Workshops, Courses and Long-Term Programming'):
     assert text in about, text
+assert 'CARE Project Program Implementation' not in about, 'retired CARE Project must not be advertised'
 assert 'href="/our-team/"' in about and 'about-community.jpg' in about
 reset = (root / 'snapshots/student-password-reset.html').read_text()
 assert 'id="lc-reset-intro"' in reset and '<!-- LAKECARE_PASSWORD_RESET_FORM -->' in reset

@@ -32,13 +32,14 @@ for slug, page in pages.items():
         if url.scheme or url.netloc or href.startswith('{{'): continue
         target = url.path.strip('/') if url.path else slug
         if url.path == '/': target = 'home'
-        if target in ('academy-courses', 'wp-login.php'): continue  # WordPress-gated catalog and login endpoints.
+        if target in ('academy-courses', 'wp-login.php'): continue  # LMS-generated public catalog and WordPress login endpoints.
         assert target in pages, f'{slug}: unknown route {href}'
         if url.fragment:
             assert unquote(url.fragment) in pages[target].ids, f'{slug}: missing destination {href}'
 assert 'https://lakecare.com' not in pages['privacy-policy'].links, 'Privacy website link must point to the current site'
 community = pages['care-community-youth']
 programs = {parse_qs(urlsplit(h).query).get('program', [''])[0] for h in community.links}
-for name in ('The CARE Project', 'Empowerment Youth Project', 'Rise & Lead College Project', 'Beyond the Bars', 'The Breakthrough Project', 'Youth Leadership Development'):
-    assert name in programs, f'Missing specific program inquiry: {name}'
+workshops = {parse_qs(urlsplit(h).query).get('workshop', [''])[0] for h in community.links}
+assert 'The CARE Project' not in programs and 'The CARE Project' not in workshops, 'Retired CARE Project must not be advertised'
+assert any(name.startswith('CARE Community Youth') for name in workshops), 'CARE Community Youth workshop inquiries must identify the requested workshop'
 print(f'Checked {links} links and internal fragments across {len(pages)} snapshots.')

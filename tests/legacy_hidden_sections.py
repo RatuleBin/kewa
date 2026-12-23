@@ -15,7 +15,7 @@ class Sections(HTMLParser):
             assert 'hidden' in attrs, 'All-breakpoint hidden section lacks hidden attribute'
             self.count += 1
 
-for slug, expected in [('lake-care', 6), ('care-community-youth', 5)]:
+for slug, expected in [('lake-care', 6), ('care-community-youth', 4)]:
     html = (root / 'snapshots' / (slug + '.html')).read_text()
     parser = Sections()
     parser.feed(html)

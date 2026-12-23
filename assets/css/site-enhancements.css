@@ -2323,3 +2323,8 @@ body.page-id-1669 .elementor-1669 .elementor-element-6e88d4b .elementor-element-
  }
  body.page-id-1669 .elementor-1669 .elementor-element-f0895ac .elementor-element-6af7ac4 { padding: 30px 24px !important; }
 }
+
+/* Client revision: compact shared header and make session booking action explicit. */
+body .elementor-3359 .elementor-element-0318395 { padding-block: 10px !important; }
+body .elementor-3359 .elementor-element-94fc0ef img { width: 48px !important; max-width: 100%; height: auto; }
+body .elementor-3359 .elementor-element-96468ce .elementor-button { padding: 11px 18px !important; border-radius: 10px !important; font-size: 14px !important; }
