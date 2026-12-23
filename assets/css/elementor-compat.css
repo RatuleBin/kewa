@@ -32,6 +32,23 @@
 .elementor .e-con.e-grid > .e-con-inner { display: grid; }
 .elementor .e-con.e-flex > .e-con-inner { display: flex; }
 .elementor .e-con.e-child { min-width: 0; }
+
+/* Elementor's generated post CSS supplied desktop row direction and child sizing.
+   Keep that behavior in the theme: where a section contains nested containers,
+   treat those containers as responsive columns instead of stacking every column. */
+@media (min-width: 768px) {
+	.elementor .e-con.e-parent > .e-con-inner:has(> .e-con) {
+		flex-direction: row;
+		align-items: stretch;
+		gap: clamp(20px, 3.2vw, 56px);
+	}
+	.elementor .e-con.e-parent > .e-con-inner:has(> .e-con) > .e-con {
+		flex: 1 1 0;
+		width: auto;
+		min-width: 0;
+	}
+}
+
 .elementor .elementor-widget {
 	position: relative;
 	box-sizing: border-box;
@@ -61,6 +78,8 @@
 @media (max-width: 767px) {
 	.elementor .e-con.e-con-boxed > .e-con-inner { width: calc(100% - 36px); }
 	.elementor .e-con.e-parent { min-width: 0; }
+	.elementor .e-con.e-parent > .e-con-inner:has(> .e-con) { flex-direction: column; gap: 24px; }
+	.elementor .e-con.e-parent > .e-con-inner:has(> .e-con) > .e-con { flex: 1 1 100%; width: 100%; }
 	.elementor .elementor-widget { width: 100%; }
 	.elementor .elementor-hidden-mobile { display: none !important; }
 }
