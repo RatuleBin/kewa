@@ -145,6 +145,9 @@ for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
 for href in ('/partnership/', '/booking-now/'):
     assert f'href="{href}"' in about, f'About Us link missing: {href}'
+responsive_css = (ROOT / 'assets/css/responsive-overrides.css').read_text(encoding='utf-8')
+for marker in ('.elementor-3359 .elementor-element-0318395 > .e-con-inner', '.elementor-251 .elementor-element-96c776b > .e-con-inner', '.elementor-251 .elementor-element-24fd2e8e .swiper-wrapper', '.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner'):
+    assert marker in responsive_css, f'Mobile/shared layout recovery missing {marker}'
 brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 for token in ('--lakecare-font-heading:', '--lakecare-font-body:', '--lakecare-color-primary:', '--lakecare-color-primary-dark:', '--lakecare-color-text:'):
     assert token in brand_css, f'Missing shared design token {token}'

@@ -150,3 +150,151 @@ button,
   main :is(h1, h2, h3, h4, h5, h6, p, li) { overflow-wrap: anywhere; }
   input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
 }
+
+/* Reconstruct the shared Elementor header/footer layout without depending on generated post CSS. */
+.elementor-3359 .elementor-element-0318395 {
+	box-sizing: border-box;
+	width: 100% !important;
+	min-height: 0 !important;
+	padding: 10px 24px !important;
+	background: #fff !important;
+}
+.elementor-3359 .elementor-element-0318395 > .e-con-inner {
+	box-sizing: border-box;
+	display: grid !important;
+	grid-template-columns: 100px minmax(0, 1fr) auto;
+	align-items: center !important;
+	gap: 24px;
+	width: min(100%, 1600px) !important;
+	max-width: 1600px !important;
+	margin-inline: auto !important;
+	padding: 0 !important;
+}
+.elementor-3359 .elementor-element-c7eb5d0,
+.elementor-3359 .elementor-element-539276e,
+.elementor-3359 .elementor-element-7a3f270 { box-sizing: border-box; width: auto !important; min-width: 0; margin: 0 !important; }
+.elementor-3359 .elementor-element-94fc0ef img,
+.elementor-3359 .elementskit-nav-logo img {
+	display: block;
+	width: 72px !important;
+	max-width: 72px !important;
+	height: auto !important;
+	margin: 0 !important;
+}
+.elementor-3359 .elementor-element-539276e nav { width: 100%; }
+.elementor-3359 .elementor-element-539276e .elementskit-menu-hamburger { display: none !important; }
+.elementor-3359 .elementor-element-539276e .elementskit-menu-container {
+	position: static !important;
+	display: flex !important;
+	visibility: visible !important;
+	width: 100% !important;
+	height: auto !important;
+	padding: 0 !important;
+	transform: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+.elementor-3359 .elementor-element-539276e #menu-primary-menu {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(12px, 1.7vw, 28px);
+	width: 100%;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none;
+}
+.elementor-3359 .elementor-element-539276e #menu-primary-menu > li { position: relative; margin: 0 !important; padding: 0 !important; list-style: none; }
+.elementor-3359 .elementor-element-539276e #menu-primary-menu > li > a { display: inline-flex; align-items: center; min-height: 42px; white-space: nowrap; font-size: 14px !important; }
+.elementor-3359 .elementor-element-539276e .elementskit-dropdown {
+	position: absolute !important;
+	z-index: 1000;
+	top: 100%;
+	left: 0;
+	min-width: 220px;
+	margin: 0 !important;
+	padding: 8px !important;
+	border: 1px solid #e3e9e8;
+	border-radius: 10px;
+	background: #fff !important;
+	box-shadow: 0 12px 30px rgba(24, 49, 52, .14);
+}
+.elementor-3359 .elementor-element-539276e #menu-primary-menu > li:hover > .elementskit-dropdown,
+.elementor-3359 .elementor-element-539276e #menu-primary-menu > li:focus-within > .elementskit-dropdown { display: block !important; }
+.elementor-3359 .elementor-element-96468ce .elementor-button { min-height: 42px; padding: 0 20px !important; white-space: nowrap; }
+.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner {
+	box-sizing: border-box;
+	display: grid !important;
+	grid-template-columns: minmax(240px, 1.35fr) repeat(2, minmax(120px, .65fr)) minmax(260px, 1fr);
+	align-items: start;
+	gap: 32px;
+	width: min(100% - 64px, 1600px) !important;
+	max-width: 1600px !important;
+	margin-inline: auto !important;
+	padding: 48px 0 !important;
+}
+.elementor-location-footer .elementor-50 .elementor-element-6c983f89 img { width: 120px !important; max-width: 120px !important; height: auto !important; }
+
+/* The Home snapshot uses flexbox containers; explicitly stack its paired content and cards at mobile widths. */
+@media (max-width: 767px) {
+	.elementor-3359 .elementor-element-0318395 { padding: 8px 14px !important; }
+	.elementor-3359 .elementor-element-0318395 > .e-con-inner {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: "brand booking" "navigation navigation";
+		gap: 4px 12px;
+		width: 100% !important;
+	}
+	.elementor-3359 .elementor-element-c7eb5d0 { grid-area: brand; }
+	.elementor-3359 .elementor-element-539276e { grid-area: navigation; width: 100% !important; }
+	.elementor-3359 .elementor-element-7a3f270 { grid-area: booking; }
+	.elementor-3359 .elementor-element-94fc0ef img,
+	.elementor-3359 .elementskit-nav-logo img { width: 52px !important; max-width: 52px !important; }
+	.elementor-3359 .elementor-element-539276e .elementskit-menu-hamburger { display: none !important; }
+	.elementor-3359 .elementor-element-539276e .elementskit-menu-container { overflow: visible !important; }
+	.elementor-3359 .elementor-element-539276e #menu-primary-menu {
+		justify-content: flex-start;
+		gap: 18px;
+		width: 100%;
+		overflow-x: auto;
+		overflow-y: visible;
+		padding: 0 0 5px !important;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.elementor-3359 .elementor-element-539276e #menu-primary-menu::-webkit-scrollbar { display: none; }
+	.elementor-3359 .elementor-element-539276e #menu-primary-menu > li > a { min-height: 34px; font-size: 12px !important; }
+	.elementor-3359 .elementor-element-539276e .elementskit-dropdown { max-width: min(80vw, 250px); }
+	.elementor-3359 .elementor-element-96468ce .elementor-button { min-height: 36px; padding: 0 13px !important; font-size: 12px !important; }
+	.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		width: calc(100% - 40px) !important;
+		padding: 32px 0 !important;
+	}
+	.elementor-location-footer .elementor-50 .elementor-element-6c983f89 img { width: 88px !important; max-width: 88px !important; }
+
+	.elementor-251 .elementor-element-96c776b > .e-con-inner {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 24px !important;
+	}
+	.elementor-251 .elementor-element-d5a7727 { order: 1; }
+	.elementor-251 .elementor-element-6b639c6 { order: 2; width: 100% !important; }
+	.elementor-251 .lakecare-home-what-image { width: 100% !important; height: auto !important; aspect-ratio: 16 / 10 !important; }
+	.elementor-251 .elementor-element-0b69b07 :is(.elementor-element-b38586d,.elementor-element-821d31a) {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 16px !important;
+	}
+	.elementor-251 #xs_testi_8 .elementor-element-793b57bc,
+	.elementor-251 #xs_testi_8 .elementor-element-793b57bc > .e-con-inner { width: 100% !important; max-width: 100% !important; }
+	.elementor-251 .elementor-element-24fd2e8e .swiper-wrapper {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 16px !important;
+		width: 100% !important;
+		transform: none !important;
+	}
+	.elementor-251 .elementor-element-24fd2e8e .swiper-slide { width: 100% !important; margin: 0 !important; }
+	.elementor-251 #xs_client_2 .lakecare-affiliates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+}
