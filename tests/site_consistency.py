@@ -73,6 +73,8 @@ for image, stylesheets in IMAGE_CSS_USAGE.items():
 
 advocacy = (SNAPSHOTS / 'care-advocacy.html').read_text(encoding='utf-8')
 assert re.search(r'href="/matters-of-the-heart/#moh-intro-title"[^>]*>\s*Explore Free Course', advocacy), 'Free course link must lead to the course details'
+assert 'Matters of the Heart is CARE Advocacy’s flagship' in advocacy, 'Flagship status must remain explicit'
+assert 'Individual inner-healing support is a separate service' in advocacy and 'Ask About Individual Care' in advocacy, 'Inner-healing services must be distinct and inquiry-led'
 assert 'href="/care-law-school/"' in advocacy and 'Ask About This Initiative' in advocacy, 'CARE Law School card must open its restored page'
 law_page = (SNAPSHOTS / 'care-law-school.html').read_text(encoding='utf-8')
 for marker in ('CARE Law School', 'Currently in development', 'Program Pathway', 'public overview describes the program purpose', 'Request Program Updates'):
@@ -103,6 +105,8 @@ assert 'Currently in development with release updates forthcoming' in advocacy
 assert "params.get('initiative')" in (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
 moh = (SNAPSHOTS / 'matters-of-the-heart.html').read_text(encoding='utf-8')
 assert 'id="moh-intro-title"' in moh and 'Register for Free Course' in moh, 'Complimentary course registration CTA or overview missing'
+assert 'active participation in sanctification' in moh and 'enrollment and course access are confirmed separately' in moh, 'Formation and access messaging must stay accurate'
+assert 'Ask About Individual Enrollment' in moh and 'Enroll as an Individual' not in moh, 'Inquiry CTA must not imply immediate enrollment'
 
 academy = (SNAPSHOTS / 'carefirst-academy.html').read_text(encoding='utf-8')
 visible_academy = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', academy, flags=re.I | re.S)
