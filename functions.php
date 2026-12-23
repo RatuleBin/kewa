@@ -767,6 +767,10 @@ add_action( 'init', 'lakecare_forms_register_entry_type' );
 
 // Public catalog and paid enrollment can run normally, but never permit automatic free/demo access on a live site.
 add_filter( 'carefirst_lms_demo_mode', '__return_false', 1 );
+// Keep the LMS dashboard logo tied to the active WordPress theme instead of its staging-site fallback.
+add_filter( 'carefirst_lms_logo_url', function () {
+	return get_theme_file_uri( 'assets/images/uploads/2026/04/737047E3-C762-437D-8686-34965F934A9F.png' );
+} );
 require_once get_template_directory() . '/inc/academy-portal.php';
 require_once get_template_directory() . '/inc/session-booking-setup.php';
 
