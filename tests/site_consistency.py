@@ -145,6 +145,10 @@ for marker in ('Username or email address', 'get_password_reset_key', 'wp_mail('
 media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
 for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):
     assert marker in media, f'CARE Media missing {marker}'
+assert 'First Production Priority' in media and 'Official artwork and trailer forthcoming' in media and media.count('In Development') >= 2, 'Both CARE Media productions must remain in development until promotional assets are finalized'
+assert 'Future Production' in media and 'CARE Talks: Youth Edition' in media, 'Hear Us Out must remain a future production'
+for category in ('Media & Press Inquiries', 'Creative Collaborations', 'Production Partnerships', 'Story Submissions', 'General Inquiries'):
+    assert f'value="{category}"' in media, f'CARE Media inquiry category missing: {category}'
 assert 'Cinematic editorial direction' not in media, 'CARE Media reference layout has been overridden'
 media_css = (ROOT / 'assets/css/snapshots/care-media.css').read_text(encoding='utf-8')
 assert 'Cinematic editorial direction' not in media_css, 'Enqueued CARE Media CSS must not override the reference layout'
@@ -177,6 +181,9 @@ for form_key in ('care-media', 'partnership', 'contact-us', 'booking-now', 'care
     assert f"'{form_key}'" in forms_php, f'Form catalog missing {form_key}'
 assert 'function lakecare_forms_admin_destination' in forms_php
 assert 'function lakecare_forms_parse_recipients' in forms_php and 'separated by commas' in forms_php, 'Notification email settings should support multiple recipients'
+assert "wp_mail( $settings['recipient'], '[' . get_bloginfo( 'name' ) . '] ' . $catalog[ $key ]['label'], $body, $headers )" in forms_php, 'CARE Media inbox notification must use the configured designated recipient list'
+assert "'Media & Press Inquiries', 'Creative Collaborations', 'Production Partnerships', 'Story Submissions', 'General Inquiries'" in forms_php, 'CARE Media server must accept only the intended inquiry categories'
+assert 'CARE Media inquiries and story submissions' in forms_php and 'Confirm these are the designated recipients' in forms_php, 'Admin must be prompted to verify recipient configuration and delivery'
 assert "add_menu_page( 'LakeCare Admin', 'LakeCare'" in forms_php and 'function lakecare_admin_dashboard()' in forms_php
 for destination in ('lakecare-forms-inbox', 'ssb-bookings', 'ssb-settings', 'ssb-emails', 'lakecare-academy', 'users.php'):
     assert destination in forms_php, f'Backend manager destination missing {destination}'
