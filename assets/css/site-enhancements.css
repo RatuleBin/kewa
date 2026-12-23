@@ -24,6 +24,12 @@
 	--lakecare-color-border: #E2E8F0;
 	--lakecare-color-white: #FFFFFF;
 
+	/* Override captured WordPress/Forms default palette so controls inherit LakeCare teal. */
+	--wpforms-button-background-color: var(--lakecare-color-primary) !important;
+	--wpforms-button-border-color: var(--lakecare-color-primary) !important;
+	--wpforms-button-text-color: var(--lakecare-color-white) !important;
+	--wpforms-page-break-color: var(--lakecare-color-primary) !important;
+
 	/* Normalize the aliases used by the captured custom page and plugin styles. */
 	--font-body: var(--lakecare-font-body);
 	--font-heading: var(--lakecare-font-heading);
@@ -103,6 +109,36 @@
 	--e-global-color-9f7d253: var(--lakecare-color-teal) !important;
 	--e-global-color-f984164: var(--lakecare-color-border) !important;
 	--e-global-color-5c190b7: var(--lakecare-color-white) !important;
+}
+
+/* Keep later captured WordPress preset declarations inside the LakeCare palette. */
+html:root {
+	--wp--preset--color--black: var(--lakecare-color-heading) !important;
+	--wp--preset--color--white: var(--lakecare-color-white) !important;
+	--wp--preset--color--cyan-bluish-gray: var(--lakecare-color-border) !important;
+	--wp--preset--color--vivid-cyan-blue: var(--lakecare-color-primary) !important;
+	--wp--preset--color--vivid-green-cyan: var(--lakecare-color-primary) !important;
+	--wp--preset--color--light-green-cyan: var(--lakecare-color-primary-light) !important;
+}
+
+/* Form controls and WordPress block buttons use the shared primary colors too. */
+body .wpforms-container .wpforms-submit,
+body .wpforms-container .wpforms-page-button,
+body .wp-element-button,
+body .wp-block-button__link {
+	border-color: var(--lakecare-color-primary) !important;
+	background-color: var(--lakecare-color-primary) !important;
+	color: var(--lakecare-color-white) !important;
+}
+body .wpforms-container .wpforms-submit:hover,
+body .wpforms-container .wpforms-submit:focus-visible,
+body .wpforms-container .wpforms-page-button:hover,
+body .wpforms-container .wpforms-page-button:focus-visible,
+body .wp-element-button:hover,
+body .wp-block-button__link:hover {
+	border-color: var(--lakecare-color-primary-dark) !important;
+	background-color: var(--lakecare-color-primary-dark) !important;
+	color: var(--lakecare-color-white) !important;
 }
 
 html {
