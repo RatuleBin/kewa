@@ -217,6 +217,9 @@ brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-
 for brand_value in ('#2E4053', '#E4F1FE', '#4F5269', '#8AB7BD', '#137A87', '#F3F6F8'):
     assert brand_value.lower() in brand_css.lower(), f'Missing LakeCare reference brand color {brand_value}'
 assert '"Judson"' in typography and '"Inter"' in typography, 'LakeCare reference font families must stay in the shared type system'
+home_snapshot = (ROOT / 'snapshots/home.html').read_text(encoding='utf-8')
+assert 'Faith & Spiritual Care (Christian-Based | Character Formation & Inner Healing)' in home_snapshot
+assert home_snapshot.index('Sarah Mitchell') < home_snapshot.index('Jessica Williams') < home_snapshot.index('David Thompson') < home_snapshot.index('Rikayah Crawford') < home_snapshot.index('Jasmyn Mcdermott'), 'Homepage testimonials should follow reference carousel order'
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
     assert f'--lakecare-type-{role}:' in typography
