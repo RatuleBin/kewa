@@ -155,18 +155,18 @@ button,
    Elementor's generic full-width container baseline must not force grid children
    to 100% width: that makes header columns overlap and footer columns overflow. */
 .elementor-3359 .elementor-element-0318395 > .e-con-inner > .e-con,
-.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner > .e-con {
+.elementor-location-footer.elementor-50 .elementor-element-447281e6 > .e-con-inner > .e-con {
 	box-sizing: border-box;
 	width: auto !important;
 	min-width: 0;
 	max-width: 100%;
 }
-.elementor-location-footer .elementor-50 .elementor-element-447281e6 {
+.elementor-location-footer.elementor-50 .elementor-element-447281e6 {
 	width: 100% !important;
 	min-width: 0;
 	overflow: clip;
 }
-.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner > .e-con > .e-con {
+.elementor-location-footer.elementor-50 .elementor-element-447281e6 > .e-con-inner > .e-con > .e-con {
 	width: 100% !important;
 	min-width: 0;
 	max-width: 100%;
@@ -242,7 +242,7 @@ button,
 .elementor-3359 .elementor-element-539276e #menu-primary-menu > li:hover > .elementskit-dropdown,
 .elementor-3359 .elementor-element-539276e #menu-primary-menu > li:focus-within > .elementskit-dropdown { display: block !important; }
 .elementor-3359 .elementor-element-96468ce .elementor-button { min-height: 42px; padding: 0 20px !important; white-space: nowrap; }
-.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner {
+.elementor-location-footer.elementor-50 .elementor-element-447281e6 > .e-con-inner {
 	box-sizing: border-box;
 	display: grid !important;
 	grid-template-columns: minmax(240px, 1.35fr) repeat(2, minmax(120px, .65fr)) minmax(260px, 1fr);
@@ -253,7 +253,35 @@ button,
 	margin-inline: auto !important;
 	padding: 48px 0 !important;
 }
-.elementor-location-footer .elementor-50 .elementor-element-6c983f89 img { width: 120px !important; max-width: 120px !important; height: auto !important; }
+.elementor-location-footer.elementor-50 .elementor-element-6c983f89 img { width: 120px !important; max-width: 120px !important; height: auto !important; }
+
+/* Header navigation and the four-column footer need a tablet layout as well as a phone layout. */
+@media (min-width: 768px) and (max-width: 1024px) {
+	.elementor-3359 .elementor-element-0318395 > .e-con-inner {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: "brand booking" "navigation navigation";
+		gap: 6px 16px;
+		width: 100% !important;
+	}
+	.elementor-3359 .elementor-element-c7eb5d0 { grid-area: brand; }
+	.elementor-3359 .elementor-element-539276e { grid-area: navigation; width: 100% !important; }
+	.elementor-3359 .elementor-element-7a3f270 { grid-area: booking; }
+	.elementor-3359 .elementor-element-539276e #menu-primary-menu {
+		justify-content: flex-start;
+		gap: clamp(10px, 2vw, 20px);
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.elementor-3359 .elementor-element-539276e #menu-primary-menu::-webkit-scrollbar { display: none; }
+	.elementor-location-footer.elementor-50 .elementor-element-447281e6 > .e-con-inner {
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		gap: 28px;
+		width: calc(100% - 48px) !important;
+		padding: 36px 0 !important;
+	}
+}
 
 /* The Home snapshot uses flexbox containers; explicitly stack its paired content and cards at mobile widths. */
 @media (max-width: 767px) {
@@ -285,13 +313,13 @@ button,
 	.elementor-3359 .elementor-element-539276e #menu-primary-menu > li > a { min-height: 34px; font-size: 12px !important; }
 	.elementor-3359 .elementor-element-539276e .elementskit-dropdown { max-width: min(80vw, 250px); }
 	.elementor-3359 .elementor-element-96468ce .elementor-button { min-height: 36px; padding: 0 13px !important; font-size: 12px !important; }
-	.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner {
+	.elementor-location-footer.elementor-50 .elementor-element-447281e6 > .e-con-inner {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 24px;
 		width: calc(100% - 40px) !important;
 		padding: 32px 0 !important;
 	}
-	.elementor-location-footer .elementor-50 .elementor-element-6c983f89 img { width: 88px !important; max-width: 88px !important; }
+	.elementor-location-footer.elementor-50 .elementor-element-6c983f89 img { width: 88px !important; max-width: 88px !important; }
 
 	.elementor-251 .elementor-element-96c776b > .e-con-inner {
 		display: grid !important;
