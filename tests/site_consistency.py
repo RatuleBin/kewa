@@ -102,7 +102,7 @@ assert "get_page_by_path( 'care-law-school'" in law_routes_php, 'Missing CARE La
 assert 'Currently in development with release updates forthcoming' in advocacy
 assert "params.get('initiative')" in (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
 moh = (SNAPSHOTS / 'matters-of-the-heart.html').read_text(encoding='utf-8')
-assert 'id="moh-intro-title"' in moh and 'Request Free Access' in moh, 'Free course destination or access request missing'
+assert 'id="moh-intro-title"' in moh and 'Register for Free Course' in moh, 'Complimentary course registration CTA or overview missing'
 
 academy = (SNAPSHOTS / 'carefirst-academy.html').read_text(encoding='utf-8')
 visible_academy = re.sub(r'<(style|script)\b[^>]*>.*?</\1\s*>', '', academy, flags=re.I | re.S)
@@ -182,6 +182,10 @@ assert 'Care first, grow well.' not in home_copy and 'Equipping identity. Streng
 for public_snapshot in SNAPSHOTS.glob('*.html'):
     assert 'CARE Project Program Implementation' not in public_snapshot.read_text(encoding='utf-8'), f'Retired CARE Project still appears in {public_snapshot.name}'
 assert 'LinkedIn</span>' not in ''.join(path.read_text(encoding='utf-8') for path in SNAPSHOTS.glob('*.html')), 'Unverified LinkedIn item must not be shown'
+heart_page = (SNAPSHOTS / 'matters-of-the-heart.html').read_text(encoding='utf-8')
+assert heart_page.count('href="/academy-courses/#complimentary-course-registration"') == 2, 'Both Matter at Hand CTAs must open dedicated complimentary registration'
+academy = (SNAPSHOTS / 'carefirst-academy.html').read_text(encoding='utf-8')
+assert 'href="/academy-courses/"' in academy and 'href="/student-login/"' in academy, 'Academy must separate prospective course discovery from student login'
 expected_header_routes = {'/', '/lake-care/', '/carefirst-academy/', '/student-login/', '/student-dashboard/', '/care-advocacy/', '/care-next/', '/care-faith-youth/', '/care-community-youth/', '/care-media/', '/partnership/'}
 for page in SNAPSHOTS.glob('*.html'):
     if page.name.endswith('-head.html') or page.name == 'student-dashboard.html':
