@@ -8,6 +8,11 @@
 		var nav = header.querySelector('.lc-primary-navigation');
 		if (!toggle || !nav) return;
 		header.dataset.menuReady = 'true';
+		header.querySelectorAll('.lc-nav-has-children.is-current-parent').forEach(function (item) {
+			item.classList.add('is-open');
+			var submenuToggle = item.querySelector('.lc-submenu-toggle');
+			if (submenuToggle) submenuToggle.setAttribute('aria-expanded', 'true');
+		});
 
 		function setMenuOpen(open) {
 			header.classList.toggle('is-menu-open', open);
@@ -43,8 +48,8 @@
 				button.setAttribute('aria-label', 'Show submenu');
 			});
 			header.querySelectorAll('.lc-nav-has-children').forEach(function (item) { item.classList.remove('is-open'); });
-			if (openSubmenu) openSubmenu.focus();
-			else if (window.matchMedia('(max-width: 767px)').matches) toggle.focus();
+			if (openMenu && window.matchMedia('(max-width: 767px)').matches) toggle.focus();
+			else if (openSubmenu) openSubmenu.focus();
 		});
 		window.addEventListener('resize', function () {
 			if (window.matchMedia('(min-width: 768px)').matches) setMenuOpen(false);
