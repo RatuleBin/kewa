@@ -1069,9 +1069,17 @@ function lakecare_forms_ajax_submit() {
 	if ( ! empty( $settings['confirmation_enabled'] ) ) {
 		$submitter_name = isset( $data['name'] ) ? $data['name'] : ( isset( $data['full_name'] ) ? $data['full_name'] : ( isset( $data['contact_name'] ) ? $data['contact_name'] : '' ) );
 		$submitter_name = trim( wp_strip_all_tags( $submitter_name ) );
-		$confirmation = strtr( $settings['confirmation_message'], array( '{name}' => $submitter_name ? $submitter_name : 'there', '{form}' => $catalog[ $key ]['label'] ) );
-		$confirmation = str_replace( array( '\\r\\n', '\\n', '\\r' ), "\n", $confirmation );
-		wp_mail( sanitize_email( $data[ $email_key ] ), $settings['confirmation_subject'], trim( $confirmation ) );
+		$form_label = $catalog[ $key ]['label'];
+		$confirmation = strtr( $settings['confirmation_message'], array( '{name}' => $submitter_name ? $submitter_name : 'there', '{form}' => $form_label ) );
+		$confirmation = str_replace( array( '\\r\\n', '\\n', '\\r' ), "\n", trim( $confirmation ) );
+		$subject = strtr( $settings['confirmation_subject'], array( '{form}' => $form_label ) );
+		$message_html = '<div style="max-width:600px;margin:0 auto;padding:32px 24px;font-family:Arial,Helvetica,sans-serif;color:#263a3d;line-height:1.65;background:#ffffff">';
+		$message_html .= '<p style="margin:0 0 20px;color:#137a87;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase">LakeCare</p>';
+		$message_html .= '<h1 style="margin:0 0 18px;color:#203236;font-size:24px;line-height:1.3">We received your message</h1>';
+		$message_html .= '<div>' . wpautop( esc_html( $confirmation ) ) . '</div>';
+		$message_html .= '<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #dce8e5;color:#5a6a6c;font-size:13px">This is an automatic confirmation for your ' . esc_html( $form_label ) . '. Please keep it for your records.</p></div>';
+		$mail_headers = array( 'Content-Type: text/html; charset=UTF-8' );
+		if ( ! wp_mail( sanitize_email( $data[ $email_key ] ), sanitize_text_field( $subject ), $message_html, $mail_headers ) ) { error_log( '[LakeCare Forms] Confirmation email failed for entry ' . absint( $entry_id ) ); }
 	}
 	wp_send_json_success( array( 'message' => $settings['success_message'] ) );
 }
