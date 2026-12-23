@@ -150,6 +150,9 @@ for image in ('about-community.jpg', 'about-students.jpg'):
 for href in ('/partnership/', '/booking-now/'):
     assert f'href="{href}"' in about, f'About Us link missing: {href}'
 snapshot_runtime = (ROOT / 'functions.php').read_text(encoding='utf-8')
+for cache_token in ('lakecare_daily_cache_cleanup', 'lakecare_purge_runtime_caches', 'upgrader_process_complete', 'admin_post_lakecare_run_cache_cleaner', 'check_admin_referer( \'lakecare_run_cache_cleaner\' )'):
+    assert cache_token in snapshot_runtime, f'Cache cleaner missing {cache_token}'
+assert 'does not remove content, accounts, bookings, course progress, or form submissions' in snapshot_runtime, 'Cache cleaner must explicitly protect user data'
 assert "lakecare_snapshot_replace_div( $html, 'ekit-template-content-header', '' )" in snapshot_runtime, 'Snapshot rendering must replace captured builder header with internal theme chrome'
 assert "data-elementor-type=[\"\\']footer" in snapshot_runtime and 'site-header' in (ROOT / 'page-snapshot.php').read_text(encoding='utf-8'), 'Snapshot rendering must use the theme-owned header/footer structure'
 assert (ROOT / 'template-parts/site-header.php').is_file() and (ROOT / 'template-parts/site-footer.php').is_file(), 'Internal shared chrome templates are required'
