@@ -532,22 +532,47 @@ function lakecare_snapshot_content( $slug ) {
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
 	$html = lakecare_forms_integrate_snapshot_markup( $html, $slug );
 	if ( 'student-login' === $slug ) {
-		if ( get_option( 'users_can_register' ) && ! is_user_logged_in() ) {
-			$register = '<p class="lc-student-register">New student? <a href="' . esc_url( wp_registration_url() ) . '">Create an account</a>.</p>';
-			$html = str_replace( '</form>', '</form>' . $register, $html );
-		}
 		$dashboard_page = get_page_by_path( 'student-dashboard', OBJECT, 'page' );
 		$dashboard_url = function_exists( 'carefirst_lms_dashboard_url' ) ? carefirst_lms_dashboard_url() : ( $dashboard_page ? get_permalink( $dashboard_page ) : home_url( '/student-dashboard/' ) );
 		$redirect_url = isset( $_GET['academy'] ) && 'courses' === sanitize_key( wp_unslash( $_GET['academy'] ) ) ? lakecare_academy_catalog_url() : $dashboard_url;
-		$html = preg_replace_callback( '~(<input\s+type="hidden"\s+name="redirect_to"\s+value=")[^"]*(")~i', static function ( $match ) use ( $redirect_url ) {
-			return $match[1] . esc_url( $redirect_url ) . $match[2];
-		}, $html, 1 );
-		$login_url = esc_url( wp_login_url() );
 		$reset_url = esc_url( lakecare_password_reset_page_url( $dashboard_url ) );
-		$html = preg_replace_callback( '~<form\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
-			$tag = preg_replace( '~\saction="[^"]*"~i', ' action="' . $login_url . '"', $match[0], 1 );
+		// Use WordPress core's login form so test-cookie handling, authentication, and redirect fields stay native.
+		$login_form = wp_login_form( array(
+			'echo' => false,
+			'redirect' => $redirect_url,
+			'form_id' => 'lakecare-student-login-form',
+			'label_username' => 'Username or Email Address',
+			'label_password' => 'Password',
+			'label_remember' => 'Remember Me',
+			'label_log_in' => 'Sign In',
+			'remember' => true,
+		) );
+		$login_form = preg_replace_callback( '~<form\b[^>]*>~i', static function ( $match ) {
+			$tag = preg_replace_callback( '~\bclass="([^"]*)"~i', static function ( $class ) {
+				return 'class="' . esc_attr( trim( $class[1] . ' elementor-login elementor-form' ) ) . '"';
+			}, $match[0], 1 );
+			if ( ! preg_match( '~\bclass="~i', $tag ) ) { $tag = preg_replace( '~>$~', ' class="elementor-login elementor-form">', $tag, 1 ); }
+			return preg_replace( '~>$~', ' aria-label="Student sign-in">', $tag, 1 );
+		}, $login_form, 1 );
+		$login_form = preg_replace_callback( '~<label\b[^>]*>~i', static function ( $match ) {
+			return preg_replace( '~>$~', ' class="elementor-field-label">', $match[0], 1 );
+		}, $login_form );
+		$login_form = preg_replace_callback( '~<input\b[^>]*\bname="(?:log|pwd)"[^>]*>~i', static function ( $match ) {
+			$tag = preg_replace_callback( '~\bclass="([^"]*)"~i', static function ( $class ) {
+				return 'class="' . esc_attr( trim( $class[1] . ' elementor-field elementor-field-textual elementor-size-sm' ) ) . '"';
+			}, $match[0], 1 );
+			if ( ! preg_match( '~\bclass="~i', $tag ) ) { $tag = preg_replace( '~>$~', ' class="elementor-field elementor-field-textual elementor-size-sm">', $tag, 1 ); }
+			if ( ! preg_match( '~\brequired(?:\s|=|>)~i', $tag ) ) { $tag = preg_replace( '~\s*/?>$~', ' required>', $tag, 1 ); }
 			return $tag;
-		}, $html, 1 );
+		}, $login_form );
+		$login_form = preg_replace( '~<p class="login-remember"~i', '<p class="login-remember elementor-remember-me"', $login_form, 1 );
+		$login_form = preg_replace_callback( '~<input\b[^>]*\bname="wp-submit"[^>]*>~i', static function ( $match ) {
+			return preg_replace_callback( '~\bclass="([^"]*)"~i', static function ( $class ) {
+				return 'class="' . esc_attr( trim( $class[1] . ' elementor-button' ) ) . '"';
+			}, $match[0], 1 );
+		}, $login_form, 1 );
+		$login_form .= '<p class="lc-student-register">New to CareFirst Academy? <a href="' . esc_url( lakecare_academy_catalog_url() . '#complimentary-course-registration' ) . '">Explore courses and register</a>.</p>';
+		$html = preg_replace( '~<form\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>.*?</form>~is', $login_form, $html, 1 );
 		$html = preg_replace_callback( '~<a\b[^>]*class="[^"]*elementor-lost-password[^"]*"[^>]*>~i', static function ( $match ) use ( $reset_url ) {
 			return preg_replace( '~\bhref="[^"]*"~i', ' href="' . $reset_url . '"', $match[0], 1 );
 		}, $html, 1 );
