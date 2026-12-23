@@ -4,10 +4,16 @@
   --lakecare-type-subheading-family: "Judson", Georgia, serif;
   --lakecare-type-description-family: "Inter", Arial, sans-serif;
   --lakecare-type-button-family: "Inter", Arial, sans-serif;
-  --lakecare-type-heading: 40px;
-  --lakecare-type-subheading: 24px;
+  --lakecare-type-heading: 85px;
+  --lakecare-type-subheading: 55px;
+  --lakecare-type-h1: 85px;
+  --lakecare-type-h2: 55px;
+  --lakecare-type-h3: 32px;
+  --lakecare-type-h4: 26px;
+  --lakecare-type-h5: 22px;
+  --lakecare-type-h6: 20px;
   --lakecare-type-description: 16px;
-  --lakecare-type-button: 16px;
+  --lakecare-type-button: 14px;
 }
 
 /* Apply the description family to ordinary text, form controls and navigation.
@@ -17,46 +23,41 @@ body:not(#lakecare-type-override) :where(:not(h1, h2, h3, h4, h5, h6, i, svg, pa
   font-family: var(--lakecare-type-description-family) !important;
 }
 
-/* The ID negation adds cascade weight without depending on a real element ID;
-   this keeps the scale consistent over captured Elementor and plugin styles. */
-body:not(#lakecare-type-override) :is(h1, h2, .elementor-heading-title, .ekit-heading--title, .elementskit-section-title) {
+/* Keep the source brand's responsive Judson hierarchy and Inter body/button scale. */
+body:not(#lakecare-type-override) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, .ekit-heading--title, .elementskit-section-title) {
   font-family: var(--lakecare-type-heading-family) !important;
-  font-size: var(--lakecare-type-heading) !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
 }
-body:not(#lakecare-type-override) :is(h3, h4, h5, h6,
-  footer h2,
-  .elementor-location-footer h2,
-  .elementor-element-4326e88 .elementor-heading-title,
-  .elementor-element-80e311d .elementor-heading-title,
-  .elementor-element-0d2c50a .elementor-heading-title,
-  .lc-team-card h2,
-  .elementor-element-d9cf356 .elementor-heading-title,
-  .elementor-element-ca9c2ef .elementor-heading-title,
-  .elementor-element-d1dcd0d .elementor-heading-title,
-  .elementor-element-5ddfae2 .elementor-heading-title,
-  .elementor-element-4c6fae1 .elementor-heading-title,
-  .elementor-element-07663ad .elementor-heading-title,
-  .elementor-element-c06715e .elementor-heading-title,
-  .elementor-element-1e8afe2 .elementor-heading-title,
-  .elementor-element-80bfb29 .elementor-heading-title,
-  .elementor-element-8887de2 .elementor-heading-title,
-  .elementor-element-c2299bc .elementor-heading-title,
-  .elementor-element-80491f5 .elementor-heading-title,
-  .elementor-element-6ef72d2 .elementor-heading-title,
-  .elementor-element-656ccc6 .elementor-heading-title,
-  .elementor-element-4ca90e0 .elementor-heading-title,
-  .elementor-element-9cd9af3 .elementor-heading-title,
-  .elementor-element-95aa5d2 .elementor-heading-title,
-  .elementor-element-41f64fc .elementor-heading-title,
-  .elementor-element-f031eb1 .elementor-heading-title,
-  .elementor-element-996a210 .elementor-heading-title,
-  .elementor-251 :is(.elementor-element-3ce141b, .elementor-element-152f211, .elementor-element-310e5e2, .elementor-element-3c9a2ac, .elementor-element-863f2bf, .elementor-element-bfba9d0, .elementor-element-1027298, .elementor-element-43fce1e, .elementor-element-62d6117) .elementor-heading-title) {
-  font-family: var(--lakecare-type-subheading-family) !important;
-  font-size: var(--lakecare-type-subheading) !important;
-  font-weight: 700 !important;
+body:not(#lakecare-type-override) :is(h1, .elementor-widget-heading h1) {
+  font-size: var(--lakecare-type-h1) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -1px !important;
+}
+body:not(#lakecare-type-override) :is(h2, .elementor-widget-heading h2, footer h2, .elementor-location-footer h2) {
+  font-size: var(--lakecare-type-h2) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.8px !important;
+}
+body:not(#lakecare-type-override) :is(h3, .elementor-widget-heading h3) {
+  font-size: var(--lakecare-type-h3) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.5px !important;
+}
+body:not(#lakecare-type-override) :is(h4, .elementor-widget-heading h4) {
+  font-size: var(--lakecare-type-h4) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.5px !important;
+}
+body:not(#lakecare-type-override) :is(h5, .elementor-widget-heading h5) {
+  font-size: var(--lakecare-type-h5) !important;
   line-height: 1.3 !important;
+  letter-spacing: -.5px !important;
+}
+body:not(#lakecare-type-override) :is(h6, .elementor-widget-heading h6) {
+  font-size: var(--lakecare-type-h6) !important;
+  line-height: 1.4 !important;
+  letter-spacing: -.5px !important;
 }
 /* Nested emphasis and links inside headings must keep their heading family. */
 body:not(#lakecare-type-override) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, .ekit-heading--title, .elementskit-section-title) :where(span, strong, em, a) {
@@ -96,7 +97,23 @@ body:not(#lakecare-type-override) :is(button, .elementor-button, .wp-block-butto
 
 @media (max-width: 767px) {
   :root {
-    --lakecare-type-heading: 32px;
-    --lakecare-type-subheading: 21px;
+    --lakecare-type-h1: 45px;
+    --lakecare-type-h2: 41px;
+    --lakecare-type-h3: 25px;
+    --lakecare-type-h4: 23px;
+    --lakecare-type-h5: 19px;
+    --lakecare-type-h6: 18px;
+    --lakecare-type-description: 15px;
+  }
+}
+@media (max-width: 1024px) and (min-width: 768px) {
+  :root {
+    --lakecare-type-h1: 65px;
+    --lakecare-type-h2: 46px;
+    --lakecare-type-h3: 27px;
+    --lakecare-type-h4: 24px;
+    --lakecare-type-h5: 20px;
+    --lakecare-type-h6: 19px;
+    --lakecare-type-description: 15px;
   }
 }
