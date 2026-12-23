@@ -203,7 +203,15 @@ function lakecare_snapshot_localize_img_srcset( $html ) {
 
 /** Remove snapshot style blocks after their CSS has been collected into per-page theme assets. */
 function lakecare_snapshot_remove_style_blocks( $html ) {
-	return preg_replace( '~<style\b[^>]*>.*?</style\s*>~is', '', $html );
+	return preg_replace_callback( '~<style\b([^>]*)>.*?</style\s*>~is', static function ( $match ) {
+		$attributes = $match[1];
+		// Keep WordPress-owned global/custom/form tokens; they are not generated Elementor CSS
+		// and removing them silently drops site-wide theme settings and custom styling.
+		if ( preg_match( '~\bid=["\'](?:global-styles-inline-css|wp-custom-css|wpforms-css-vars-root)["\']~i', $attributes ) ) {
+			return $match[0];
+		}
+		return '';
+	}, $html );
 }
 
 function lakecare_snapshot_enqueue_inline_css() {
@@ -243,8 +251,8 @@ function lakecare_snapshot_head_assets() {
 	if ( false !== $assets ) {
 		$assets = lakecare_snapshot_remove_style_blocks( $assets );
 		// Snapshot presentation is owned by the theme; do not depend on generated Elementor/Elementskit CSS files.
-		$assets = preg_replace( "~<link[^>]*id='(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^']*-css|widget-[^']+-css|e-animation-[^']+-css|ekit-[^']+-css|swiper-css|e-swiper-css)'[^>]*>~i", '', $assets );
-		$assets = preg_replace( '~<link[^>]*id="(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^"]*-css|widget-[^"]+-css|e-animation-[^"]+-css|ekit-[^"]+-css|swiper-css|e-swiper-css)"[^>]*>~i', '', $assets );
+		$assets = preg_replace( "~<link[^>]*id='(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^']*-css|widget-[^']+-css|e-animation-[^']+-css|ekit-[^']+-css|swiper-css|e-swiper-css|elementor-gf-[^']+-css|carefirst-lms-fonts-css)'[^>]*>~i", '', $assets );
+		$assets = preg_replace( '~<link[^>]*id="(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^"]*-css|widget-[^"]+-css|e-animation-[^"]+-css|ekit-[^"]+-css|swiper-css|e-swiper-css|elementor-gf-[^"]+-css|carefirst-lms-fonts-css)"[^>]*>~i', '', $assets );
 		$assets = lakecare_snapshot_rewrite_urls( $assets );
 		if ( 'home' === $slug ) {
 			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
@@ -308,38 +316,7 @@ function lakecare_snapshot_output_site_enhancements() {
 }
 add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );
 
-/** Reuse the current WordPress-registered page scripts where possible, so Elementor gets fresh dependencies. */
-function lakecare_snapshot_enqueue_scripts() {
-	if ( lakecare_uses_academy_dashboard() ) { return; }
-	$slug = lakecare_snapshot_slug();
-	$file = get_template_directory() . '/snapshots/scripts.json';
-	if ( ! isset( lakecare_snapshot_pages()[ $slug ] ) || ! is_readable( $file ) ) { return; }
-	$manifest = json_decode( file_get_contents( $file ), true );
-	if ( ! is_array( $manifest ) || empty( $manifest[ $slug ] ) ) { return; }
-	$scripts = wp_scripts();
-	foreach ( $manifest[ $slug ] as $source ) {
-		$source = lakecare_snapshot_rewrite_urls( $source );
-		$source_path = wp_parse_url( $source, PHP_URL_PATH );
-		$handle = '';
-		foreach ( $scripts->registered as $registered_handle => $registered_script ) {
-			$registered_path = wp_parse_url( $registered_script->src, PHP_URL_PATH );
-			if ( $registered_path && $source_path && $registered_path === $source_path ) {
-				$handle = $registered_handle;
-				break;
-			}
-		}
-		if ( $handle ) {
-			wp_enqueue_script( $handle );
-			continue;
-		}
-		$handle = 'lakecare_snapshot_' . substr( md5( $source ), 0, 12 );
-		// Captured widget scripts often expect jQuery even when the source-site handle
-		// registration (which normally declares that dependency) is unavailable here.
-		wp_register_script( $handle, $source, array( 'jquery' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-		wp_enqueue_script( $handle );
-	}
-}
-add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_scripts', 99 );
+/** Snapshot markup uses theme-owned behavior; do not enqueue stale captured Elementor/Elementskit scripts. */
 
 /** Provide a theme-owned, keyboard-accessible mobile menu without relying on Elementskit JS. */
 function lakecare_enqueue_primary_menu_controller() {
