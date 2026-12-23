@@ -117,6 +117,18 @@ for forbidden in ('$39.00', '$49.00', 'No reviews yet', 'data-carefirst-enroll='
 assert 'href="/academy-courses/"' in visible_academy and 'Explore Courses' in visible_academy
 assert 'href="/student-login/"' in visible_academy
 
+care_next = (SNAPSHOTS / 'care-next.html').read_text(encoding='utf-8')
+partnership_page = (SNAPSHOTS / 'partnership.html').read_text(encoding='utf-8')
+for pathway in ('CARE Faith Youth', 'CARE Community Youth'):
+    assert pathway in care_next and pathway in partnership_page, f'Exact CARE Next pathway name missing from public program/partnership pages: {pathway}'
+assert 'inquiry_type=CARE%20Next%20Program%20Inquiry' in care_next and 'initiative=CARE%20Faith%20Youth%20and%20CARE%20Community%20Youth' in care_next, 'Youth program inquiries must route with both named pathways'
+for slug in ('care-next', 'care-faith-youth', 'care-community-youth'):
+    youth_page = (SNAPSHOTS / f'{slug}.html').read_text(encoding='utf-8')
+    workshop_urls = re.findall(r'href="([^"]*inquiry_type=Request%20a%20Workshop[^"]*)"', youth_page)
+    assert workshop_urls and all('workshop=' in url for url in workshop_urls), f'{slug} workshop inquiries must name a specific workshop'
+assert 'href="#community-workshops"' in (SNAPSHOTS / 'care-community-youth.html').read_text(encoding='utf-8'), 'Generic community workshop CTA should direct visitors to named workshop choices'
+assert 'partnership/#partnership-inquiry-form' in care_next, 'Organizational partnership CTA must use the dedicated partnership form'
+
 login_snapshot = (SNAPSHOTS / 'student-login.html').read_text(encoding='utf-8')
 assert 'lc-login-eyebrow' in login_snapshot and 'STUDENT PORTAL' in login_snapshot
 assert 'olive-koala-859332.hostingersite.com' not in login_snapshot, 'Login and password-reset links must stay on the active WordPress site'
