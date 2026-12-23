@@ -333,8 +333,11 @@ function lakecare_snapshot_head_assets() {
 	if ( false !== $assets ) {
 		$assets = lakecare_snapshot_remove_style_blocks( $assets );
 		// Snapshot presentation is owned by the theme; do not depend on generated Elementor/Elementskit CSS files.
-		$assets = preg_replace( "~<link[^>]*id='(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^']*-css|widget-[^']+-css|e-animation-[^']+-css|ekit-[^']+-css|swiper-css|e-swiper-css|elementor-gf-[^']+-css|carefirst-lms-fonts-css)'[^>]*>~i", '', $assets );
-		$assets = preg_replace( '~<link[^>]*id="(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^"]*-css|widget-[^"]+-css|e-animation-[^"]+-css|ekit-[^"]+-css|swiper-css|e-swiper-css|elementor-gf-[^"]+-css|carefirst-lms-fonts-css)"[^>]*>~i', '', $assets );
+		// Keep the Elementskit icon font (elementor-icons-ekiticons-css): it is rewritten to the
+		// bundled local copy below and renders the hero arrows and menu glyphs. Only Elementor's
+		// own icon stylesheet is stripped.
+		$assets = preg_replace( "~<link[^>]*id='(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons-css|widget-[^']+-css|e-animation-[^']+-css|ekit-[^']+-css|swiper-css|e-swiper-css|elementor-gf-[^']+-css|carefirst-lms-fonts-css)'[^>]*>~i", '', $assets );
+		$assets = preg_replace( '~<link[^>]*id="(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons-css|widget-[^"]+-css|e-animation-[^"]+-css|ekit-[^"]+-css|swiper-css|e-swiper-css|elementor-gf-[^"]+-css|carefirst-lms-fonts-css)"[^>]*>~i', '', $assets );
 		$assets = lakecare_snapshot_rewrite_urls( $assets );
 		if ( 'home' === $slug ) {
 			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
