@@ -1244,6 +1244,9 @@ body.page-id-26 .lc-booking-cta:focus-visible { outline: 3px solid #d7a94b; outl
 }
 @media (prefers-reduced-motion: reduce) { body.page-id-26 .lc-booking-cta { transition: none; } }
 
+/* Home: affiliates are paused pending client approval; enforce hidden state even if builder styles target the section. */
+body.home .elementor-251 #xs_client_2[hidden] { display:none!important; }
+
 /* Home: keep affiliate logos independent of carousel initialization and give
    the mission, motto and tagline clear contrast against their section. */
 body.home .elementor-251 #xs_client_2 .lakecare-affiliates-grid {
