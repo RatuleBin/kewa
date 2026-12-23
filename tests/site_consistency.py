@@ -153,6 +153,9 @@ snapshot_runtime = (ROOT / 'functions.php').read_text(encoding='utf-8')
 assert "lakecare_snapshot_replace_div( $html, 'ekit-template-content-header', '' )" in snapshot_runtime, 'Snapshot rendering must replace captured builder header with internal theme chrome'
 assert "data-elementor-type=[\"\\']footer" in snapshot_runtime and 'site-header' in (ROOT / 'page-snapshot.php').read_text(encoding='utf-8'), 'Snapshot rendering must use the theme-owned header/footer structure'
 assert (ROOT / 'template-parts/site-header.php').is_file() and (ROOT / 'template-parts/site-footer.php').is_file(), 'Internal shared chrome templates are required'
+chrome_css = (ROOT / 'assets/css/site-chrome.css').read_text(encoding='utf-8')
+assert 'grid-template-areas: "brand . action" "navigation navigation navigation"' in chrome_css, 'Tablet navigation must have a dedicated full-width row'
+assert 'var(--lakecare-color-primary-dark' in chrome_css and 'var(--lakecare-color-primary-light' in chrome_css, 'Shared chrome should use site-wide brand color tokens'
 for logo in ('737047E3-C762-437D-8686-34965F934A9F.png', '737047E3-C762-437D-8686-34965F934A9F-1.png'):
     assert (ROOT / 'assets/images/uploads/2026/04' / logo).is_file(), f'Bundled shared-chrome logo missing: {logo}'
     assert logo in (ROOT / 'template-parts/site-header.php').read_text(encoding='utf-8') + (ROOT / 'template-parts/site-footer.php').read_text(encoding='utf-8'), f'Shared chrome should use bundled local logo {logo}'
