@@ -102,6 +102,8 @@ law_routes_php = (ROOT / 'functions.php').read_text(encoding='utf-8')
 assert "'care-law-school' => array( 'title' => 'CARE Law School'" in law_routes_php, 'CARE Law School needs a registered snapshot route'
 assert "get_page_by_path( 'care-law-school'" in law_routes_php, 'Missing CARE Law School route must be provisioned on active sites'
 assert 'Currently in development with release updates forthcoming' in advocacy
+partnership = (SNAPSHOTS / 'partnership.html').read_text(encoding='utf-8')
+assert 'portal is still in setup and is not available for use' in partnership and 'not provided through public links' in partnership, 'Partner portal availability and restricted-resource boundary must be explicit'
 assert "params.get('initiative')" in (ROOT / 'assets/js/lakecare-form-submit.js').read_text(encoding='utf-8')
 moh = (SNAPSHOTS / 'matters-of-the-heart.html').read_text(encoding='utf-8')
 assert 'id="moh-intro-title"' in moh and 'Register for Free Course' in moh, 'Complimentary course registration CTA or overview missing'

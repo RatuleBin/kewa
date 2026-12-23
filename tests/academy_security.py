@@ -18,6 +18,9 @@ with ZipFile(plugin_path) as plugin:
     helpers = plugin.read('carefirst-courses/includes/helpers.php').decode()
     assert "carefirst_lms_option( 'payment_mode', 'stripe' )" in helpers, 'Live enrollment must default to payment-verified mode'
     assert "'permission_callback' => function () { return is_user_logged_in(); }" in rest, 'Student data and progress endpoints must require a signed-in account'
+    assert "carefirst_lms_user_course_ids( $user->ID )" in rest and "carefirst_lms_user_has_access( $user->ID, $course->ID )" in rest, 'Students must only receive and update courses with active enrollment'
+    assert "'public'              => false" in plugin.read('carefirst-courses/includes/post-types.php').decode(), 'Course records containing curriculum must not be publicly queryable'
+    assert "'fileUrl'       => ''" in rest and "'permission_callback' => function () { return is_user_logged_in(); }" in rest, 'Private lesson files must not be exposed as public download URLs'
     assert "! carefirst_lms_user_has_access( $user->ID, $course->ID )" in rest, 'Progress must not be saved for courses without active enrollment'
     db = plugin.read('carefirst-courses/includes/db.php').decode()
     assert 'function carefirst_lms_save_progress' in db and '$wpdb->replace( carefirst_lms_table( \'progress\'' in db and 'function carefirst_lms_get_progress' in db, 'Progress must persist for the authorized student and course'
