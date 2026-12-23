@@ -1,7 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $home = home_url( '/' );
-$logo = home_url( '/wp-content/uploads/2026/04/737047E3-C762-437D-8686-34965F934A9F.png' );
+$logo = get_template_directory_uri() . '/assets/images/uploads/2026/04/737047E3-C762-437D-8686-34965F934A9F.png';
 ?>
 <a class="lc-skip-link" href="#content">Skip to content</a>
 <header class="lc-site-header">
