@@ -149,6 +149,11 @@ for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
 for href in ('/partnership/', '/booking-now/'):
     assert f'href="{href}"' in about, f'About Us link missing: {href}'
+snapshot_runtime = (ROOT / 'functions.php').read_text(encoding='utf-8')
+for preserved_style_id in ('global-styles-inline-css', 'wp-custom-css', 'wpforms-css-vars-root'):
+    assert preserved_style_id in snapshot_runtime, f'Snapshot style sanitizer must preserve WordPress-owned {preserved_style_id}'
+assert 'add_action( \'wp_enqueue_scripts\', \'lakecare_snapshot_enqueue_scripts\'' not in snapshot_runtime, 'Snapshots must not enqueue captured Elementor/Elementskit JavaScript dependencies'
+assert 'elementor-gf-' in snapshot_runtime and 'carefirst-lms-fonts-css' in snapshot_runtime, 'Use bundled local fonts rather than captured Google font stylesheets'
 compat_css = (ROOT / 'assets/css/elementor-compat.css').read_text(encoding='utf-8')
 assert ':has(> .e-con)' in compat_css and 'flex-direction: row;' in compat_css, 'Desktop snapshots need theme-owned nested-container row layouts'
 assert 'flex: 1 1 100%; width: 100%;' in compat_css, 'Nested desktop columns must stack at mobile widths'
