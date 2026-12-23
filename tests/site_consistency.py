@@ -182,4 +182,21 @@ assert 'Care first, grow well.' not in home_copy and 'Equipping identity. Streng
 for public_snapshot in SNAPSHOTS.glob('*.html'):
     assert 'CARE Project Program Implementation' not in public_snapshot.read_text(encoding='utf-8'), f'Retired CARE Project still appears in {public_snapshot.name}'
 assert 'LinkedIn</span>' not in ''.join(path.read_text(encoding='utf-8') for path in SNAPSHOTS.glob('*.html')), 'Unverified LinkedIn item must not be shown'
+expected_header_routes = {'/', '/lake-care/', '/carefirst-academy/', '/student-login/', '/student-dashboard/', '/care-advocacy/', '/care-next/', '/care-faith-youth/', '/care-community-youth/', '/care-media/', '/partnership/'}
+for page in SNAPSHOTS.glob('*.html'):
+    if page.name.endswith('-head.html') or page.name == 'student-dashboard.html':
+        continue  # The authenticated LMS dashboard intentionally has its own private application chrome.
+    markup = page.read_text(encoding='utf-8')
+    if 'id="menu-primary-menu"' in markup:
+        start = markup.index('id="menu-primary-menu"')
+        end = markup.index('</ul><div class="elementskit-nav-identity-panel">', start)
+        header = markup[start:end]
+    elif page.name == 'student-password-reset.html':
+        start = markup.index('<nav class="lc-reset-desktop-nav"')
+        end = markup.index('</nav>', start)
+        header = markup[start:end]
+    else:
+        continue
+    routes = set(re.findall(r'href="([^"]+)"', header))
+    assert routes == expected_header_routes, f'Header navigation differs on {page.name}: missing {expected_header_routes - routes}, extra {routes - expected_header_routes}'
 print(f'Checked {len(PAGES)} page snapshots, shared routes, and typography roles.')
