@@ -1,0 +1,63 @@
+/* Site-wide design contract. Page-specific rules may refine a component, but should
+   use these font, color, rhythm, radius, and width tokens rather than new values. */
+:root {
+	--lakecare-space-1: 4px;
+	--lakecare-space-2: 8px;
+	--lakecare-space-3: 12px;
+	--lakecare-space-4: 16px;
+	--lakecare-space-5: 24px;
+	--lakecare-space-6: 32px;
+	--lakecare-space-7: 48px;
+	--lakecare-space-8: 64px;
+	--lakecare-content-max: 1200px;
+}
+body {
+	font-family: var(--lakecare-font-body, Inter, Arial, sans-serif);
+	color: var(--lakecare-color-text, #334155);
+	line-height: 1.6;
+}
+body :is(button, input, select, textarea) { font-family: var(--lakecare-font-body, Inter, Arial, sans-serif); }
+main :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title) {
+	font-family: var(--lakecare-font-heading, Judson, Georgia, serif);
+	color: var(--lakecare-color-heading, #0f172a);
+	line-height: 1.22;
+}
+main h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); }
+main h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+main h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
+main :is(p, li, blockquote, .elementor-widget-text-editor) {
+	font-family: var(--lakecare-font-body, Inter, Arial, sans-serif);
+	color: var(--lakecare-color-text, #334155);
+	line-height: 1.7;
+}
+main p { margin-block: 0 var(--lakecare-space-4); }
+main p:last-child { margin-bottom: 0; }
+main :is(ul, ol) { padding-inline-start: 1.25em; }
+main li + li { margin-top: var(--lakecare-space-2); }
+main a:not(.elementor-button):not(.wp-element-button):not(.wp-block-button__link) {
+	color: var(--lakecare-color-primary, #137a87);
+	text-underline-offset: 3px;
+}
+main a:not(.elementor-button):not(.wp-element-button):not(.wp-block-button__link):hover,
+main a:not(.elementor-button):not(.wp-element-button):not(.wp-block-button__link):focus-visible {
+	color: var(--lakecare-color-primary-dark, #0b535c);
+}
+main :is(.elementor-button, .wpforms-submit, .wpforms-page-button, .wp-element-button, .wp-block-button__link) {
+	font-family: var(--lakecare-font-body, Inter, Arial, sans-serif);
+	font-weight: 700;
+	transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+main :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+	border-color: var(--lakecare-color-border, #e2e8f0);
+	border-radius: var(--lakecare-radius-md, 10px);
+	color: var(--lakecare-color-text, #334155);
+}
+main :is(input, select, textarea):focus-visible {
+	border-color: var(--lakecare-color-primary, #137a87);
+	outline-color: var(--lakecare-color-primary, #137a87);
+}
+@media (max-width: 767px) {
+	main h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
+	main h2 { font-size: clamp(1.65rem, 6vw, 2.1rem); }
+	main p { margin-block-end: var(--lakecare-space-3); }
+}
