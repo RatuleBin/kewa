@@ -1369,6 +1369,18 @@ body.page-id-2555 .elementor-2555 .elementor-element-518e9fa .elementor-button:f
 .lc-academy-private nav a { color:#0b535c; text-decoration:underline; text-underline-offset:3px; }
 .lc-academy-private h1 { margin:0 0 16px; }
 .lc-academy-private > p { margin:0 0 32px; }
+.lc-free-course-registration { margin:32px 0 48px; padding:clamp(22px,4vw,38px); border:1px solid #d8e5e6; border-radius:16px; background:#f5faf9; }
+.lc-free-course-registration h2 { margin:0 0 12px; font:400 clamp(27px,3vw,38px)/1.2 Judson,Georgia,serif; }
+.lc-free-course-registration > p { max-width:760px; line-height:1.6; }
+.lc-free-registration-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; max-width:800px; margin-top:22px; }
+.lc-free-registration-form p { margin:0; }
+.lc-free-registration-form label { display:block; margin-bottom:6px; font-weight:650; }
+.lc-free-registration-form input { box-sizing:border-box; width:100%; min-height:48px; padding:11px 13px; border:1px solid #aebfc1; border-radius:8px; background:#fff; color:#173337; font:inherit; }
+.lc-free-registration-form button { align-self:end; min-height:48px; padding:11px 18px; border:0; border-radius:8px; background:#0b535c; color:#fff; font:700 16px/1.3 Inter,Arial,sans-serif; cursor:pointer; }
+.lc-free-registration-status { padding:14px 16px; border-left:4px solid #137a87; background:#fff; }
+.lc-registration-trap { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip:rect(1px,1px,1px,1px)!important; white-space:nowrap!important; }
+.lc-free-registration-form :is(input,button):focus-visible { outline:3px solid #137a87; outline-offset:3px; }
+@media(max-width:640px) { .lc-free-registration-form { grid-template-columns:1fr; } }
 .lc-academy-private .cfl-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
 .lc-academy-private .cfl-card { min-width:0; }
 .lc-academy-private :is(a,button):focus-visible,.lc-academy-action:focus-visible { outline:3px solid #137a87; outline-offset:3px; }
