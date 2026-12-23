@@ -180,6 +180,10 @@ assert '.elementskit-menu-hamburger {\n\t\tdisplay: inline-flex !important;' in 
 menu_js = (ROOT / 'assets/js/primary-menu.js').read_text(encoding='utf-8')
 assert "aria-expanded" in menu_js and "event.key === 'Escape'" in menu_js and 'lc-site-header' in menu_js, 'Mobile menu must be accessible and operable without Elementskit JavaScript'
 assert "lakecare-primary-menu" in (ROOT / 'functions.php').read_text(encoding='utf-8'), 'Theme-owned primary menu controller must be enqueued'
+design_css = (ROOT / 'assets/css/design-system.css').read_text(encoding='utf-8')
+for design_token in ('--lakecare-space-1: 4px', '--lakecare-space-5: 24px', '--lakecare-space-8: 64px', '--lakecare-content-max: 1200px'):
+    assert design_token in design_css, f'Missing shared spacing/layout token {design_token}'
+assert 'lakecare-design-system-css' in snapshot_runtime, 'The design system stylesheet must be loaded across snapshot routes'
 brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 for token in ('--lakecare-font-heading:', '--lakecare-font-body:', '--lakecare-color-primary:', '--lakecare-color-primary-dark:', '--lakecare-color-text:'):
     assert token in brand_css, f'Missing shared design token {token}'

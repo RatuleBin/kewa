@@ -357,6 +357,11 @@ function lakecare_snapshot_output_site_enhancements() {
 		$chrome_url = get_template_directory_uri() . '/assets/css/site-chrome.css?ver=' . rawurlencode( (string) md5_file( $chrome_file ) );
 		echo '<link rel="stylesheet" id="lakecare-site-chrome-css" href="' . esc_url( $chrome_url ) . '" media="all" />' . "\n";
 	}
+	$design_file = get_template_directory() . '/assets/css/design-system.css';
+	if ( is_readable( $design_file ) ) {
+		$design_url = get_template_directory_uri() . '/assets/css/design-system.css?ver=' . rawurlencode( (string) md5_file( $design_file ) );
+		echo '<link rel="stylesheet" id="lakecare-design-system-css" href="' . esc_url( $design_url ) . '" media="all" />' . "\n";
+	}
 	$compat_file = get_template_directory() . '/assets/css/elementor-compat.css';
 	if ( is_readable( $compat_file ) ) {
 		$compat_url = get_template_directory_uri() . '/assets/css/elementor-compat.css?ver=' . rawurlencode( (string) md5_file( $compat_file ) );
