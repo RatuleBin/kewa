@@ -36,19 +36,19 @@ body.admin-bar .lc-site-header { top: 32px; }
 	margin-inline: auto;
 }
 .lc-site-header__brand { display: inline-flex; align-items: center; width: fit-content; }
-.lc-site-header__brand img { display: block; width: 72px; height: auto; }
+.lc-site-header__brand img { display: block; width: 60px; height: auto; }
 .lc-primary-navigation { min-width: 0; }
 .lc-primary-navigation__list,
 .lc-submenu,
 .lc-site-footer ul { margin: 0; padding: 0; list-style: none; }
 .lc-primary-navigation__list { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.6vw, 26px); }
-.lc-primary-navigation a { color: var(--lakecare-color-primary-dark, #0b535c); font-size: 14px; font-weight: 650; line-height: 1.35; text-decoration: none; }
+.lc-primary-navigation a { color: var(--lakecare-color-primary-dark, #2e4053); font-size: 14px; font-weight: 500; line-height: 1.6; text-decoration: none; }
 .lc-primary-navigation__list > li { position: relative; display: flex; align-items: center; gap: 3px; }
 .lc-primary-navigation__list > li > a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .lc-primary-navigation a:hover,
-.lc-primary-navigation a:focus-visible { color: var(--lakecare-color-primary-dark, #0b535c); text-decoration: underline; text-underline-offset: 4px; }
+.lc-primary-navigation a:focus-visible { color: var(--lakecare-color-primary, #137a87); text-decoration: underline; text-underline-offset: 4px; }
 .lc-primary-navigation__list > li > a[aria-current="page"],
-.lc-nav-has-children.is-current-parent > a { border-radius: 999px; background: var(--lakecare-color-primary-light, #ebf6f7); color: var(--lakecare-color-primary-dark, #0b535c); }
+.lc-nav-has-children.is-current-parent > a { border-radius: 8px; background: var(--lakecare-color-primary-light, #e4f1fe); color: var(--lakecare-color-primary-dark, #2e4053); }
 .lc-primary-navigation__list > li > a[aria-current="page"] { padding-inline: 12px; }
 .lc-primary-navigation__list a,
 .lc-site-header__cta,
@@ -65,36 +65,37 @@ body.admin-bar .lc-site-header { top: 32px; }
 .lc-submenu a { display: block; padding: 10px 12px; border-radius: 8px; white-space: nowrap; }
 .lc-submenu a:hover,
 .lc-submenu a:focus-visible { background: var(--lakecare-color-primary-light, #ebf6f7); }
-.lc-site-header__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--lakecare-color-primary-dark, #0b535c); border-radius: 999px; background: var(--lakecare-color-primary-dark, #0b535c); color: var(--lakecare-color-white, #fff); font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.lc-site-header__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; border: 1px solid var(--lakecare-color-primary, #137a87); border-radius: 10px; background: var(--lakecare-color-primary, #137a87); color: var(--lakecare-color-white, #fff); font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; }
 .lc-site-header__cta:hover,
-.lc-site-header__cta:focus-visible { background: var(--lakecare-color-primary-dark, #0b535c); color: var(--lakecare-color-white, #fff); }
+.lc-site-header__cta:focus-visible { background: var(--lakecare-color-accent, #8ab7bd); border-color: var(--lakecare-color-accent, #8ab7bd); color: var(--lakecare-color-white, #fff); }
 .lc-site-menu-toggle { display: none; }
 
-/* Footer palette: light text on the teal surface, dark text on the white contact card.
-   !important and the repeated class are needed to outrank the global text colors in
-   site-enhancements.css, which load later with a specificity of (0,2,1). */
-.lc-site-footer { --lc-footer-heading: var(--lakecare-color-white, #fff); --lc-footer-text: var(--lakecare-color-primary-light, #ebf6f7); --lc-footer-hover: var(--lakecare-color-white, #fff); }
-.lc-site-footer__contact { --lc-footer-heading: var(--lakecare-color-primary-dark, #0b535c); --lc-footer-text: var(--lakecare-color-primary-dark, #0b535c); --lc-footer-hover: var(--lakecare-color-primary, #137a87); }
-.lc-site-footer__policy { --lc-footer-text: var(--lakecare-color-primary-dark, #0b535c); --lc-footer-hover: var(--lakecare-color-primary-dark, #0b535c); }
+/* Footer palette: light text on teal; dark text on the white contact card. */
+.lc-site-footer { --lc-footer-heading: var(--lakecare-color-white, #fff); --lc-footer-text: var(--lakecare-color-secondary, #e4f1fe); --lc-footer-hover: var(--lakecare-color-white, #fff); }
+.lc-site-footer__contact { --lc-footer-heading: var(--lakecare-color-primary-dark, #2e4053); --lc-footer-text: var(--lakecare-color-primary-dark, #2e4053); --lc-footer-hover: var(--lakecare-color-primary, #137a87); }
+.lc-site-footer__policy { --lc-footer-text: var(--lakecare-color-white, #fff); --lc-footer-hover: var(--lakecare-color-secondary, #e4f1fe); }
 body .lc-site-footer.lc-site-footer h2 { color: var(--lc-footer-heading) !important; }
 body .lc-site-footer.lc-site-footer :is(p, li, a) { color: var(--lc-footer-text) !important; }
 body .lc-site-footer.lc-site-footer a:is(:hover, :focus-visible) { color: var(--lc-footer-hover) !important; }
-.lc-site-footer { width: 100%; padding: 54px 24px 22px; background: var(--lakecare-color-primary-dark, #0b535c); color: var(--lakecare-color-white, #fff); }
-.lc-site-footer__inner { box-sizing: border-box; display: grid; grid-template-columns: minmax(220px, 1.35fr) minmax(120px, .65fr) minmax(120px, .65fr) minmax(260px, 1fr); align-items: start; gap: clamp(24px, 3vw, 44px); width: min(100%, 1500px); margin: 0 auto; }
-.lc-site-footer__brand img { display: block; width: 120px; max-width: 100%; height: auto; }
-.lc-site-footer__brand-column p { margin: 16px 0 0; line-height: 1.6; }
-.lc-site-footer h2 { margin: 0 0 16px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.lc-site-footer { width: 100%; padding: 100px 24px 50px; background: var(--lakecare-color-footer, #257d89); color: var(--lakecare-color-white, #fff); }
+.lc-site-footer__inner { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 20%) minmax(0, 15%) minmax(0, 25%); align-items: start; gap: 0; width: min(100%, 1300px); margin: 0 auto 30px; padding-bottom: 48px; border-bottom: 1px solid var(--lakecare-color-accent, #8ab7bd); }
+.lc-site-footer__brand img { display: block; width: 100px; max-width: 100%; height: auto; }
+.lc-site-footer__brand-column p { max-width: 62%; margin: 16px 0 0; color: var(--lc-footer-text) !important; line-height: 1.6; }
+.lc-site-footer h2 { margin: 0 0 16px; color: var(--lc-footer-heading) !important; font-family: var(--lakecare-font-heading, Judson, Georgia, serif); font-size: 26px; font-weight: 500; line-height: 1.2; }
 .lc-site-footer li + li { margin-top: 11px; }
 .lc-site-footer li,
-.lc-site-footer a { font-size: 14px; line-height: 1.55; text-decoration: none; }
+.lc-site-footer a { color: var(--lc-footer-text) !important; font-size: 14px; line-height: 1.55; text-decoration: none; }
 .lc-site-footer a:hover,
-.lc-site-footer a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.lc-site-footer__contact { box-sizing: border-box; margin: 0; padding: 24px; border-radius: 16px; background: var(--lakecare-color-white, #fff); color: var(--lakecare-color-primary-dark, #0b535c); font-style: normal; }
+.lc-site-footer a:focus-visible { color: var(--lc-footer-hover) !important; text-decoration: underline; text-underline-offset: 3px; }
+.lc-site-footer__contact { box-sizing: border-box; margin: 0; padding: 30px; border-radius: 10px; background: var(--lakecare-color-white, #fff); color: var(--lakecare-color-primary-dark, #2e4053); font-style: normal; }
+.lc-site-footer__contact h2 { color: var(--lc-footer-heading) !important; }
 .lc-site-footer__contact li,
-.lc-site-footer__contact a { font-weight: 600; overflow-wrap: anywhere; }
-.lc-site-footer__bottom { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(100%, 1500px); margin: 36px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.24); }
-.lc-site-footer__bottom p { margin: 0; font-size: 13px; }
-.lc-site-footer__policy { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 999px; background: var(--lakecare-color-white, #fff); font-size: 13px !important; font-weight: 700; }
+.lc-site-footer__contact a { color: var(--lc-footer-text) !important; font-weight: 600; overflow-wrap: anywhere; }
+.lc-site-footer__bottom { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(100%, 1300px); margin: 0 auto; padding-top: 0; border-top: 0; }
+.lc-site-footer__bottom p { margin: 0; color: var(--lc-footer-text) !important; font-size: 13px; }
+.lc-site-footer__policy { display: inline-flex; align-items: center; min-height: 38px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--lc-footer-heading) !important; font-size: 14px !important; font-weight: 500; text-decoration: none; }
+.lc-site-footer__policy:hover,
+.lc-site-footer__policy:focus-visible { color: var(--lakecare-color-secondary, #e4f1fe) !important; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1279px) and (min-width: 768px) {
 	.lc-site-header__inner {
@@ -109,7 +110,7 @@ body .lc-site-footer.lc-site-footer a:is(:hover, :focus-visible) { color: var(--
 	.lc-primary-navigation__list { justify-content: flex-start; gap: clamp(12px, 2vw, 26px); }
 	.lc-primary-navigation__list > li > a { min-height: 40px; }
 	.lc-site-header__cta { grid-area: action; }
-	.lc-site-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.lc-site-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 }
 @media (max-width: 767px) {
 	.lc-site-header__inner { position: relative; grid-template-columns: 1fr auto auto; gap: 10px; width: calc(100% - 28px); min-height: 74px; }
@@ -131,6 +132,8 @@ body .lc-site-footer.lc-site-footer a:is(:hover, :focus-visible) { color: var(--
 	.lc-site-header__cta { min-height: 40px; padding-inline: 14px; font-size: 12px; }
 	.lc-site-footer { padding: 38px 20px 18px; }
 	.lc-site-footer__inner { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+	.lc-site-footer__brand-column p { max-width: 100%; }
+	.lc-site-footer__contact { padding: 24px; }
 	.lc-site-footer__bottom { align-items: flex-start; flex-direction: column; gap: 14px; margin-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {

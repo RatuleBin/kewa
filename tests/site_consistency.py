@@ -213,6 +213,10 @@ assert '$mailer->isSMTP();' in forms_php and '$mailer->SMTPAutoTLS' in forms_php
 assert r'str_replace( "\0",' in forms_php and 'smtp_clear_password' in forms_php, 'SMTP password handling must preserve special characters and support clearing'
 
 typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
+brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
+for brand_value in ('#2E4053', '#E4F1FE', '#4F5269', '#8AB7BD', '#137A87', '#F3F6F8'):
+    assert brand_value.lower() in brand_css.lower(), f'Missing LakeCare reference brand color {brand_value}'
+assert '"Judson"' in typography and '"Inter"' in typography, 'LakeCare reference font families must stay in the shared type system'
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
     assert f'--lakecare-type-{role}:' in typography
