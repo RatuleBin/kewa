@@ -1043,12 +1043,10 @@ body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-e
  box-sizing:border-box; display:flex!important; align-items:center!important;
  min-height:clamp(640px,43vw,830px)!important;
 }
-body.home .elementor-251 .elementor-element-cd97057:not(.elementor-motion-effects-element-type-background) {
- background-image:linear-gradient(rgba(8,20,24,.58),rgba(8,20,24,.58)),url('../images/uploads/2026/04/2-scaled.png')!important;
- background-position:center; background-size:cover;
-}
+/* Hero slide backgrounds (including the shared dark overlay) are owned by
+   assets/css/snapshots/home-hero-assets.css so all four slides stay consistent. */
 body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner {
- box-sizing:border-box; width:min(100% - 96px,1424px)!important; max-width:1424px!important;
+ box-sizing:border-box; width:min(100% - 160px,1424px)!important; max-width:1424px!important;
  margin:0 auto!important; padding:65px 0!important;
 }
 body.home .elementor-251 :is(.elementor-element-b99e404,.elementor-element-525cd31,.elementor-element-df7bde6,.elementor-element-c748d3b) {
@@ -1057,7 +1055,10 @@ body.home .elementor-251 :is(.elementor-element-b99e404,.elementor-element-525cd
 body.home .elementor-251 .elementor-element-4a7c74d :is(.elementor-heading-title,.elementor-widget-text-editor,.elementor-icon-list-text) { color:#fff!important; text-align:left!important; }
 body.home .elementor-251 .elementor-element-4a7c74d :is(.elementor-element-3ce141b,.elementor-element-152f211,.elementor-element-310e5e2,.elementor-element-3c9a2ac) .elementor-heading-title { max-width:none!important; margin:0 0 16px!important; }
 body.home .elementor-251 .elementor-element-4a7c74d .elementor-icon-list-icon svg { fill:#fff!important; width:14px; height:14px; }
-body.home .elementor-251 .elementor-swiper-button { position:absolute; z-index:4; top:50%; display:grid; place-items:center; width:48px; height:48px; border-radius:8px; background:#137a87; color:#fff; cursor:pointer; transform:translateY(-50%); }
+body.home .elementor-251 .elementor-swiper-button { position:absolute; z-index:4; top:50%; display:grid; place-items:center; width:48px; height:48px; border:0; border-radius:8px; background:#137a87; color:#fff; font-size:18px; line-height:1; cursor:pointer; user-select:none; transform:translateY(-50%); transition:background-color .2s ease; }
+body.home .elementor-251 .elementor-swiper-button:hover { background:#0b535c; }
+body.home .elementor-251 .elementor-swiper-button:focus-visible { outline:3px solid #f4c96b; outline-offset:2px; }
+body.home .elementor-251 .elementor-swiper-button .icon { font-size:18px; line-height:1; }
 body.home .elementor-251 .elementor-swiper-button-prev { left:12px; }
 body.home .elementor-251 .elementor-swiper-button-next { right:12px; }
 body.home .elementor-251 .elementor-element-96c776b { box-sizing:border-box; background:#dedede!important; padding:clamp(80px,11vw,210px) var(--home-gutter)!important; }
@@ -1095,7 +1096,7 @@ body.home .elementor-251 .elementor-element-2c463ec { width:100%!important; max-
 @media(max-width:767px) {
  body.home .elementor-251 { --home-gutter:24px; }
  body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element { min-height:600px!important; }
- body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width:calc(100% - 96px)!important; padding:50px 0!important; }
+ body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width:calc(100% - 120px)!important; padding:50px 0!important; }
  body.home .elementor-251 .elementor-element-96c776b > .e-con-inner { grid-template-columns:minmax(0,1fr); }
  body.home .elementor-251 #xs_client_2 .swiper-wrapper { grid-template-columns:repeat(2,minmax(0,1fr)); }
  body.home .elementor-251 #xs_client_2 .single-client { min-height:130px; }
@@ -1167,13 +1168,14 @@ body.home .elementor-251 #xs_client_2 .single-client:hover {
 }
 @media (max-width: 767px) {
 	body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element { min-height: 560px !important; }
-	body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width: calc(100% - 76px) !important; }
+	body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width: calc(100% - 120px) !important; }
 	body.home .elementor-251 .elementor-element-4a7c74d .elementor-swiper-button { width: 40px; height: 40px; }
 	body.home .elementor-251 .elementor-element-dd5ad7a { padding: 32px 22px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
 	body.home .elementor-251 #xs_client_2 .single-client,
-	body.home .elementor-251 .elementor-element-4a7c74d .elementor-widget-button .elementor-button { transition: none; }
+	body.home .elementor-251 .elementor-element-4a7c74d .elementor-widget-button .elementor-button,
+	body.home .elementor-251 .elementor-swiper-button { transition: none; }
 	body.home .elementor-251 #xs_client_2 .single-client:hover,
 	body.home .elementor-251 .elementor-element-4a7c74d .elementor-widget-button .elementor-button:hover { transform: none; }
 }
