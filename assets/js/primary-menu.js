@@ -1,44 +1,53 @@
 (function () {
 	'use strict';
 
-	function initPrimaryMenu() {
-		var menuRegion = document.querySelector('.elementor-3359 .elementor-element-539276e');
-		if (!menuRegion || menuRegion.dataset.lakecareMenuReady === 'true') return;
-		var button = menuRegion.querySelector('.elementskit-menu-hamburger');
-		var panel = menuRegion.querySelector('.elementskit-menu-container');
-		if (!button || !panel) return;
+	function init() {
+		var header = document.querySelector('.lc-site-header');
+		if (!header || header.dataset.menuReady === 'true') return;
+		var toggle = header.querySelector('.lc-site-menu-toggle');
+		var nav = header.querySelector('.lc-primary-navigation');
+		if (!toggle || !nav) return;
+		header.dataset.menuReady = 'true';
 
-		menuRegion.dataset.lakecareMenuReady = 'true';
-		button.setAttribute('aria-expanded', 'false');
-		button.setAttribute('aria-label', 'Open navigation menu');
-
-		function setOpen(open) {
-			menuRegion.classList.toggle('lc-primary-menu-open', open);
-			button.setAttribute('aria-expanded', open ? 'true' : 'false');
-			button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+		function setMenuOpen(open) {
+			header.classList.toggle('is-menu-open', open);
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
 		}
-
-		button.addEventListener('click', function (event) {
-			event.preventDefault();
-			setOpen(!menuRegion.classList.contains('lc-primary-menu-open'));
+		toggle.addEventListener('click', function () {
+			setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
 		});
-		panel.addEventListener('click', function (event) {
-			if (event.target.closest('a') && !event.target.closest('.menu-item-has-children > a')) setOpen(false);
+		header.querySelectorAll('.lc-submenu-toggle').forEach(function (button) {
+			button.addEventListener('click', function () {
+				var parent = button.closest('.lc-nav-has-children');
+				var expanded = button.getAttribute('aria-expanded') !== 'true';
+				button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+				button.setAttribute('aria-label', expanded ? 'Hide submenu' : 'Show submenu');
+				parent.classList.toggle('is-open', expanded);
+			});
+		});
+		nav.addEventListener('click', function (event) {
+			if (event.target.closest('a')) setMenuOpen(false);
 		});
 		document.addEventListener('click', function (event) {
-			if (!menuRegion.contains(event.target)) setOpen(false);
+			if (!header.contains(event.target)) setMenuOpen(false);
 		});
 		document.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape' && menuRegion.classList.contains('lc-primary-menu-open')) {
-				setOpen(false);
-				button.focus();
+			if (event.key === 'Escape') {
+				setMenuOpen(false);
+				header.querySelectorAll('.lc-submenu-toggle').forEach(function (button) {
+					button.setAttribute('aria-expanded', 'false');
+					button.setAttribute('aria-label', 'Show submenu');
+				});
+				header.querySelectorAll('.lc-nav-has-children').forEach(function (item) { item.classList.remove('is-open'); });
+				toggle.focus();
 			}
 		});
 		window.addEventListener('resize', function () {
-			if (window.matchMedia('(min-width: 768px)').matches) setOpen(false);
+			if (window.matchMedia('(min-width: 768px)').matches) setMenuOpen(false);
 		});
 	}
 
-	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPrimaryMenu);
-	else initPrimaryMenu();
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+	else init();
 })();

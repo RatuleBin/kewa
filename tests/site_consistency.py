@@ -150,6 +150,9 @@ for image in ('about-community.jpg', 'about-students.jpg'):
 for href in ('/partnership/', '/booking-now/'):
     assert f'href="{href}"' in about, f'About Us link missing: {href}'
 snapshot_runtime = (ROOT / 'functions.php').read_text(encoding='utf-8')
+assert "lakecare_snapshot_replace_div( $html, 'ekit-template-content-header', '' )" in snapshot_runtime, 'Snapshot rendering must replace captured builder header with internal theme chrome'
+assert "data-elementor-type=[\"\\']footer" in snapshot_runtime and 'site-header' in (ROOT / 'page-snapshot.php').read_text(encoding='utf-8'), 'Snapshot rendering must use the theme-owned header/footer structure'
+assert (ROOT / 'template-parts/site-header.php').is_file() and (ROOT / 'template-parts/site-footer.php').is_file(), 'Internal shared chrome templates are required'
 for preserved_style_id in ('global-styles-inline-css', 'wp-custom-css', 'wpforms-css-vars-root'):
     assert preserved_style_id in snapshot_runtime, f'Snapshot style sanitizer must preserve WordPress-owned {preserved_style_id}'
 assert 'add_action( \'wp_enqueue_scripts\', \'lakecare_snapshot_enqueue_scripts\'' not in snapshot_runtime, 'Snapshots must not enqueue captured Elementor/Elementskit JavaScript dependencies'
@@ -166,7 +169,7 @@ assert 'background-color: #0b535c !important;' in responsive_css and 'background
 assert '.elementor-element-96468ce .elementor-button' in responsive_css and 'background: #0b535c !important' in responsive_css, 'Header call-to-action must have an explicit theme-owned treatment'
 assert '.elementskit-menu-hamburger {\n\t\tdisplay: inline-flex !important;' in responsive_css, 'Mobile primary menu toggle must be visible'
 menu_js = (ROOT / 'assets/js/primary-menu.js').read_text(encoding='utf-8')
-assert "aria-expanded" in menu_js and "event.key === 'Escape'" in menu_js and 'lc-primary-menu-open' in menu_js, 'Mobile menu must be accessible and operable without Elementskit JavaScript'
+assert "aria-expanded" in menu_js and "event.key === 'Escape'" in menu_js and 'lc-site-header' in menu_js, 'Mobile menu must be accessible and operable without Elementskit JavaScript'
 assert "lakecare-primary-menu" in (ROOT / 'functions.php').read_text(encoding='utf-8'), 'Theme-owned primary menu controller must be enqueued'
 brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 for token in ('--lakecare-font-heading:', '--lakecare-font-body:', '--lakecare-color-primary:', '--lakecare-color-primary-dark:', '--lakecare-color-text:'):
