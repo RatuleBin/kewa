@@ -341,6 +341,20 @@ function lakecare_snapshot_enqueue_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_scripts', 99 );
 
+/** Provide a theme-owned, keyboard-accessible mobile menu without relying on Elementskit JS. */
+function lakecare_enqueue_primary_menu_controller() {
+	$file = get_template_directory() . '/assets/js/primary-menu.js';
+	if ( ! is_readable( $file ) ) { return; }
+	wp_enqueue_script(
+		'lakecare-primary-menu',
+		get_template_directory_uri() . '/assets/js/primary-menu.js',
+		array(),
+		(string) filemtime( $file ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_primary_menu_controller', 100 );
+
 /** Rotate the Home hero one card at a time, independent of Swiper initialization. */
 function lakecare_enqueue_home_hero_controller() {
 	if ( 'home' !== lakecare_snapshot_slug() ) { return; }

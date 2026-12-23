@@ -154,6 +154,10 @@ for marker in ('.elementor-3359 .elementor-element-0318395 > .e-con-inner', '.el
     assert marker in responsive_css, f'Mobile/shared layout recovery missing {marker}'
 assert '.elementor-location-footer .elementor-50' not in responsive_css, 'Footer root classes must not be selected as ancestor and descendant'
 assert '@media (min-width: 768px) and (max-width: 1024px)' in responsive_css, 'Header and footer need a tablet breakpoint'
+assert '.elementskit-menu-hamburger {\n\t\tdisplay: inline-flex !important;' in responsive_css, 'Mobile primary menu toggle must be visible'
+menu_js = (ROOT / 'assets/js/primary-menu.js').read_text(encoding='utf-8')
+assert "aria-expanded" in menu_js and "event.key === 'Escape'" in menu_js and 'lc-primary-menu-open' in menu_js, 'Mobile menu must be accessible and operable without Elementskit JavaScript'
+assert "lakecare-primary-menu" in (ROOT / 'functions.php').read_text(encoding='utf-8'), 'Theme-owned primary menu controller must be enqueued'
 brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 for token in ('--lakecare-font-heading:', '--lakecare-font-body:', '--lakecare-color-primary:', '--lakecare-color-primary-dark:', '--lakecare-color-text:'):
     assert token in brand_css, f'Missing shared design token {token}'
