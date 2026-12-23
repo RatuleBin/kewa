@@ -122,6 +122,10 @@ for marker in ('Reset your password', 'LAKECARE_PASSWORD_RESET_FORM', 'lc-passwo
     assert marker in reset_page, f'Password reset page missing {marker}'
 for marker in ('Username or email address', 'get_password_reset_key', 'wp_mail(', 'wp_verify_nonce', 'admin_post_nopriv_lakecare_password_reset_request', 'lc_reset_rate_'):
     assert marker in login_php, f'Password reset flow missing {marker}'
+assert 'elementor-compat.css' in login_php and 'elementor-post-[0-9]+-css' in login_php, 'Theme pages must not depend on generated Elementor post CSS'
+compat_css = (ROOT / 'assets/css/elementor-compat.css').read_text(encoding='utf-8')
+for marker in ('.e-con.e-con-boxed > .e-con-inner', '.elementor-widget-heading', '.elementor-icon-list-items', '.elementor-invisible'):
+    assert marker in compat_css, f'Internal Elementor compatibility layer missing {marker}'
 
 media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
 for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):

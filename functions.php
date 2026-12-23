@@ -242,6 +242,9 @@ function lakecare_snapshot_head_assets() {
 	$assets = file_get_contents( $file );
 	if ( false !== $assets ) {
 		$assets = lakecare_snapshot_remove_style_blocks( $assets );
+		// Snapshot presentation is owned by the theme; do not depend on generated Elementor/Elementskit CSS files.
+		$assets = preg_replace( "~<link[^>]*id='(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^']*-css|widget-[^']+-css|e-animation-[^']+-css|ekit-[^']+-css|swiper-css|e-swiper-css)'[^>]*>~i", '', $assets );
+		$assets = preg_replace( '~<link[^>]*id="(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons[^"]*-css|widget-[^"]+-css|e-animation-[^"]+-css|ekit-[^"]+-css|swiper-css|e-swiper-css)"[^>]*>~i', '', $assets );
 		$assets = lakecare_snapshot_rewrite_urls( $assets );
 		if ( 'home' === $slug ) {
 			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
@@ -258,6 +261,11 @@ add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
 /** Load the global brand layer after captured/plugin styles on every front-end template. */
 function lakecare_snapshot_output_site_enhancements() {
 	if ( lakecare_uses_academy_dashboard() ) { return; }
+	$compat_file = get_template_directory() . '/assets/css/elementor-compat.css';
+	if ( is_readable( $compat_file ) ) {
+		$compat_url = get_template_directory_uri() . '/assets/css/elementor-compat.css?ver=' . rawurlencode( (string) md5_file( $compat_file ) );
+		echo '<link rel="stylesheet" id="lakecare-elementor-compat-css" href="' . esc_url( $compat_url ) . '" media="all" />' . "\n";
+	}
 	$file = get_template_directory() . '/assets/css/site-enhancements.css';
 	if ( ! is_readable( $file ) ) { return; }
 	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) md5_file( $file ) );
