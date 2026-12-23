@@ -269,6 +269,12 @@ add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
 /** Load the global brand layer after captured/plugin styles on every front-end template. */
 function lakecare_snapshot_output_site_enhancements() {
 	if ( lakecare_uses_academy_dashboard() ) { return; }
+	$slug = lakecare_snapshot_slug();
+	$chrome_file = get_template_directory() . '/assets/css/site-chrome.css';
+	if ( lakecare_snapshot_has_shared_chrome( $slug ) && is_readable( $chrome_file ) ) {
+		$chrome_url = get_template_directory_uri() . '/assets/css/site-chrome.css?ver=' . rawurlencode( (string) md5_file( $chrome_file ) );
+		echo '<link rel="stylesheet" id="lakecare-site-chrome-css" href="' . esc_url( $chrome_url ) . '" media="all" />' . "\n";
+	}
 	$compat_file = get_template_directory() . '/assets/css/elementor-compat.css';
 	if ( is_readable( $compat_file ) ) {
 		$compat_url = get_template_directory_uri() . '/assets/css/elementor-compat.css?ver=' . rawurlencode( (string) md5_file( $compat_file ) );
@@ -320,6 +326,7 @@ add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );
 
 /** Provide a theme-owned, keyboard-accessible mobile menu without relying on Elementskit JS. */
 function lakecare_enqueue_primary_menu_controller() {
+	if ( lakecare_uses_academy_dashboard() || ! lakecare_snapshot_has_shared_chrome( lakecare_snapshot_slug() ) ) { return; }
 	$file = get_template_directory() . '/assets/js/primary-menu.js';
 	if ( ! is_readable( $file ) ) { return; }
 	wp_enqueue_script(
@@ -474,12 +481,22 @@ function lakecare_password_reset_request() {
 add_action( 'admin_post_nopriv_lakecare_password_reset_request', 'lakecare_password_reset_request' );
 add_action( 'admin_post_lakecare_password_reset_request', 'lakecare_password_reset_request' );
 
+function lakecare_snapshot_has_shared_chrome( $slug ) {
+	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
+	if ( ! is_readable( $file ) ) { return false; }
+	$html = file_get_contents( $file );
+	return false !== $html && false !== strpos( $html, 'ekit-template-content-header' ) && false !== strpos( $html, 'data-elementor-type="footer"' );
+}
+
 function lakecare_snapshot_content( $slug ) {
 	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
 	if ( ! is_readable( $file ) ) { return ''; }
 	$html = file_get_contents( $file );
 	if ( false === $html ) { return ''; }
 	$html = lakecare_snapshot_remove_style_blocks( $html );
+	$html = lakecare_snapshot_replace_div( $html, 'ekit-template-content-header', '' );
+	$html = preg_replace( '~<a\b(?=[^>]*class=["\'][^"\']*\bskip-link\b)[^>]*>.*?</a\s*>~is', '', $html, 1 );
+	$html = preg_replace( '~<footer\b(?=[^>]*data-elementor-type=["\']footer["\'])[^>]*>.*?</footer\s*>~is', '', $html, 1 );
 	$html = lakecare_snapshot_rewrite_urls( $html );
 	$html = lakecare_snapshot_localize_page_links( $html );
 	if ( 'student-password-reset' === $slug ) {
