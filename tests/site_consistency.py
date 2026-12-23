@@ -216,4 +216,8 @@ typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
     assert f'--lakecare-type-{role}:' in typography
+# White footer text must not reach the shared footer's white contact card and policy button.
+assert ':is(footer,' not in brand_css and 'footer:not(.lc-site-footer)' in brand_css, 'Generic white footer text must exclude the shared footer'
+assert '.lc-site-footer.lc-site-footer :is(p, li, a) { color: var(--lc-footer-text) !important; }' in chrome_css, 'Shared footer text must keep its own palette over global text colors'
+assert '.lc-site-footer__contact { --lc-footer-heading: var(--lakecare-color-primary-dark' in chrome_css, 'White contact card must use dark text'
 print(f'Checked {len(PAGES)} page snapshots, shared routes, and typography roles.')
