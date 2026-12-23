@@ -183,6 +183,8 @@ assert "lakecare-primary-menu" in (ROOT / 'functions.php').read_text(encoding='u
 brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 for token in ('--lakecare-font-heading:', '--lakecare-font-body:', '--lakecare-color-primary:', '--lakecare-color-primary-dark:', '--lakecare-color-text:'):
     assert token in brand_css, f'Missing shared design token {token}'
+assert '--wpforms-button-background-color: var(--lakecare-color-primary) !important;' in brand_css, 'WPForms default blue must be overridden by LakeCare branding'
+assert '--wp--preset--color--vivid-cyan-blue: var(--lakecare-color-primary) !important;' in brand_css, 'Captured WordPress preset colors must inherit LakeCare branding'
 assert '.care-privacy-2026, .moh-modern)' in brand_css, 'Matters of the Heart wrapper must inherit shared brand aliases'
 assert 'background-color: var(--lakecare-color-primary-dark) !important;' in brand_css, 'Primary button hover must use the shared dark-teal token'
 assert 'color: var(--lakecare-color-primary-dark);' in brand_css, 'Link hover must use the shared dark-teal token'
