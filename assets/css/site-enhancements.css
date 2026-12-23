@@ -657,12 +657,14 @@ body :is(.cm-btn-secondary, .care-inquiry-choice:not(.is-selected), .cfr-btn-gho
 	color: var(--lakecare-color-primary-dark) !important;
 }
 
-/* Footer copy and links use white for contrast against the dark footer surface. */
-body :is(footer, .site-footer, .elementor-location-footer) :is(p, li, span, a, h1, h2, h3, h4, h5, h6, .elementor-heading-title, .elementor-icon-list-text, .elementor-widget-text-editor) {
+/* Footer copy and links use white for contrast against the dark footer surface.
+   The shared .lc-site-footer is excluded: site-chrome.css owns its colors, including
+   dark text on the white contact card and Privacy Policy button. */
+body :is(footer:not(.lc-site-footer), .site-footer, .elementor-location-footer) :is(p, li, span, a, h1, h2, h3, h4, h5, h6, .elementor-heading-title, .elementor-icon-list-text, .elementor-widget-text-editor) {
 	color: #FFFFFF !important;
 }
-body :is(footer, .site-footer, .elementor-location-footer) a:hover,
-body :is(footer, .site-footer, .elementor-location-footer) a:focus-visible {
+body :is(footer:not(.lc-site-footer), .site-footer, .elementor-location-footer) a:hover,
+body :is(footer:not(.lc-site-footer), .site-footer, .elementor-location-footer) a:focus-visible {
 	color: #EBF6F7 !important;
 }
 
@@ -2241,7 +2243,10 @@ body.page-student-password-reset .lc-reset-booking:hover { background: #084f58; 
 body.page-student-password-reset .lc-reset-mobile-menu { display: none; }
 body.page-student-password-reset .lc-reset-footer { background: #0b535c; color: #fff; padding: 48px 24px 22px; }
 body.page-student-password-reset .lc-reset-footer-inner { width: min(100%, 1200px); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1.3fr; gap: 32px; }
-body.page-student-password-reset .lc-reset-footer :is(h2, p, a, li, strong) { color: #fff !important; }
+body.page-student-password-reset .lc-reset-footer :is(h2, strong) { color: #fff !important; }
+body.page-student-password-reset .lc-reset-footer :is(p, a, li),
+body.page-student-password-reset .lc-reset-footer-bottom { color: var(--lakecare-color-primary-light) !important; }
+body.page-student-password-reset .lc-reset-footer a:is(:hover, :focus-visible) { color: #fff !important; }
 body.page-student-password-reset .lc-reset-footer h2 { margin: 0 0 12px; }
 body.page-student-password-reset .lc-reset-footer p { margin: 12px 0 0; }
 body.page-student-password-reset .lc-reset-footer ul { margin: 0; padding: 0; list-style: none; }
