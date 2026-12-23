@@ -1,30 +1,28 @@
-/* Local copies of the Home carousel backgrounds, loaded after Elementor's page stylesheet.
-   Every slide uses the same dark overlay so the white hero copy keeps contrast on all
-   four photographs; a lighter overlay on later slides made their text unreadable. */
+/* Local copies of the Home carousel backgrounds, loaded after Elementor's page stylesheet. */
 .elementor-251 .elementor-element.elementor-element-cd97057:not(.elementor-motion-effects-element-type-background),
 .elementor-251 .elementor-element.elementor-element-cd97057 > .elementor-motion-effects-container > .elementor-motion-effects-layer {
-	background-image: linear-gradient(rgba(8, 20, 24, .58), rgba(8, 20, 24, .58)), url('../../images/uploads/2026/04/2-scaled.png') !important;
+	background-image: linear-gradient(rgba(8, 24, 30, .22), rgba(8, 24, 30, .22)), url('../../images/uploads/2026/04/2-scaled.png') !important;
 	background-position: center center;
 	background-repeat: no-repeat;
 	background-size: cover;
 }
 .elementor-251 .elementor-element.elementor-element-ed3a61e:not(.elementor-motion-effects-element-type-background),
 .elementor-251 .elementor-element.elementor-element-ed3a61e > .elementor-motion-effects-container > .elementor-motion-effects-layer {
-	background-image: linear-gradient(rgba(8, 20, 24, .58), rgba(8, 20, 24, .58)), url('../../images/uploads/2026/04/steptodown.com389821.jpg') !important;
+	background-image: linear-gradient(rgba(8, 24, 30, .22), rgba(8, 24, 30, .22)), url('../../images/uploads/2026/04/steptodown.com389821.jpg') !important;
 	background-position: center center;
 	background-repeat: no-repeat;
 	background-size: cover;
 }
 .elementor-251 .elementor-element.elementor-element-dcc442d:not(.elementor-motion-effects-element-type-background),
 .elementor-251 .elementor-element.elementor-element-dcc442d > .elementor-motion-effects-container > .elementor-motion-effects-layer {
-	background-image: linear-gradient(rgba(8, 20, 24, .58), rgba(8, 20, 24, .58)), url('../../images/uploads/2026/04/kewa-6-1.png') !important;
+	background-image: linear-gradient(rgba(8, 24, 30, .22), rgba(8, 24, 30, .22)), url('../../images/uploads/2026/04/kewa-6-1.png') !important;
 	background-position: center center;
 	background-repeat: no-repeat;
 	background-size: cover;
 }
 .elementor-251 .elementor-element.elementor-element-2c46ebe:not(.elementor-motion-effects-element-type-background),
 .elementor-251 .elementor-element.elementor-element-2c46ebe > .elementor-motion-effects-container > .elementor-motion-effects-layer {
-	background-image: linear-gradient(rgba(8, 20, 24, .58), rgba(8, 20, 24, .58)), url('../../images/uploads/2026/05/steptodown.com162111.jpg') !important;
+	background-image: linear-gradient(rgba(8, 24, 30, .22), rgba(8, 24, 30, .22)), url('../../images/uploads/2026/05/steptodown.com162111.jpg') !important;
 	background-position: center center;
 	background-repeat: no-repeat;
 	background-size: cover;
@@ -68,21 +66,6 @@
 	4%, 20% { visibility: visible; opacity: 1; }
 	24.99% { visibility: visible; opacity: 0; }
 	25%, 100% { visibility: hidden; opacity: 0; }
-}
-/* All slides share one grid cell, so the track is as tall as the tallest slide.
-   Stretch each slide's background container to the full cell; otherwise shorter
-   slides leave an unpainted gap below their photograph. */
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide > .elementor-element {
-	height: 100%;
-}
-@media (prefers-reduced-motion: reduce) {
-	.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide {
-		animation: none !important;
-	}
-	.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:first-child {
-		visibility: visible;
-		opacity: 1;
-	}
 }
 
 .elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper {
@@ -251,8 +234,8 @@
 	transform: none !important;
 }
 .elementor-251 :is(.elementor-element-3ce141b, .elementor-element-152f211, .elementor-element-310e5e2, .elementor-element-3c9a2ac) .elementor-heading-title {
-	max-width: 60ch;
-	margin: 0 0 16px;
+	max-width: 34ch;
+	margin: 0 auto 16px;
 	color: #fff !important;
 	font-size: clamp(1.05rem, 2.2vw, 1.55rem) !important;
 	font-weight: 600 !important;
@@ -275,7 +258,7 @@
 	transform: none !important;
 }
 .elementor-251 :is(.elementor-element-74a8564, .elementor-element-8d86490, .elementor-element-b1ededb, .elementor-element-8294761) .elementor-heading-title {
-	margin: 0 0 8px !important;
+	margin: 0 auto 8px !important;
 	color: #fff !important;
 	font-size: clamp(2rem, 4.2vw, 3.25rem) !important;
 	font-weight: 700 !important;
@@ -283,8 +266,8 @@
 	text-shadow: 0 2px 14px rgba(0, 0, 0, .5);
 }
 .elementor-251 .elementor-element-3ce141b .elementor-heading-title {
-	max-width: 60ch;
-	margin-inline: 0;
+	max-width: 38ch;
+	margin-inline: auto;
 	font-size: clamp(1.1rem, 2.1vw, 1.55rem) !important;
 	font-weight: 500 !important;
 }

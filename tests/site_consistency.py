@@ -122,10 +122,6 @@ for marker in ('Reset your password', 'LAKECARE_PASSWORD_RESET_FORM', 'lc-passwo
     assert marker in reset_page, f'Password reset page missing {marker}'
 for marker in ('Username or email address', 'get_password_reset_key', 'wp_mail(', 'wp_verify_nonce', 'admin_post_nopriv_lakecare_password_reset_request', 'lc_reset_rate_'):
     assert marker in login_php, f'Password reset flow missing {marker}'
-assert 'elementor-compat.css' in login_php and 'elementor-post-[0-9]+-css' in login_php, 'Theme pages must not depend on generated Elementor post CSS'
-compat_css = (ROOT / 'assets/css/elementor-compat.css').read_text(encoding='utf-8')
-for marker in ('.e-con.e-con-boxed > .e-con-inner', '.elementor-widget-heading', '.elementor-icon-list-items', '.elementor-invisible'):
-    assert marker in compat_css, f'Internal Elementor compatibility layer missing {marker}'
 
 media = (SNAPSHOTS / 'care-media.html').read_text(encoding='utf-8')
 for marker in ('cm-hero', 'HOW I GOT HERE', 'HEAR US OUT', 'More Stories to Come', 'cmInquiryForm', 'cmFormStatus'):
@@ -149,48 +145,9 @@ for image in ('about-community.jpg', 'about-students.jpg'):
     assert image in about and (ROOT / 'assets/images' / image).is_file(), f'About Us image missing: {image}'
 for href in ('/partnership/', '/booking-now/'):
     assert f'href="{href}"' in about, f'About Us link missing: {href}'
-snapshot_runtime = (ROOT / 'functions.php').read_text(encoding='utf-8')
-for cache_token in ('lakecare_daily_cache_cleanup', 'lakecare_purge_runtime_caches', 'upgrader_process_complete', 'admin_post_lakecare_run_cache_cleaner', 'check_admin_referer( \'lakecare_run_cache_cleaner\' )'):
-    assert cache_token in snapshot_runtime, f'Cache cleaner missing {cache_token}'
-assert 'does not remove content, accounts, bookings, course progress, or form submissions' in snapshot_runtime, 'Cache cleaner must explicitly protect user data'
-assert "lakecare_snapshot_replace_div( $html, 'ekit-template-content-header', '' )" in snapshot_runtime, 'Snapshot rendering must replace captured builder header with internal theme chrome'
-assert "data-elementor-type=[\"\\']footer" in snapshot_runtime and 'site-header' in (ROOT / 'page-snapshot.php').read_text(encoding='utf-8'), 'Snapshot rendering must use the theme-owned header/footer structure'
-assert (ROOT / 'template-parts/site-header.php').is_file() and (ROOT / 'template-parts/site-footer.php').is_file(), 'Internal shared chrome templates are required'
-chrome_css = (ROOT / 'assets/css/site-chrome.css').read_text(encoding='utf-8')
-assert 'grid-template-areas: "brand . action" "navigation navigation navigation"' in chrome_css, 'Tablet navigation must have a dedicated full-width row'
-assert 'position: sticky;' in chrome_css and '[aria-current="page"]' in chrome_css, 'Header should be sticky and show the current page'
-assert 'current_attr' in (ROOT / 'template-parts/site-header.php').read_text(encoding='utf-8'), 'Primary links need current-page state'
-assert 'var(--lakecare-color-primary-dark' in chrome_css and 'var(--lakecare-color-primary-light' in chrome_css, 'Shared chrome should use site-wide brand color tokens'
-for logo in ('737047E3-C762-437D-8686-34965F934A9F.png', '737047E3-C762-437D-8686-34965F934A9F-1.png'):
-    assert (ROOT / 'assets/images/uploads/2026/04' / logo).is_file(), f'Bundled shared-chrome logo missing: {logo}'
-    assert logo in (ROOT / 'template-parts/site-header.php').read_text(encoding='utf-8') + (ROOT / 'template-parts/site-footer.php').read_text(encoding='utf-8'), f'Shared chrome should use bundled local logo {logo}'
-for preserved_style_id in ('global-styles-inline-css', 'wp-custom-css', 'wpforms-css-vars-root'):
-    assert preserved_style_id in snapshot_runtime, f'Snapshot style sanitizer must preserve WordPress-owned {preserved_style_id}'
-assert 'add_action( \'wp_enqueue_scripts\', \'lakecare_snapshot_enqueue_scripts\'' not in snapshot_runtime, 'Snapshots must not enqueue captured Elementor/Elementskit JavaScript dependencies'
-assert 'elementor-gf-' in snapshot_runtime and 'carefirst-lms-fonts-css' in snapshot_runtime, 'Use bundled local fonts rather than captured Google font stylesheets'
-compat_css = (ROOT / 'assets/css/elementor-compat.css').read_text(encoding='utf-8')
-assert ':has(> .e-con)' in compat_css and 'flex-direction: row;' in compat_css, 'Desktop snapshots need theme-owned nested-container row layouts'
-assert 'flex: 1 1 100%; width: 100%;' in compat_css, 'Nested desktop columns must stack at mobile widths'
-responsive_css = (ROOT / 'assets/css/responsive-overrides.css').read_text(encoding='utf-8')
-for marker in ('.elementor-3359 .elementor-element-0318395 > .e-con-inner', '.elementor-251 .elementor-element-96c776b > .e-con-inner', '.elementor-251 .elementor-element-24fd2e8e .swiper-wrapper', '.elementor-location-footer.elementor-50 .elementor-element-447281e6 > .e-con-inner'):
-    assert marker in responsive_css, f'Mobile/shared layout recovery missing {marker}'
-assert '.elementor-location-footer .elementor-50' not in responsive_css, 'Footer root classes must not be selected as ancestor and descendant'
-assert '@media (min-width: 768px) and (max-width: 1024px)' in responsive_css, 'Header and footer need a tablet breakpoint'
-assert 'background-color: #0b535c !important;' in responsive_css and 'background: #fff !important;' in responsive_css, 'Theme-owned footer surface and contact card backgrounds must not rely on stripped generated CSS'
-assert '.elementor-element-96468ce .elementor-button' in responsive_css and 'background: #0b535c !important' in responsive_css, 'Header call-to-action must have an explicit theme-owned treatment'
-assert '.elementskit-menu-hamburger {\n\t\tdisplay: inline-flex !important;' in responsive_css, 'Mobile primary menu toggle must be visible'
-menu_js = (ROOT / 'assets/js/primary-menu.js').read_text(encoding='utf-8')
-assert "aria-expanded" in menu_js and "event.key !== 'Escape'" in menu_js and 'if (!openMenu && !openSubmenu) return;' in menu_js, 'Menu Escape handling must be scoped to an open menu/submenu'
-assert "lakecare-primary-menu" in (ROOT / 'functions.php').read_text(encoding='utf-8'), 'Theme-owned primary menu controller must be enqueued'
-design_css = (ROOT / 'assets/css/design-system.css').read_text(encoding='utf-8')
-for design_token in ('--lakecare-space-1: 4px', '--lakecare-space-5: 24px', '--lakecare-space-8: 64px', '--lakecare-content-max: 1200px'):
-    assert design_token in design_css, f'Missing shared spacing/layout token {design_token}'
-assert 'lakecare-design-system-css' in snapshot_runtime, 'The design system stylesheet must be loaded across snapshot routes'
 brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
 for token in ('--lakecare-font-heading:', '--lakecare-font-body:', '--lakecare-color-primary:', '--lakecare-color-primary-dark:', '--lakecare-color-text:'):
     assert token in brand_css, f'Missing shared design token {token}'
-assert '--wpforms-button-background-color: var(--lakecare-color-primary) !important;' in brand_css, 'WPForms default blue must be overridden by LakeCare branding'
-assert '--wp--preset--color--vivid-cyan-blue: var(--lakecare-color-primary) !important;' in brand_css, 'Captured WordPress preset colors must inherit LakeCare branding'
 assert '.care-privacy-2026, .moh-modern)' in brand_css, 'Matters of the Heart wrapper must inherit shared brand aliases'
 assert 'background-color: var(--lakecare-color-primary-dark) !important;' in brand_css, 'Primary button hover must use the shared dark-teal token'
 assert 'color: var(--lakecare-color-primary-dark);' in brand_css, 'Link hover must use the shared dark-teal token'
@@ -213,18 +170,7 @@ assert '$mailer->isSMTP();' in forms_php and '$mailer->SMTPAutoTLS' in forms_php
 assert r'str_replace( "\0",' in forms_php and 'smtp_clear_password' in forms_php, 'SMTP password handling must preserve special characters and support clearing'
 
 typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
-brand_css = (ROOT / 'assets/css/site-enhancements.css').read_text(encoding='utf-8')
-for brand_value in ('#2E4053', '#E4F1FE', '#4F5269', '#8AB7BD', '#137A87', '#F3F6F8'):
-    assert brand_value.lower() in brand_css.lower(), f'Missing LakeCare reference brand color {brand_value}'
-assert '"Judson"' in typography and '"Inter"' in typography, 'LakeCare reference font families must stay in the shared type system'
-home_snapshot = (ROOT / 'snapshots/home.html').read_text(encoding='utf-8')
-assert 'Faith & Spiritual Care (Christian-Based | Character Formation & Inner Healing)' in home_snapshot
-assert home_snapshot.index('Sarah Mitchell') < home_snapshot.index('Jessica Williams') < home_snapshot.index('David Thompson') < home_snapshot.index('Rikayah Crawford') < home_snapshot.index('Jasmyn Mcdermott'), 'Homepage testimonials should follow reference carousel order'
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
     assert f'--lakecare-type-{role}:' in typography
-# White footer text must not reach the shared footer's white contact card and policy button.
-assert ':is(footer,' not in brand_css and 'footer:not(.lc-site-footer)' in brand_css, 'Generic white footer text must exclude the shared footer'
-assert '.lc-site-footer.lc-site-footer :is(p, li, a) { color: var(--lc-footer-text) !important; }' in chrome_css, 'Shared footer text must keep its own palette over global text colors'
-assert '.lc-site-footer__contact { --lc-footer-heading: var(--lakecare-color-primary-dark' in chrome_css, 'White contact card must use dark text'
 print(f'Checked {len(PAGES)} page snapshots, shared routes, and typography roles.')

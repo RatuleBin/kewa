@@ -4,32 +4,25 @@
 	--lakecare-font-body: "Inter", Arial, sans-serif;
 	--lakecare-font-heading: "Judson", Georgia, serif;
 	--lakecare-color-primary: #137A87;
-	--lakecare-color-primary-dark: #2E4053;
-	--lakecare-color-primary-light: #E4F1FE;
-	--lakecare-color-secondary: #4F5269;
-	--lakecare-color-heading: #2E4053;
-	--lakecare-color-muted: #4F5269;
+	--lakecare-color-primary-dark: #0B535C;
+	--lakecare-color-primary-light: #EBF6F7;
+	--lakecare-color-secondary: #334155;
+	--lakecare-color-heading: #0F172A;
+	--lakecare-color-muted: #475569;
 	--lakecare-color-quiet: #64748B;
 	--lakecare-color-card: #FFFFFF;
 	--lakecare-color-text: #334155;
-	--lakecare-color-accent: #8AB7BD;
-	--lakecare-color-tint: #F3F6F8;
+	--lakecare-color-accent: #137A87;
+	--lakecare-color-tint: #F3FAFB;
 	--lakecare-radius-xl: 22px;
 	--lakecare-radius-lg: 16px;
 	--lakecare-radius-md: 10px;
 	--lakecare-shadow-subtle: 0 8px 28px -6px rgba(15, 23, 42, .06);
 	--lakecare-shadow-hover: 0 18px 36px -6px rgba(19, 122, 135, .14);
 	--lakecare-color-teal: #137A87;
-	--lakecare-color-surface: #F3F6F8;
-	--lakecare-color-border: #E7E7E7;
-	--lakecare-color-footer: #257D89;
+	--lakecare-color-surface: #F8FAFC;
+	--lakecare-color-border: #E2E8F0;
 	--lakecare-color-white: #FFFFFF;
-
-	/* Override captured WordPress/Forms default palette so controls inherit LakeCare teal. */
-	--wpforms-button-background-color: var(--lakecare-color-primary) !important;
-	--wpforms-button-border-color: var(--lakecare-color-primary) !important;
-	--wpforms-button-text-color: var(--lakecare-color-white) !important;
-	--wpforms-page-break-color: var(--lakecare-color-primary) !important;
 
 	/* Normalize the aliases used by the captured custom page and plugin styles. */
 	--font-body: var(--lakecare-font-body);
@@ -110,36 +103,6 @@
 	--e-global-color-9f7d253: var(--lakecare-color-teal) !important;
 	--e-global-color-f984164: var(--lakecare-color-border) !important;
 	--e-global-color-5c190b7: var(--lakecare-color-white) !important;
-}
-
-/* Keep later captured WordPress preset declarations inside the LakeCare palette. */
-html:root {
-	--wp--preset--color--black: var(--lakecare-color-heading) !important;
-	--wp--preset--color--white: var(--lakecare-color-white) !important;
-	--wp--preset--color--cyan-bluish-gray: var(--lakecare-color-border) !important;
-	--wp--preset--color--vivid-cyan-blue: var(--lakecare-color-primary) !important;
-	--wp--preset--color--vivid-green-cyan: var(--lakecare-color-primary) !important;
-	--wp--preset--color--light-green-cyan: var(--lakecare-color-primary-light) !important;
-}
-
-/* Form controls and WordPress block buttons use the shared primary colors too. */
-body .wpforms-container .wpforms-submit,
-body .wpforms-container .wpforms-page-button,
-body .wp-element-button,
-body .wp-block-button__link {
-	border-color: var(--lakecare-color-primary) !important;
-	background-color: var(--lakecare-color-primary) !important;
-	color: var(--lakecare-color-white) !important;
-}
-body .wpforms-container .wpforms-submit:hover,
-body .wpforms-container .wpforms-submit:focus-visible,
-body .wpforms-container .wpforms-page-button:hover,
-body .wpforms-container .wpforms-page-button:focus-visible,
-body .wp-element-button:hover,
-body .wp-block-button__link:hover {
-	border-color: var(--lakecare-color-primary-dark) !important;
-	background-color: var(--lakecare-color-primary-dark) !important;
-	color: var(--lakecare-color-white) !important;
 }
 
 html {
@@ -426,7 +389,7 @@ body.page-id-2555 .elementor-2555 .cfl-card-foot .cfl-btn {
 	--lakecare-text-3xl: 2rem;
 	--lakecare-text-4xl: 2.75rem;
 	--lakecare-control-height: 48px;
-	--lakecare-control-radius: 10px;
+	--lakecare-control-radius: 999px;
 	--lakecare-control-padding-x: 22px;
 	--lakecare-focus-ring: 0 0 0 3px rgba(19, 122, 135, .25);
 }
@@ -443,31 +406,31 @@ body :is(p, li, label, input, select, textarea, .elementor-widget-text-editor) {
 }
 
 body :is(h1, .elementor h1, .elementor-widget-heading h1) {
-	font-size: var(--lakecare-h1-size) !important;
-	font-weight: 500 !important;
-	line-height: 1.1 !important;
+	font-size: clamp(2.25rem, 4vw, 3.25rem) !important;
+	font-weight: 700 !important;
+	line-height: 1.12 !important;
 }
 body :is(h2, .elementor h2, .elementor-widget-heading h2) {
-	font-size: var(--lakecare-h2-size) !important;
-	font-weight: 500 !important;
-	line-height: 1.1 !important;
+	font-size: clamp(1.875rem, 3.2vw, 2.5rem) !important;
+	font-weight: 700 !important;
+	line-height: 1.2 !important;
 }
 body :is(h3, .elementor h3, .elementor-widget-heading h3) {
-	font-size: var(--lakecare-h3-size) !important;
-	font-weight: 500 !important;
-	line-height: 1.2 !important;
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
 }
 body :is(h4, .elementor h4, .elementor-widget-heading h4) {
-	font-size: var(--lakecare-h4-size) !important;
-	line-height: 1.2 !important;
+	font-size: 1.25rem !important;
+	line-height: 1.35 !important;
 }
 body :is(h5, .elementor h5, .elementor-widget-heading h5) {
-	font-size: var(--lakecare-h5-size) !important;
-	line-height: 1.3 !important;
+	font-size: 1.125rem !important;
+	line-height: 1.4 !important;
 }
 body :is(h6, .elementor h6, .elementor-widget-heading h6) {
-	font-size: var(--lakecare-h6-size) !important;
-	line-height: 1.4 !important;
+	font-size: 1rem !important;
+	line-height: 1.45 !important;
 }
 
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)) {
@@ -488,7 +451,7 @@ body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler)
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)):hover,
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)):focus-visible {
 	border-color: var(--lakecare-color-primary) !important;
-	background: var(--lakecare-color-accent) !important;
+	background: var(--lakecare-color-secondary) !important;
 	color: var(--lakecare-color-white) !important;
 }
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn):focus-visible {
@@ -530,15 +493,15 @@ body :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, .ekit-heading--title,
 /* Site-wide typography scale and component styling from the supplied Care Advocacy page. */
 :root,
 .elementor-kit-13 {
-	--lakecare-h1-size: clamp(2.8rem, 5.3vw, 5.3125rem);
-	--lakecare-h2-size: clamp(2.2rem, 3.5vw, 3.4375rem);
-	--lakecare-h3-size: 2rem;
-	--lakecare-h4-size: 1.625rem;
-	--lakecare-h5-size: 1.375rem;
-	--lakecare-h6-size: 1.25rem;
+	--lakecare-h1-size: clamp(2.7rem, 4.6vw, 3.55rem);
+	--lakecare-h2-size: clamp(2rem, 3.2vw, 2.45rem);
+	--lakecare-h3-size: 1.48rem;
+	--lakecare-h4-size: 1.3rem;
+	--lakecare-h5-size: 1.15rem;
+	--lakecare-h6-size: 1rem;
 	--lakecare-body-size: 1rem;
 	--lakecare-button-size: .95rem;
-	--lakecare-heading-weight: 500;
+	--lakecare-heading-weight: 700;
 	--lakecare-button-weight: 600;
 }
 
@@ -658,14 +621,12 @@ body :is(.cm-btn-secondary, .care-inquiry-choice:not(.is-selected), .cfr-btn-gho
 	color: var(--lakecare-color-primary-dark) !important;
 }
 
-/* Footer copy and links use white for contrast against the dark footer surface.
-   The shared .lc-site-footer is excluded: site-chrome.css owns its colors, including
-   dark text on the white contact card and Privacy Policy button. */
-body :is(footer:not(.lc-site-footer), .site-footer, .elementor-location-footer) :is(p, li, span, a, h1, h2, h3, h4, h5, h6, .elementor-heading-title, .elementor-icon-list-text, .elementor-widget-text-editor) {
+/* Footer copy and links use white for contrast against the dark footer surface. */
+body :is(footer, .site-footer, .elementor-location-footer) :is(p, li, span, a, h1, h2, h3, h4, h5, h6, .elementor-heading-title, .elementor-icon-list-text, .elementor-widget-text-editor) {
 	color: #FFFFFF !important;
 }
-body :is(footer:not(.lc-site-footer), .site-footer, .elementor-location-footer) a:hover,
-body :is(footer:not(.lc-site-footer), .site-footer, .elementor-location-footer) a:focus-visible {
+body :is(footer, .site-footer, .elementor-location-footer) a:hover,
+body :is(footer, .site-footer, .elementor-location-footer) a:focus-visible {
 	color: #EBF6F7 !important;
 }
 
@@ -1044,10 +1005,12 @@ body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-e
  box-sizing:border-box; display:flex!important; align-items:center!important;
  min-height:clamp(640px,43vw,830px)!important;
 }
-/* Hero slide backgrounds (including the shared dark overlay) are owned by
-   assets/css/snapshots/home-hero-assets.css so all four slides stay consistent. */
+body.home .elementor-251 .elementor-element-cd97057:not(.elementor-motion-effects-element-type-background) {
+ background-image:linear-gradient(rgba(8,20,24,.58),rgba(8,20,24,.58)),url('../images/uploads/2026/04/2-scaled.png')!important;
+ background-position:center; background-size:cover;
+}
 body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner {
- box-sizing:border-box; width:min(100% - 160px,1424px)!important; max-width:1424px!important;
+ box-sizing:border-box; width:min(100% - 96px,1424px)!important; max-width:1424px!important;
  margin:0 auto!important; padding:65px 0!important;
 }
 body.home .elementor-251 :is(.elementor-element-b99e404,.elementor-element-525cd31,.elementor-element-df7bde6,.elementor-element-c748d3b) {
@@ -1056,13 +1019,10 @@ body.home .elementor-251 :is(.elementor-element-b99e404,.elementor-element-525cd
 body.home .elementor-251 .elementor-element-4a7c74d :is(.elementor-heading-title,.elementor-widget-text-editor,.elementor-icon-list-text) { color:#fff!important; text-align:left!important; }
 body.home .elementor-251 .elementor-element-4a7c74d :is(.elementor-element-3ce141b,.elementor-element-152f211,.elementor-element-310e5e2,.elementor-element-3c9a2ac) .elementor-heading-title { max-width:none!important; margin:0 0 16px!important; }
 body.home .elementor-251 .elementor-element-4a7c74d .elementor-icon-list-icon svg { fill:#fff!important; width:14px; height:14px; }
-body.home .elementor-251 .elementor-swiper-button { position:absolute; z-index:4; top:50%; display:grid; place-items:center; width:48px; height:48px; border:0; border-radius:8px; background:#137a87; color:#fff; font-size:18px; line-height:1; cursor:pointer; user-select:none; transform:translateY(-50%); transition:background-color .2s ease; }
-body.home .elementor-251 .elementor-swiper-button:hover { background:#0b535c; }
-body.home .elementor-251 .elementor-swiper-button:focus-visible { outline:3px solid #f4c96b; outline-offset:2px; }
-body.home .elementor-251 .elementor-swiper-button .icon { font-size:18px; line-height:1; }
+body.home .elementor-251 .elementor-swiper-button { position:absolute; z-index:4; top:50%; display:grid; place-items:center; width:48px; height:48px; border-radius:8px; background:#137a87; color:#fff; cursor:pointer; transform:translateY(-50%); }
 body.home .elementor-251 .elementor-swiper-button-prev { left:12px; }
 body.home .elementor-251 .elementor-swiper-button-next { right:12px; }
-body.home .elementor-251 .elementor-element-96c776b { box-sizing:border-box; background:var(--lakecare-color-surface)!important; padding:clamp(80px,11vw,210px) var(--home-gutter)!important; }
+body.home .elementor-251 .elementor-element-96c776b { box-sizing:border-box; background:#dedede!important; padding:clamp(80px,11vw,210px) var(--home-gutter)!important; }
 body.home .elementor-251 .elementor-element-96c776b > .e-con-inner { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(36px,6vw,100px); width:100%!important; max-width:1624px!important; margin:auto!important; padding:0!important; }
 body.home .elementor-251 .elementor-element-d5a7727 { width:100%!important; min-width:0; }
 body.home .elementor-251 .elementor-element-6b639c6 { display:block!important; min-width:0; width:100%!important; overflow:hidden; border-radius:8px; background:none!important; }
@@ -1070,7 +1030,7 @@ body.home .elementor-251 .lakecare-home-what-image { display:block; width:100%; 
 body.home .elementor-251 .elementor-element-3a4d99f .elementor-icon-list-icon svg { width:18px; height:18px; fill:#137a87; }
 /* Keep the existing mission, motto and tagline available rather than leaving
    the large empty area caused by a failed entrance animation. */
-body.home .elementor-251 .elementor-element-e03b06a { box-sizing:border-box; width:100%; padding:70px var(--home-gutter)!important; background:var(--lakecare-color-surface); }
+body.home .elementor-251 .elementor-element-e03b06a { box-sizing:border-box; width:100%; padding:70px var(--home-gutter)!important; background:#eee; }
 body.home .elementor-251 .elementor-element-0b69b07 { width:100%; max-width:1624px; margin:auto; }
 body.home .elementor-251 :is(.elementor-element-b38586d,.elementor-element-821d31a) { display:grid!important; gap:24px; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
 body.home .elementor-251 .elementor-element-821d31a { margin-top:24px; }
@@ -1083,7 +1043,7 @@ body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-single-testimo
 body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-stars { display:flex; justify-content:center; gap:4px; margin:0; padding:0; list-style:none; }
 body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-stars svg { width:16px; height:16px; fill:#263b4d; }
 body.home .elementor-251 .elementor-element-24fd2e8e .elementskit-commentor-bio { border:0; }
-body.home .elementor-251 #xs_client_2 { box-sizing:border-box; background:var(--lakecare-color-surface)!important; padding:clamp(85px,12vw,220px) var(--home-gutter)!important; }
+body.home .elementor-251 #xs_client_2 { box-sizing:border-box; background:#dedede!important; padding:clamp(85px,12vw,220px) var(--home-gutter)!important; }
 body.home .elementor-251 #xs_client_2 > .e-con-inner { width:100%!important; max-width:1624px!important; margin:auto!important; padding:0!important; }
 body.home .elementor-251 #xs_client_2 .ekit-main-swiper { overflow:hidden; width:100%; }
 body.home .elementor-251 #xs_client_2 .swiper-wrapper { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,3vw,48px); width:100%!important; transform:none!important; }
@@ -1097,7 +1057,7 @@ body.home .elementor-251 .elementor-element-2c463ec { width:100%!important; max-
 @media(max-width:767px) {
  body.home .elementor-251 { --home-gutter:24px; }
  body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element { min-height:600px!important; }
- body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width:calc(100% - 120px)!important; padding:50px 0!important; }
+ body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width:calc(100% - 96px)!important; padding:50px 0!important; }
  body.home .elementor-251 .elementor-element-96c776b > .e-con-inner { grid-template-columns:minmax(0,1fr); }
  body.home .elementor-251 #xs_client_2 .swiper-wrapper { grid-template-columns:repeat(2,minmax(0,1fr)); }
  body.home .elementor-251 #xs_client_2 .single-client { min-height:130px; }
@@ -1169,14 +1129,13 @@ body.home .elementor-251 #xs_client_2 .single-client:hover {
 }
 @media (max-width: 767px) {
 	body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element { min-height: 560px !important; }
-	body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width: calc(100% - 120px) !important; }
+	body.home .elementor-251 .elementor-element-4a7c74d .swiper-slide > .elementor-element > .e-con-inner { width: calc(100% - 76px) !important; }
 	body.home .elementor-251 .elementor-element-4a7c74d .elementor-swiper-button { width: 40px; height: 40px; }
 	body.home .elementor-251 .elementor-element-dd5ad7a { padding: 32px 22px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
 	body.home .elementor-251 #xs_client_2 .single-client,
-	body.home .elementor-251 .elementor-element-4a7c74d .elementor-widget-button .elementor-button,
-	body.home .elementor-251 .elementor-swiper-button { transition: none; }
+	body.home .elementor-251 .elementor-element-4a7c74d .elementor-widget-button .elementor-button { transition: none; }
 	body.home .elementor-251 #xs_client_2 .single-client:hover,
 	body.home .elementor-251 .elementor-element-4a7c74d .elementor-widget-button .elementor-button:hover { transform: none; }
 }
@@ -1305,7 +1264,7 @@ body.home .elementor-251 #xs_client_2 .lakecare-affiliate img {
 body.home .elementor-251 #xs_client_2 .elementor-element-451a05c7,
 body.home .elementor-251 #xs_client_2 .elementor-element-451a05c7 .ekit-wid-con { width:100%; }
 body.home .elementor-251 #xs_client_2 .elementor-element-654c203 { width:100%; margin-bottom:32px; text-align:center; }
-body.home .elementor-251 .elementor-element-e03b06a { background:var(--lakecare-color-primary-light)!important; }
+body.home .elementor-251 .elementor-element-e03b06a { background:#ebf6f7!important; }
 body.home .elementor-251 .elementor-element-0b69b07 {
  display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;
  align-items:stretch;
@@ -1313,12 +1272,12 @@ body.home .elementor-251 .elementor-element-0b69b07 {
 body.home .elementor-251 :is(.elementor-element-b38586d,.elementor-element-821d31a) { display:contents!important; }
 body.home .elementor-251 :is(.elementor-element-b775181,.elementor-element-ffc90c4,.elementor-element-d85c4f8) {
  box-sizing:border-box; min-width:0; width:100%!important; height:100%;
- padding:clamp(24px,2.5vw,36px)!important; border:1px solid var(--lakecare-color-border);
+ padding:clamp(24px,2.5vw,36px)!important; border:1px solid #d8e9eb;
  border-radius:16px; background:#fff!important; box-shadow:0 8px 24px rgba(15,65,72,.06);
 }
 body.home .elementor-251 :is(.elementor-element-c7fa157,.elementor-element-19bc5be,.elementor-element-8464098) { padding:0!important; background:transparent!important; }
-body.home .elementor-251 :is(.elementor-element-e6cc75b,.elementor-element-bcf9033,.elementor-element-9dea901) .elementor-heading-title { color:var(--lakecare-color-heading)!important; }
-body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) { color:var(--lakecare-color-text)!important; }
+body.home .elementor-251 :is(.elementor-element-e6cc75b,.elementor-element-bcf9033,.elementor-element-9dea901) .elementor-heading-title { color:#0f172a!important; }
+body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) { color:#334155!important; }
 @media(max-width:900px) {
  body.home .elementor-251 .elementor-element-0b69b07 { grid-template-columns:repeat(2,minmax(0,1fr)); }
  body.home .elementor-251 #xs_client_2 .lakecare-affiliates-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1328,7 +1287,7 @@ body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d
  body.home .elementor-251 #xs_client_2 .lakecare-affiliate { min-height:145px; padding:12px; }
  body.home .elementor-251 #xs_client_2 .lakecare-affiliate img { max-height:120px; }
 }
-body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) p { color:var(--lakecare-color-text)!important; }
+body.home .elementor-251 :is(.elementor-element-de28422,.elementor-element-f427d29,.elementor-element-5aa8596) p { color:#334155!important; }
 
 /* The CareFirst Academy hero introduction uses white copy over its dark photo backdrop. */
 body.page-id-2555 .elementor-2555 .elementor-element-3ce438d p { color: #fff !important; }
@@ -2246,10 +2205,7 @@ body.page-student-password-reset .lc-reset-booking:hover { background: #084f58; 
 body.page-student-password-reset .lc-reset-mobile-menu { display: none; }
 body.page-student-password-reset .lc-reset-footer { background: #0b535c; color: #fff; padding: 48px 24px 22px; }
 body.page-student-password-reset .lc-reset-footer-inner { width: min(100%, 1200px); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1.3fr; gap: 32px; }
-body.page-student-password-reset .lc-reset-footer :is(h2, strong) { color: #fff !important; }
-body.page-student-password-reset .lc-reset-footer :is(p, a, li),
-body.page-student-password-reset .lc-reset-footer-bottom { color: var(--lakecare-color-primary-light) !important; }
-body.page-student-password-reset .lc-reset-footer a:is(:hover, :focus-visible) { color: #fff !important; }
+body.page-student-password-reset .lc-reset-footer :is(h2, p, a, li, strong) { color: #fff !important; }
 body.page-student-password-reset .lc-reset-footer h2 { margin: 0 0 12px; }
 body.page-student-password-reset .lc-reset-footer p { margin: 12px 0 0; }
 body.page-student-password-reset .lc-reset-footer ul { margin: 0; padding: 0; list-style: none; }
