@@ -1068,8 +1068,10 @@ function lakecare_forms_ajax_submit() {
 	if ( ! $notification_sent ) { error_log( '[LakeCare Forms] Notification email failed for entry ' . absint( $entry_id ) ); }
 	if ( ! empty( $settings['confirmation_enabled'] ) ) {
 		$submitter_name = isset( $data['name'] ) ? $data['name'] : ( isset( $data['full_name'] ) ? $data['full_name'] : ( isset( $data['contact_name'] ) ? $data['contact_name'] : '' ) );
-		$confirmation = strtr( $settings['confirmation_message'], array( '{name}' => $submitter_name, '{form}' => $catalog[ $key ]['label'] ) );
-		wp_mail( $data[ $email_key ], $settings['confirmation_subject'], $confirmation );
+		$submitter_name = trim( wp_strip_all_tags( $submitter_name ) );
+		$confirmation = strtr( $settings['confirmation_message'], array( '{name}' => $submitter_name ? $submitter_name : 'there', '{form}' => $catalog[ $key ]['label'] ) );
+		$confirmation = str_replace( array( '\\r\\n', '\\n', '\\r' ), "\n", $confirmation );
+		wp_mail( sanitize_email( $data[ $email_key ] ), $settings['confirmation_subject'], trim( $confirmation ) );
 	}
 	wp_send_json_success( array( 'message' => $settings['success_message'] ) );
 }
