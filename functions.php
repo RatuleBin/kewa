@@ -80,88 +80,6 @@ function lakecare_cleanup_expired_transients() {
 }
 add_action( 'lakecare_daily_cache_cleanup', 'lakecare_cleanup_expired_transients' );
 
-/** Purge known runtime caches without touching posts, users, sessions, or form submissions. */
-function lakecare_purge_runtime_caches() {
-	$cleared = array();
-	if ( function_exists( 'wp_cache_flush' ) && wp_cache_flush() ) { $cleared[] = 'WordPress object cache'; }
-	if ( function_exists( 'rocket_clean_domain' ) ) { rocket_clean_domain(); $cleared[] = 'WP Rocket page cache'; }
-	if ( function_exists( 'w3tc_flush_all' ) ) { w3tc_flush_all(); $cleared[] = 'W3 Total Cache'; }
-	if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); $cleared[] = 'WP Super Cache'; }
-	if ( class_exists( 'autoptimizeCache' ) && is_callable( array( 'autoptimizeCache', 'clearall' ) ) ) { autoptimizeCache::clearall(); $cleared[] = 'Autoptimize cache'; }
-	do_action( 'litespeed_purge_all' );
-	$cleared[] = 'LiteSpeed cache purge request';
-	lakecare_cleanup_expired_transients();
-	$cleared[] = 'Expired WordPress transients';
-	return $cleared;
-}
-
-function lakecare_cache_auto_clean_enabled() {
-	return '1' === (string) get_option( 'lakecare_auto_cache_clean', '1' );
-}
-
-/** Purge runtime caches when this theme is updated, if automatic cache cleaning is enabled. */
-function lakecare_cache_clean_after_theme_update( $upgrader, $hook_extra ) {
-	unset( $upgrader );
-	if ( ! lakecare_cache_auto_clean_enabled() || empty( $hook_extra['action'] ) || 'update' !== $hook_extra['action'] || empty( $hook_extra['type'] ) || 'theme' !== $hook_extra['type'] ) { return; }
-	$stylesheet = get_option( 'stylesheet' );
-	if ( empty( $hook_extra['themes'] ) || ! in_array( $stylesheet, (array) $hook_extra['themes'], true ) ) { return; }
-	lakecare_purge_runtime_caches();
-}
-add_action( 'upgrader_process_complete', 'lakecare_cache_clean_after_theme_update', 10, 2 );
-function lakecare_cache_clean_after_theme_switch() {
-	if ( lakecare_cache_auto_clean_enabled() ) { lakecare_purge_runtime_caches(); }
-}
-add_action( 'after_switch_theme', 'lakecare_cache_clean_after_theme_switch', 20 );
-
-function lakecare_add_cache_cleaner_page() {
-	add_theme_page( 'Cache Cleaner', 'Cache Cleaner', 'manage_options', 'lakecare-cache-cleaner', 'lakecare_render_cache_cleaner_page' );
-}
-add_action( 'admin_menu', 'lakecare_add_cache_cleaner_page' );
-
-function lakecare_render_cache_cleaner_page() {
-	if ( ! current_user_can( 'manage_options' ) ) { return; }
-	$enabled = lakecare_cache_auto_clean_enabled();
-	$notice = isset( $_GET['lakecare_cache_cleaned'] ) ? sanitize_text_field( wp_unslash( $_GET['lakecare_cache_cleaned'] ) ) : '';
-	?>
-	<div class="wrap">
-		<h1>LakeCare Cache Cleaner</h1>
-		<p>Clear supported page/object caches and expired WordPress transients. This does not remove content, accounts, bookings, course progress, or form submissions.</p>
-		<?php if ( '1' === $notice ) : ?><div class="notice notice-success is-dismissible"><p>Cache cleanup completed.</p></div><?php endif; ?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="lakecare_save_cache_cleaner">
-			<?php wp_nonce_field( 'lakecare_save_cache_cleaner' ); ?>
-			<label><input type="checkbox" name="auto_clean" value="1" <?php checked( $enabled ); ?>> Automatically purge supported caches after this theme is updated</label>
-			<p class="submit"><button class="button button-primary" type="submit">Save setting</button></p>
-		</form>
-		<hr>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="lakecare_run_cache_cleaner">
-			<?php wp_nonce_field( 'lakecare_run_cache_cleaner' ); ?>
-			<p><button class="button" type="submit">Clean caches now</button></p>
-		</form>
-		<p class="description">Expired transients are also removed daily by WordPress Cron. Automatic page-cache purging runs after a LakeCare theme update when enabled.</p>
-	</div>
-	<?php
-}
-
-function lakecare_save_cache_cleaner_setting() {
-	if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'You are not allowed to manage cache settings.', 'lakecare-fresh' ) ); }
-	check_admin_referer( 'lakecare_save_cache_cleaner' );
-	update_option( 'lakecare_auto_cache_clean', isset( $_POST['auto_clean'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['auto_clean'] ) ) ? '1' : '0' );
-	wp_safe_redirect( add_query_arg( array( 'page' => 'lakecare-cache-cleaner', 'settings-updated' => '1' ), admin_url( 'themes.php' ) ) );
-	exit;
-}
-add_action( 'admin_post_lakecare_save_cache_cleaner', 'lakecare_save_cache_cleaner_setting' );
-
-function lakecare_run_cache_cleaner() {
-	if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'You are not allowed to clean caches.', 'lakecare-fresh' ) ); }
-	check_admin_referer( 'lakecare_run_cache_cleaner' );
-	lakecare_purge_runtime_caches();
-	wp_safe_redirect( add_query_arg( array( 'page' => 'lakecare-cache-cleaner', 'lakecare_cache_cleaned' => '1' ), admin_url( 'themes.php' ) ) );
-	exit;
-}
-add_action( 'admin_post_lakecare_run_cache_cleaner', 'lakecare_run_cache_cleaner' );
-
 /** Remove the scheduled task when the theme is switched off. */
 function lakecare_unschedule_cache_cleanup() {
 	wp_clear_scheduled_hook( 'lakecare_daily_cache_cleanup' );
@@ -285,15 +203,7 @@ function lakecare_snapshot_localize_img_srcset( $html ) {
 
 /** Remove snapshot style blocks after their CSS has been collected into per-page theme assets. */
 function lakecare_snapshot_remove_style_blocks( $html ) {
-	return preg_replace_callback( '~<style\b([^>]*)>.*?</style\s*>~is', static function ( $match ) {
-		$attributes = $match[1];
-		// Keep WordPress-owned global/custom/form tokens; they are not generated Elementor CSS
-		// and removing them silently drops site-wide theme settings and custom styling.
-		if ( preg_match( '~\bid=["\'](?:global-styles-inline-css|wp-custom-css|wpforms-css-vars-root)["\']~i', $attributes ) ) {
-			return $match[0];
-		}
-		return '';
-	}, $html );
+	return preg_replace( '~<style\b[^>]*>.*?</style\s*>~is', '', $html );
 }
 
 function lakecare_snapshot_enqueue_inline_css() {
@@ -332,12 +242,6 @@ function lakecare_snapshot_head_assets() {
 	$assets = file_get_contents( $file );
 	if ( false !== $assets ) {
 		$assets = lakecare_snapshot_remove_style_blocks( $assets );
-		// Snapshot presentation is owned by the theme; do not depend on generated Elementor/Elementskit CSS files.
-		// Keep the Elementskit icon font (elementor-icons-ekiticons-css): it is rewritten to the
-		// bundled local copy below and renders the hero arrows and menu glyphs. Only Elementor's
-		// own icon stylesheet is stripped.
-		$assets = preg_replace( "~<link[^>]*id='(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons-css|widget-[^']+-css|e-animation-[^']+-css|ekit-[^']+-css|swiper-css|e-swiper-css|elementor-gf-[^']+-css|carefirst-lms-fonts-css)'[^>]*>~i", '', $assets );
-		$assets = preg_replace( '~<link[^>]*id="(?:elementor-post-[0-9]+-css|elementor-frontend-css|elementor-icons-css|widget-[^"]+-css|e-animation-[^"]+-css|ekit-[^"]+-css|swiper-css|e-swiper-css|elementor-gf-[^"]+-css|carefirst-lms-fonts-css)"[^>]*>~i', '', $assets );
 		$assets = lakecare_snapshot_rewrite_urls( $assets );
 		if ( 'home' === $slug ) {
 			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
@@ -354,22 +258,6 @@ add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
 /** Load the global brand layer after captured/plugin styles on every front-end template. */
 function lakecare_snapshot_output_site_enhancements() {
 	if ( lakecare_uses_academy_dashboard() ) { return; }
-	$slug = lakecare_snapshot_slug();
-	$chrome_file = get_template_directory() . '/assets/css/site-chrome.css';
-	if ( lakecare_snapshot_has_shared_chrome( $slug ) && is_readable( $chrome_file ) ) {
-		$chrome_url = get_template_directory_uri() . '/assets/css/site-chrome.css?ver=' . rawurlencode( (string) md5_file( $chrome_file ) );
-		echo '<link rel="stylesheet" id="lakecare-site-chrome-css" href="' . esc_url( $chrome_url ) . '" media="all" />' . "\n";
-	}
-	$design_file = get_template_directory() . '/assets/css/design-system.css';
-	if ( is_readable( $design_file ) ) {
-		$design_url = get_template_directory_uri() . '/assets/css/design-system.css?ver=' . rawurlencode( (string) md5_file( $design_file ) );
-		echo '<link rel="stylesheet" id="lakecare-design-system-css" href="' . esc_url( $design_url ) . '" media="all" />' . "\n";
-	}
-	$compat_file = get_template_directory() . '/assets/css/elementor-compat.css';
-	if ( is_readable( $compat_file ) ) {
-		$compat_url = get_template_directory_uri() . '/assets/css/elementor-compat.css?ver=' . rawurlencode( (string) md5_file( $compat_file ) );
-		echo '<link rel="stylesheet" id="lakecare-elementor-compat-css" href="' . esc_url( $compat_url ) . '" media="all" />' . "\n";
-	}
 	$file = get_template_directory() . '/assets/css/site-enhancements.css';
 	if ( ! is_readable( $file ) ) { return; }
 	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) md5_file( $file ) );
@@ -412,22 +300,38 @@ function lakecare_snapshot_output_site_enhancements() {
 }
 add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );
 
-/** Snapshot markup uses theme-owned behavior; do not enqueue stale captured Elementor/Elementskit scripts. */
-
-/** Provide a theme-owned, keyboard-accessible mobile menu without relying on Elementskit JS. */
-function lakecare_enqueue_primary_menu_controller() {
-	if ( lakecare_uses_academy_dashboard() || ! lakecare_snapshot_has_shared_chrome( lakecare_snapshot_slug() ) ) { return; }
-	$file = get_template_directory() . '/assets/js/primary-menu.js';
-	if ( ! is_readable( $file ) ) { return; }
-	wp_enqueue_script(
-		'lakecare-primary-menu',
-		get_template_directory_uri() . '/assets/js/primary-menu.js',
-		array(),
-		(string) filemtime( $file ),
-		true
-	);
+/** Reuse the current WordPress-registered page scripts where possible, so Elementor gets fresh dependencies. */
+function lakecare_snapshot_enqueue_scripts() {
+	if ( lakecare_uses_academy_dashboard() ) { return; }
+	$slug = lakecare_snapshot_slug();
+	$file = get_template_directory() . '/snapshots/scripts.json';
+	if ( ! isset( lakecare_snapshot_pages()[ $slug ] ) || ! is_readable( $file ) ) { return; }
+	$manifest = json_decode( file_get_contents( $file ), true );
+	if ( ! is_array( $manifest ) || empty( $manifest[ $slug ] ) ) { return; }
+	$scripts = wp_scripts();
+	foreach ( $manifest[ $slug ] as $source ) {
+		$source = lakecare_snapshot_rewrite_urls( $source );
+		$source_path = wp_parse_url( $source, PHP_URL_PATH );
+		$handle = '';
+		foreach ( $scripts->registered as $registered_handle => $registered_script ) {
+			$registered_path = wp_parse_url( $registered_script->src, PHP_URL_PATH );
+			if ( $registered_path && $source_path && $registered_path === $source_path ) {
+				$handle = $registered_handle;
+				break;
+			}
+		}
+		if ( $handle ) {
+			wp_enqueue_script( $handle );
+			continue;
+		}
+		$handle = 'lakecare_snapshot_' . substr( md5( $source ), 0, 12 );
+		// Captured widget scripts often expect jQuery even when the source-site handle
+		// registration (which normally declares that dependency) is unavailable here.
+		wp_register_script( $handle, $source, array( 'jquery' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		wp_enqueue_script( $handle );
+	}
 }
-add_action( 'wp_enqueue_scripts', 'lakecare_enqueue_primary_menu_controller', 100 );
+add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_scripts', 99 );
 
 /** Rotate the Home hero one card at a time, independent of Swiper initialization. */
 function lakecare_enqueue_home_hero_controller() {
@@ -571,22 +475,12 @@ function lakecare_password_reset_request() {
 add_action( 'admin_post_nopriv_lakecare_password_reset_request', 'lakecare_password_reset_request' );
 add_action( 'admin_post_lakecare_password_reset_request', 'lakecare_password_reset_request' );
 
-function lakecare_snapshot_has_shared_chrome( $slug ) {
-	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
-	if ( ! is_readable( $file ) ) { return false; }
-	$html = file_get_contents( $file );
-	return false !== $html && false !== strpos( $html, 'ekit-template-content-header' ) && false !== strpos( $html, 'data-elementor-type="footer"' );
-}
-
 function lakecare_snapshot_content( $slug ) {
 	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
 	if ( ! is_readable( $file ) ) { return ''; }
 	$html = file_get_contents( $file );
 	if ( false === $html ) { return ''; }
 	$html = lakecare_snapshot_remove_style_blocks( $html );
-	$html = lakecare_snapshot_replace_div( $html, 'ekit-template-content-header', '' );
-	$html = preg_replace( '~<a\b(?=[^>]*class=["\'][^"\']*\bskip-link\b)[^>]*>.*?</a\s*>~is', '', $html, 1 );
-	$html = preg_replace( '~<footer\b(?=[^>]*data-elementor-type=["\']footer["\'])[^>]*>.*?</footer\s*>~is', '', $html, 1 );
 	$html = lakecare_snapshot_rewrite_urls( $html );
 	$html = lakecare_snapshot_localize_page_links( $html );
 	if ( 'student-password-reset' === $slug ) {
