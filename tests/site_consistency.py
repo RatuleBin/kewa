@@ -158,6 +158,8 @@ assert "data-elementor-type=[\"\\']footer" in snapshot_runtime and 'site-header'
 assert (ROOT / 'template-parts/site-header.php').is_file() and (ROOT / 'template-parts/site-footer.php').is_file(), 'Internal shared chrome templates are required'
 chrome_css = (ROOT / 'assets/css/site-chrome.css').read_text(encoding='utf-8')
 assert 'grid-template-areas: "brand . action" "navigation navigation navigation"' in chrome_css, 'Tablet navigation must have a dedicated full-width row'
+assert 'position: sticky;' in chrome_css and '[aria-current="page"]' in chrome_css, 'Header should be sticky and show the current page'
+assert 'current_attr' in (ROOT / 'template-parts/site-header.php').read_text(encoding='utf-8'), 'Primary links need current-page state'
 assert 'var(--lakecare-color-primary-dark' in chrome_css and 'var(--lakecare-color-primary-light' in chrome_css, 'Shared chrome should use site-wide brand color tokens'
 for logo in ('737047E3-C762-437D-8686-34965F934A9F.png', '737047E3-C762-437D-8686-34965F934A9F-1.png'):
     assert (ROOT / 'assets/images/uploads/2026/04' / logo).is_file(), f'Bundled shared-chrome logo missing: {logo}'
@@ -214,4 +216,8 @@ typography = (ROOT / 'assets/css/typography.css').read_text(encoding='utf-8')
 for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
     assert f'--lakecare-type-{role}:' in typography
+# White footer text must not reach the shared footer's white contact card and policy button.
+assert ':is(footer,' not in brand_css and 'footer:not(.lc-site-footer)' in brand_css, 'Generic white footer text must exclude the shared footer'
+assert '.lc-site-footer.lc-site-footer :is(p, li, a) { color: var(--lc-footer-text) !important; }' in chrome_css, 'Shared footer text must keep its own palette over global text colors'
+assert '.lc-site-footer__contact { --lc-footer-heading: var(--lakecare-color-primary-dark' in chrome_css, 'White contact card must use dark text'
 print(f'Checked {len(PAGES)} page snapshots, shared routes, and typography roles.')
