@@ -178,7 +178,7 @@ assert 'background-color: #0b535c !important;' in responsive_css and 'background
 assert '.elementor-element-96468ce .elementor-button' in responsive_css and 'background: #0b535c !important' in responsive_css, 'Header call-to-action must have an explicit theme-owned treatment'
 assert '.elementskit-menu-hamburger {\n\t\tdisplay: inline-flex !important;' in responsive_css, 'Mobile primary menu toggle must be visible'
 menu_js = (ROOT / 'assets/js/primary-menu.js').read_text(encoding='utf-8')
-assert "aria-expanded" in menu_js and "event.key === 'Escape'" in menu_js and 'lc-site-header' in menu_js, 'Mobile menu must be accessible and operable without Elementskit JavaScript'
+assert "aria-expanded" in menu_js and "event.key !== 'Escape'" in menu_js and 'if (!openMenu && !openSubmenu) return;' in menu_js, 'Menu Escape handling must be scoped to an open menu/submenu'
 assert "lakecare-primary-menu" in (ROOT / 'functions.php').read_text(encoding='utf-8'), 'Theme-owned primary menu controller must be enqueued'
 design_css = (ROOT / 'assets/css/design-system.css').read_text(encoding='utf-8')
 for design_token in ('--lakecare-space-1: 4px', '--lakecare-space-5: 24px', '--lakecare-space-8: 64px', '--lakecare-content-max: 1200px'):
