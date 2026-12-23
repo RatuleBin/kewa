@@ -151,7 +151,27 @@ button,
   input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
 }
 
-/* Reconstruct the shared Elementor header/footer layout without depending on generated post CSS. */
+/* Reconstruct the shared site header/footer without depending on generated post CSS.
+   Elementor's generic full-width container baseline must not force grid children
+   to 100% width: that makes header columns overlap and footer columns overflow. */
+.elementor-3359 .elementor-element-0318395 > .e-con-inner > .e-con,
+.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner > .e-con {
+	box-sizing: border-box;
+	width: auto !important;
+	min-width: 0;
+	max-width: 100%;
+}
+.elementor-location-footer .elementor-50 .elementor-element-447281e6 {
+	width: 100% !important;
+	min-width: 0;
+	overflow: clip;
+}
+.elementor-location-footer .elementor-50 .elementor-element-447281e6 > .e-con-inner > .e-con > .e-con {
+	width: 100% !important;
+	min-width: 0;
+	max-width: 100%;
+}
+
 .elementor-3359 .elementor-element-0318395 {
 	box-sizing: border-box;
 	width: 100% !important;
