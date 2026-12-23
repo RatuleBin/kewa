@@ -175,6 +175,7 @@ for role in ('heading', 'subheading', 'description', 'button'):
     assert f'--lakecare-type-{role}-family:' in typography
     assert f'--lakecare-type-{role}:' in typography
 home_copy = (SNAPSHOTS / 'home.html').read_text(encoding='utf-8')
+assert re.search(r'<div\b[^>]*id="xs_client_2"[^>]*\bhidden(?:\s|>)', home_copy), 'Home page affiliate section must stay hidden pending approval'
 for required in ('>LakeCare\n</h1>', 'Rooted in Healing. Built for Growth.', 'LakeCare develops intentional programs, resources and partnerships that support spiritual formation, character development, personal growth and life readiness.', 'We believe meaningful, sustainable growth begins with addressing the internal foundations'):
     assert required in home_copy, f'Missing approved homepage messaging: {required}'
 assert 'Care first, grow well.' not in home_copy and 'Equipping identity. Strengthening character.' not in home_copy, 'Competing homepage taglines must be removed'
