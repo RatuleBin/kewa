@@ -150,6 +150,15 @@ assert 'Future Production' in media and 'CARE Talks: Youth Edition' in media, 'H
 for category in ('Media & Press Inquiries', 'Creative Collaborations', 'Production Partnerships', 'Story Submissions', 'General Inquiries'):
     assert f'value="{category}"' in media, f'CARE Media inquiry category missing: {category}'
 assert 'Cinematic editorial direction' not in media, 'CARE Media reference layout has been overridden'
+for legacy in ('CARE Project Program Implementation', 'Lake Career Consulting', 'LinkedIn'):
+    assert all(legacy.casefold() not in page.read_text(encoding='utf-8').casefold() for page in SNAPSHOTS.glob('*.html')), f'Retired/unapproved public reference remains: {legacy}'
+about_us = (SNAPSHOTS / 'about-us.html').read_text(encoding='utf-8')
+lakecare_about = (SNAPSHOTS / 'lake-care.html').read_text(encoding='utf-8')
+team_page = (SNAPSHOTS / 'our-team.html').read_text(encoding='utf-8')
+belief = 'meaningful, sustainable growth begins with addressing the internal foundations that shape how people think, respond, make decisions and navigate life'
+assert belief in about_us.casefold() and belief in lakecare_about.casefold(), 'About pages must share the current belief statement'
+assert 'How We Work with Individuals and Organizations' in about_us and 'Our Ecosystem' in lakecare_about, 'About Us and About LakeCare should retain distinct purposes'
+assert 'Team profiles are being reviewed' in team_page and 'Approved team members, biographies, photographs and current roles will be added after confirmation.' in team_page, 'Our Team must withhold unapproved profiles and affiliations'
 media_css = (ROOT / 'assets/css/snapshots/care-media.css').read_text(encoding='utf-8')
 assert 'Cinematic editorial direction' not in media_css, 'Enqueued CARE Media CSS must not override the reference layout'
 assert "--cm-font-display: 'Judson', Georgia, serif;" in media_css
